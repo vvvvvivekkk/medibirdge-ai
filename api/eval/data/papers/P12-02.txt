@@ -1,0 +1,12 @@
+Deccan Diagnostics
+Plot 9, Main Road, Karimnagar
+Patient: Joseph Thomas
+Age/Sex: 68 Y / M
+Date: 03/08/2023
+Ref. by: Self
+LABORATORY REPORT
+LDL Cholesterol: 156 mg/dL
+Serum Creatinine: 1.1 mg/dL
+Total Cholesterol: 260 mg/dL
+--- End of report ---
+Dr. L. Prasad, MD (Pathology)
