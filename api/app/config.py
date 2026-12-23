@@ -21,3 +21,6 @@ AI_MODEL = os.getenv("MEDIBRIDGE_MODEL") or "claude-opus-5-6"
 COOKIE_SECURE = os.getenv("COOKIE_SECURE") == "1"
 MAX_UPLOAD = 10 * 1024 * 1024
 WEB_DIST = API_DIR.parent / "web" / "dist"
+# The Android app is served from these addresses, so the browser inside it may call the server.
+APP_ORIGINS = [o.strip() for o in (os.getenv("MEDIBRIDGE_APP_ORIGINS")
+               or "https://localhost,capacitor://localhost,http://localhost").split(",") if o.strip()]
