@@ -1,90 +1,152 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { API_BASE, clearToken, getToken, setToken, usesToken } from "./platform";
+import type { Session, User } from "./types";
 
-export type User = {
-  id: number; role: "patient" | "doctor" | "staff"; name: string; email: string; ai: boolean;
-  health_id?: string; phone?: string; food?: string; dob?: string; sex?: string; blood_group?: string; emergency_contact?: string;
-  speciality?: string; hospital?: string; approved?: boolean;
-};
-export type Source = { kind: "document" | "visit" | "patient"; id: number | null; label: string };
-export type Fact = {
-  id: number; type: "allergy" | "condition" | "medicine" | "lab" | "procedure"; name: string;
-  detail: { dose?: string; frequency?: string; duration_days?: number; value?: string; unit?: string };
-  date: string; trust: "unverified" | "verified" | "disputed"; unclear: boolean; quote: string; stopped_on: string;
-  source: Source; ids?: number[]; sources?: Source[]; last_seen?: string;
-  earlier?: { date: string; value: string; unit: string }[];
-};
-export type Flag = { level: "high" | "check"; text: string; fact_ids: number[] };
-export type Brief = {
-  patient: { id: number; name: string; age: number | null; sex: string; blood_group: string; emergency_contact: string };
-  allergies: Fact[]; conditions: Fact[]; medicines: Fact[]; past_medicines: Fact[]; labs: Fact[]; procedures: Fact[];
-  flags: Flag[]; missing: string[]; unverified: number; total: number; access_until?: string;
-};
-export type TimelineItem = {
-  kind: "document" | "visit" | "told"; id: number; date: string; title: string; subtitle: string;
-  doc_kind?: string; status?: string; complaint?: string; notes?: string; diet?: string; facts: Fact[];
-};
-export type Doc = {
-  id: number; patient_id: number; title: string; kind: string; provider: string; date: string; mime: string;
-  status: "reading" | "read" | "needs_typing" | "failed" | "wrong_name"; note: string; facts: Fact[];
-};
-export type Appointment = {
-  id: number; starts_at: string; reason: string; status: "booked" | "completed" | "cancelled"; shared: boolean;
-  doctor: { id: number; name: string; speciality: string; hospital: string }; patient: { id: number; name: string };
-  preview?: { age: number | null; sex: string; allergies: string[]; conditions: string[]; medicines: string[]; flags: Flag[] };
-};
+type Detail = string | { message?: string; warnings?: string[] } | { loc?: (string | number)[] }[] | undefined;
 
 export class ApiError extends Error {
   constructor(message: string, public status: number, public warnings: string[] = []) { super(message); }
 }
 
-export async function api<T = unknown>(path: string, body?: unknown, method?: string): Promise<T> {
+export const messageOf = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Try again.");
+
+function problemFrom(status: number, detail: Detail): ApiError {
+  if (typeof detail === "string") return new ApiError(detail, status);
+  if (Array.isArray(detail)) {
+    const fields = detail.map((d) => String(d.loc?.at(-1) ?? "").replaceAll("_", " ")).filter(Boolean);
+    return new ApiError(fields.length ? `Check the form: ${fields.join(", ")}.` : "Check the form and try again.", status);
+  }
+  if (detail?.message) return new ApiError(detail.message, status, detail.warnings);
+  return new ApiError(status === 404 ? "This is not available yet. Try again later." : "The server had a problem. Try again.", status);
+}
+
+/** The one place a request leaves the app. Adds the server address and, in the Android app, the token. */
+async function request(path: string, body?: unknown, method?: string): Promise<Response> {
   const form = body instanceof FormData;
+  const headers: Record<string, string> = {};
+  if (body !== undefined && !form) headers["Content-Type"] = "application/json";
+  const token = usesToken ? getToken() : null;
+  if (token) headers.Authorization = `Bearer ${token}`;
   let res: Response;
   try {
-    res = await fetch("/api" + path, {
+    res = await fetch(`${API_BASE}/api${path}`, {
       method: method ?? (body === undefined ? "GET" : "POST"),
-      headers: body === undefined || form ? undefined : { "Content-Type": "application/json" },
+      headers,
       body: body === undefined ? undefined : form ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError("No connection. Check your internet and try again.", 0);
   }
-  const data = await res.json().catch(() => null);
   if (!res.ok) {
-    const d = data?.detail;
-    const text = typeof d === "string" ? d : d?.message
-      ?? (Array.isArray(d) ? "Check the form: " + d.map((e) => String(e.loc?.at(-1)).replace("_", " ")).join(", ") + "." : "The server had a problem. Try again.");
-    throw new ApiError(text, res.status, d?.warnings);
+    const data = (await res.json().catch(() => null)) as { detail?: Detail } | null;
+    throw problemFrom(res.status, data?.detail);
   }
-  return data as T;
+  return res;
 }
 
-/** Load something when a page opens. Call reload() after changing it. */
+export async function api<T = unknown>(path: string, body?: unknown, method?: string): Promise<T> {
+  const res = await request(path, body, method);
+  return (await res.json().catch(() => null)) as T;
+}
+
+// ---------- signing in and out ----------
+export async function signIn(path: "/auth/login" | "/auth/register", fields: Record<string, unknown>): Promise<User> {
+  const { user, token } = await api<Session>(path, usesToken ? { ...fields, client: "mobile" } : fields);
+  if (usesToken && token) setToken(token);
+  return user;
+}
+
+export async function signOut(): Promise<void> {
+  try { await api("/auth/logout", {}); } finally { clearToken(); }
+}
+
+// ---------- files: always fetched with the login, never linked by address ----------
+export const fetchBlob = async (path: string): Promise<Blob> => (await request(path)).blob();
+
+/** Save a file from the server to the device. */
+export async function download(path: string, fallbackName: string): Promise<void> {
+  const res = await request(path);
+  const named = /filename="?([^";]+)"?/.exec(res.headers.get("Content-Disposition") ?? "")?.[1];
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = named ?? fallbackName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+export type LoadedFile = { url: string; text: string | null };
+
+/** Fetch a private file and hand back a temporary address for it (and its words, for text files). */
+export function useFile(path: string | null, asText = false) {
+  const [file, setFile] = useState<LoadedFile | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    if (!path) return;
+    let live = true;
+    let url = "";
+    setFile(null);
+    setError("");
+    fetchBlob(path)
+      .then(async (blob) => {
+        const text = asText ? await blob.text() : null;
+        if (!live) return;
+        url = URL.createObjectURL(blob);
+        setFile({ url, text });
+      })
+      .catch((e: unknown) => { if (live) setError(messageOf(e)); });
+    return () => { live = false; if (url) URL.revokeObjectURL(url); };
+  }, [path, asText]);
+  return { file, error };
+}
+
+// ---------- loading data ----------
+/** Load something when a screen opens. Call reload() after changing it. */
 export function useLoad<T>(path: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState("");
   const [count, setCount] = useState(0);
   useEffect(() => {
-    if (!path) return;
+    if (!path) { setData(null); return; }
     let live = true;
-    api<T>(path).then((d) => live && (setData(d), setError("")), (e) => live && setError(e.message));
+    api<T>(path).then(
+      (d) => { if (live) { setData(d); setError(""); } },
+      (e: unknown) => { if (live) setError(messageOf(e)); },
+    );
     return () => { live = false; };
   }, [path, count]);
-  return { data, error, reload: useCallback(() => setCount((c) => c + 1), []) };
+  const reload = useCallback(() => setCount((c) => c + 1), []);
+  return { data, error, reload, loading: path !== null && data === null && !error };
 }
 
-// ---------- dates ----------
-const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-IN", o);
-export const niceDate = (d?: string) =>
-  d ? fmt({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "No date";
-export const niceDay = (d: string) =>
-  fmt({ weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
-export const niceTime = (hhmm: string) => {
-  const [h, m] = hhmm.split(":").map(Number);
-  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
-};
-export const niceMoment = (iso: string) =>
-  fmt({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date(iso));
-/** Today in India, plus some days, as YYYY-MM-DD. */
-export const indiaDay = (plus = 0) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date(Date.now() + plus * 864e5));
+/** Call again every few seconds while the screen is visible. */
+export function usePolling(work: () => void, ms: number, on = true) {
+  const saved = useRef(work);
+  saved.current = work;
+  useEffect(() => {
+    if (!on) return;
+    const look = () => { if (!document.hidden) saved.current(); };
+    const timer = setInterval(look, ms);
+    document.addEventListener("visibilitychange", look);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", look); };
+  }, [ms, on]);
+}
+
+/** Run one action at a time: blocks double taps, keeps the error, never leaves a spinner behind. */
+export function useAction() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const lock = useRef(false);
+  const run = useCallback(async (work: () => Promise<unknown>): Promise<boolean> => {
+    if (lock.current) return false;
+    lock.current = true;
+    setBusy(true);
+    setError("");
+    try { await work(); return true; }
+    catch (e) { setError(messageOf(e)); return false; }
+    finally { lock.current = false; setBusy(false); }
+  }, []);
+  return { busy, error, run, setError };
+}
