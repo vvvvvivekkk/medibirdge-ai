@@ -1,0 +1,55 @@
+{
+ "paper_id": "P17-02",
+ "uploaded_by": "P17",
+ "true_patient": "P17",
+ "true_patient_name": "Divya Nair",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Ms. Divya Nair",
+ "name_variant": false,
+ "date": "2024-10-19",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "25-OH Vitamin D",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "13",
+   "unit": "ng/mL"
+  },
+  {
+   "type": "lab",
+   "name": "Cholesterol, Total",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "200",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Thyroid Stimulating Hormone (TSH)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "7.6",
+   "unit": "uIU/mL"
+  }
+ ],
+ "role": "base"
+}
