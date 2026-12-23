@@ -1,0 +1,90 @@
+{
+ "paper_id": "P25-01",
+ "uploaded_by": "P25",
+ "true_patient": "P25",
+ "true_patient_name": "Saraswathi Pillai",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Saraswathi Pillai",
+ "name_variant": false,
+ "date": "2022-12-27",
+ "hospital": "H6",
+ "hospital_name": "NIZAM CITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "has_stopped_later",
+  "dose_change_old"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "HTN",
+   "also": [
+    "Hypertension"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "GLYCOMET",
+   "also": [
+    "Metformin"
+   ],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "AMLONG",
+   "also": [
+    "Amlodipine"
+   ],
+   "dose": "5 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "AMARYL",
+   "also": [
+    "Glimepiride"
+   ],
+   "dose": "1 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
