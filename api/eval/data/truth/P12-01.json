@@ -1,0 +1,59 @@
+{
+ "paper_id": "P12-01",
+ "uploaded_by": "P12",
+ "true_patient": "P12",
+ "true_patient_name": "Joseph Thomas",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. JOSEPH THOMAS",
+ "name_variant": false,
+ "date": "2022-08-15",
+ "hospital": "H5",
+ "hospital_name": "AAROGYA MULTISPECIALITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "allergy_only_here"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "allergy",
+   "name": "NSAIDs",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "TELMA",
+   "also": [
+    "Telmisartan"
+   ],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
