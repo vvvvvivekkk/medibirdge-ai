@@ -1,0 +1,84 @@
+{
+ "paper_id": "P16-05",
+ "uploaded_by": "P16",
+ "true_patient": "P16",
+ "true_patient_name": "Prakash Rao",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. P. Rao",
+ "name_variant": false,
+ "date": "2023-08-16",
+ "hospital": "H3",
+ "hospital_name": "DR. RAO'S DIABETES & THYROID CARE",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": "P16-01",
+ "tags": [
+  "has_stopped_later",
+  "dose_change_old"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "HTN",
+   "also": [
+    "Hypertension"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Telmisartan",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Glimepiride",
+   "also": [],
+   "dose": "1 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "duplicate"
+}
