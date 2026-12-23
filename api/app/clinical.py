@@ -82,7 +82,7 @@ def _merge(facts: list[Fact], key) -> list[dict]:
         item = fact_out(group[0])
         item["ids"] = [f.id for f in group]
         item["sources"] = [source_of(f) for f in group]
-        item["last_seen"] = max(f.date for f in group)
+        item["last_seen"] = max(max(f.date, f.checked_on or "") for f in group)
         if any(f.trust == "disputed" for f in group):
             item["trust"] = "disputed"
         out.append(item)
