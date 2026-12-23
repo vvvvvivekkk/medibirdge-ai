@@ -1,0 +1,50 @@
+{
+ "paper_id": "P02-03",
+ "uploaded_by": "P02",
+ "true_patient": "P02",
+ "true_patient_name": "Lakshmi Goud",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Lakshmi Goud",
+ "name_variant": false,
+ "date": "2023-06-27",
+ "hospital": "H6",
+ "hospital_name": "NIZAM CITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "dose_change_new"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypothyroidism",
+   "also": [
+    "Hypothyroidism"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "THYRONORM",
+   "also": [
+    "Levothyroxine"
+   ],
+   "dose": "75 mcg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
