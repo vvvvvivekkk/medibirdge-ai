@@ -1,0 +1,46 @@
+{
+ "paper_id": "P28-01",
+ "uploaded_by": "P28",
+ "true_patient": "P28",
+ "true_patient_name": "Abdul Rahman",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Abdul Rehman",
+ "name_variant": true,
+ "date": "2023-09-06",
+ "hospital": "H3",
+ "hospital_name": "DR. RAO'S DIABETES & THYROID CARE",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "BD",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
