@@ -1,0 +1,57 @@
+{
+ "paper_id": "P02-05",
+ "uploaded_by": "P02",
+ "true_patient": "P22",
+ "true_patient_name": "Vikram Singh",
+ "belongs_to_uploader": false,
+ "wrong_patient_kind": "different_name",
+ "name_as_written": "Vikram Singh",
+ "name_variant": false,
+ "date": "2023-06-09",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "wrong_patient"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Low back pain",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Ibuprofen",
+   "also": [],
+   "dose": "400 mg",
+   "frequency": "BD",
+   "frequency_text": "twice a day",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Pantoprazole",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "wrong_patient"
+}
