@@ -1,0 +1,49 @@
+{
+ "paper_id": "P27-03",
+ "uploaded_by": "P27",
+ "true_patient": "P27",
+ "true_patient_name": "Nandini Joshi",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Nandini Joshi",
+ "name_variant": false,
+ "date": "2022-09-30",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": true,
+ "noisy_copy_of": "P27-01",
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Viral fever",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "5 ml",
+   "frequency": "TDS",
+   "frequency_text": "1-1-1",
+   "duration_days": 3,
+   "value": "",
+   "unit": "",
+   "as_written": {
+    "name": "Paarcetamol",
+    "dose": "5 ml"
+   },
+   "noise": "name_swapped_letters"
+  }
+ ],
+ "role": "noisy"
+}
