@@ -1,0 +1,55 @@
+{
+ "paper_id": "P19-02",
+ "uploaded_by": "P19",
+ "true_patient": "P19",
+ "true_patient_name": "Sneha Kulkarni",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Sneha Kulkarni",
+ "name_variant": false,
+ "date": "2023-11-22",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "25-OH Vitamin D",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "25",
+   "unit": "ng/mL"
+  },
+  {
+   "type": "lab",
+   "name": "Cholesterol, Total",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "257",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Haemoglobin (Hb)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "15.2",
+   "unit": "g/dL"
+  }
+ ],
+ "role": "base"
+}
