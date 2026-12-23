@@ -1,0 +1,13 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mr. Imran Sheikh             Sample Date : 07-Aug-2023
+Age / Sex : 42 Y / M                      Lab No      : KP31938
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+Absolute Eosinophil Count (AEC)   594      cells/cumm  40 - 440
+Haemoglobin (Hb)                  11.4     g/dL        12.0 - 16.0
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
