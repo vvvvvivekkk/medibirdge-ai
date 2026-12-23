@@ -37,7 +37,7 @@ function History({ id, name, onChange }: { id: number; name: string; onChange: (
 }
 
 function VisitForm({ brief, appointment }: { brief: Brief; appointment: number | null }) {
-  const [text, setText] = useState({ complaint: "", diagnoses: "", allergies: "", notes: "" });
+  const [text, setText] = useState({ complaint: "", diagnoses: "", allergies: "", diet: "", notes: "" });
   const [meds, setMeds] = useState<Med[]>([NO_MED]);
   const [stop, setStop] = useState<number[]>([]);
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -51,7 +51,7 @@ function VisitForm({ brief, appointment }: { brief: Brief; appointment: number |
     setBusy(true); setError("");
     try {
       await api(`/patients/${brief.patient.id}/visits`, {
-        appointment_id: appointment, complaint: text.complaint, notes: text.notes, warnings_seen: seen,
+        appointment_id: appointment, complaint: text.complaint, notes: text.notes, diet: text.diet, warnings_seen: seen,
         diagnoses: split(text.diagnoses), allergies: split(text.allergies), stop_ids: stop,
         medicines: meds.filter((m) => m.name.trim()).map((m) => ({ ...m, duration_days: Number(m.duration_days) || 0 })),
       });
@@ -88,7 +88,8 @@ function VisitForm({ brief, appointment }: { brief: Brief; appointment: number |
         ))}
         <button type="button" className="btn" onClick={() => setMeds([...meds, NO_MED])}>Add another medicine</button>
       </fieldset>
-      {input("notes", "Advice and notes")}
+      {input("diet", "Food advice", "The patient sees this on their Daily page")}
+      {input("notes", "Other advice and notes")}
       <Problem>{error}</Problem>
       {warnings.length > 0
         ? <div className="problem" role="alert"><b>Stop and check</b><ul>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
