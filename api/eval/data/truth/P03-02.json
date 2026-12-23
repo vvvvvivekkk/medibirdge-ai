@@ -1,0 +1,55 @@
+{
+ "paper_id": "P03-02",
+ "uploaded_by": "P03",
+ "true_patient": "P03",
+ "true_patient_name": "Venkat Reddy",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Venkat Reddy",
+ "name_variant": false,
+ "date": "2023-06-12",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "lab_report",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "PPBS",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "144",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "LDL",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "98",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "HbA1c",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "7.1",
+   "unit": "%"
+  }
+ ],
+ "role": "base"
+}
