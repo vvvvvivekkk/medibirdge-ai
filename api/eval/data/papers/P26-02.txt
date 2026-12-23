@@ -1,0 +1,11 @@
+Deccan Diagnostics
+Plot 9, Main Road, Karimnagar
+Patient: Gopal Yadav
+Age/Sex: 52 Y / M
+Date: 06/03/2023
+Ref. by: Self
+LABORATORY REPORT
+LDL Cholesterol: 85 mg/dL
+Total Cholesterol: 179 mg/dL
+--- End of report ---
+Dr. L. Prasad, MD (Pathology)
