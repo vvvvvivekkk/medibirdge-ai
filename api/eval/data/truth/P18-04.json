@@ -1,0 +1,70 @@
+{
+ "paper_id": "P18-04",
+ "uploaded_by": "P18",
+ "true_patient": "P18",
+ "true_patient_name": "Harish Patil",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. HARISH PATIL",
+ "name_variant": false,
+ "date": "2024-11-26",
+ "hospital": "H5",
+ "hospital_name": "AAROGYA MULTISPECIALITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Low back pain",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "BRUFEN",
+   "also": [
+    "Ibuprofen"
+   ],
+   "dose": "400 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "PAN",
+   "also": [
+    "Pantoprazole"
+   ],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
