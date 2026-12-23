@@ -1,0 +1,44 @@
+{
+ "paper_id": "P04-04",
+ "uploaded_by": "P04",
+ "true_patient": "P04",
+ "true_patient_name": "Sunitha Reddy",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Sunitha Reddy",
+ "name_variant": false,
+ "date": "2025-05-16",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "LDL Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "117",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Total Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "167",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
