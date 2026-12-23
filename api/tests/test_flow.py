@@ -62,7 +62,9 @@ def upload(c, text=RX, pid="me", name="rx.txt"):
 
 
 def book(p, d, share, time="10:00"):
-    day = (today() + timedelta(days=1)).isoformat()
+    day = today() + timedelta(days=1)
+    if day.weekday() == 6:  # doctors are closed on Sunday unless they change their timings
+        day += timedelta(days=1)
     return p.post("/api/appointments", json={"doctor_id": d.id, "starts_at": f"{day}T{time}", "reason": "Fever", "share": share})
 
 
