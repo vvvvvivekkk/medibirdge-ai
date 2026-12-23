@@ -1,0 +1,69 @@
+{
+ "paper_id": "P05-05",
+ "uploaded_by": "P05",
+ "true_patient": "P25",
+ "true_patient_name": "Saraswathi Pillai",
+ "belongs_to_uploader": false,
+ "wrong_patient_kind": "different_name",
+ "name_as_written": "Saraswathi Pillai",
+ "name_variant": false,
+ "date": "2024-11-01",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "dose_change_new",
+  "wrong_patient"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Type 2 diabetes",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "1000 mg",
+   "frequency": "BD",
+   "frequency_text": "twice a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Amlodipine",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "wrong_patient"
+}
