@@ -1,0 +1,44 @@
+{
+ "paper_id": "P19-01",
+ "uploaded_by": "P19",
+ "true_patient": "P19",
+ "true_patient_name": "Sneha Kulkarni",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Sneha Kulkarni",
+ "name_variant": false,
+ "date": "2023-04-22",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Acute gastritis",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Pantoprazole",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 14,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
