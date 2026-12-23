@@ -1,0 +1,52 @@
+{
+ "paper_id": "P11-04",
+ "uploaded_by": "P11",
+ "true_patient": "P11",
+ "true_patient_name": "Meenakshi Iyer",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Meenakshi Iyer",
+ "name_variant": false,
+ "date": "2023-01-21",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": true,
+ "noisy_copy_of": "P11-02",
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Total Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "208",
+   "unit": "mg/dL",
+   "as_written": {
+    "value": "028"
+   },
+   "noise": "number_swapped_digits"
+  },
+  {
+   "type": "lab",
+   "name": "Serum Creatinine",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "0.9",
+   "unit": "mg/dL",
+   "as_written": {
+    "value": "O.9"
+   },
+   "noise": "number_zero_read_as_letter_O"
+  }
+ ],
+ "role": "noisy"
+}
