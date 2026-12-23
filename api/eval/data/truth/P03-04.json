@@ -1,0 +1,44 @@
+{
+ "paper_id": "P03-04",
+ "uploaded_by": "P03",
+ "true_patient": "P03",
+ "true_patient_name": "Venkat Reddy",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Venkat Reddy",
+ "name_variant": false,
+ "date": "2024-12-20",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "LDL Cholesterol (Direct)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "94",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Cholesterol, Total",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "256",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
