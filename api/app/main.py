@@ -1,21 +1,24 @@
 """The API. The website and the Android app both talk to these addresses."""
 import logging
+import re
 import secrets
 from datetime import date, datetime, timedelta
 from typing import Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, Response, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import select, update
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import ai, care
+from . import ai, care, coverage
 from .clinical import IST, LIVE, allergy_match, build_brief, clean_name, fact_out, today
-from .config import COOKIE_SECURE, FILES_DIR, MAX_UPLOAD, WEB_DIST
-from .models import (AccessLog, Appointment, Consent, Document, Fact, DoseLog, Reminder, SessionLocal,
-                     AccessRequest, User, Visit, now, prepare_database)
+from .config import APP_ORIGINS, COOKIE_SECURE, FILES_DIR, MAX_UPLOAD, WEB_DIST
+from .models import (AccessLog, Appointment, Consent, Document, Fact, DoseLog, Policy, Reminder, Schedule,
+                     SessionLocal, AccessRequest, User, Visit, now, prepare_database)
 from .security import (DUMMY_HASH, SESSION_HOURS, active_consent, check_password, current_user, doctor_only,
                        end_session, get_db, hash_password, hospital_only, limit, log, open_record, patient_only,
                        read_token, start_session)
@@ -35,14 +38,19 @@ async def headers(request, call_next):
     return response
 
 
+# The Android app runs on another address and sends a token, never the cookie, so credentials stay off.
+app.add_middleware(CORSMiddleware, allow_origins=APP_ORIGINS, allow_credentials=False,
+                   allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+                   allow_headers=["Authorization", "Content-Type"], expose_headers=["Content-Disposition"])
+
+
 def utc(d: datetime) -> str:
     return d.isoformat(timespec="seconds") + "Z"
 
 
 def valid_date(value: str) -> str:
-    if value:
-        date.fromisoformat(value)
-    return value
+    """Dates are stored one way only (2026-03-01), because they are sorted and compared as text."""
+    return date.fromisoformat(value).isoformat() if value else value
 
 
 # =====================================================================
@@ -167,8 +175,10 @@ def me(user: User = Depends(current_user), db: Session = Depends(get_db)):
 @app.patch("/api/me")
 def update_me(body: ProfileIn, user: User = Depends(patient_only), db: Session = Depends(get_db)):
     user = db.get(User, user.id)
-    phone_is_free(db, body.phone, user.id)
-    for key, value in body.model_dump().items():
+    sent = body.model_dump(exclude_unset=True)  # a field that was not sent is left alone
+    if "phone" in sent:
+        phone_is_free(db, body.phone, user.id)
+    for key, value in sent.items():
         setattr(user, key, value)
     db.commit()
     return user_out(user)
@@ -237,8 +247,12 @@ def sniff(data: bytes) -> str:
 
 def same_person(a: str, b: str) -> bool:
     skip = {"mr", "mrs", "ms", "dr", "sri", "smt", "shri"}
-    words = lambda n: {w for w in clean_name(n).replace(".", " ").split() if w not in skip and len(w) > 1}
-    return bool(words(a) & words(b))
+    words = lambda n: [w for w in re.sub(r"[^a-z ]", " ", clean_name(n)).split() if w not in skip]
+    one, two = sorted((words(a), words(b)), key=len)
+    # Every word of the shorter name must be in the longer one. A single letter stands for a word that
+    # starts with it: "R. Kumar" is Ramesh Kumar, but "Suresh Kumar" and "L. Kumar" are somebody else.
+    fits = lambda w: w in two or (len(w) == 1 and any(x.startswith(w) for x in two)) or any(len(x) == 1 and w.startswith(x) for x in two)
+    return any(len(w) > 1 for w in one) and all(fits(w) for w in one)
 
 
 def read_in_background(doc_id: int) -> None:
@@ -270,8 +284,8 @@ def read_in_background(doc_id: int) -> None:
             doc.status = "read"
             if not result.facts:
                 doc.note = "No medical facts were found in this document."
-        except Exception:
-            logger.exception("Reading document %s failed", doc_id)  # never log the content
+        except Exception as e:
+            logger.error("Reading document %s failed: %s", doc_id, type(e).__name__)  # never log the content
             db.rollback()
             doc = db.get(Document, doc_id)
             doc.status, doc.note = "failed", "This document could not be read. Try again, or type the details in by hand."
@@ -285,20 +299,27 @@ def save_facts(db: Session, doc: Document, found: list[ai.FoundFact]) -> None:
         except ValueError:
             when = ""
         detail = {k: getattr(f, k) for k in ("dose", "frequency", "duration_days", "value", "unit") if getattr(f, k)}
+        if not 0 < int(detail.get("duration_days") or 0) <= 3650:  # a misread number must not break the record
+            detail.pop("duration_days", None)
         db.add(Fact(patient_id=doc.patient_id, type=f.type, name=f.name[:200], detail=detail, quote=f.quote[:500],
                     date=when or doc.doc_date, unclear=f.unclear, document_id=doc.id))
+
+
+async def read_upload(file: UploadFile) -> tuple[bytes, str]:
+    """The size and content checks every uploaded file goes through."""
+    data = await file.read(MAX_UPLOAD + 1)
+    if len(data) > MAX_UPLOAD:
+        raise HTTPException(413, "This file is larger than 10 MB.")
+    if not data:
+        raise HTTPException(422, "This file is empty.")
+    return data, sniff(data)
 
 
 @app.post("/api/patients/{pid}/documents")
 async def upload(pid: str, tasks: BackgroundTasks, file: UploadFile = File(...), title: str = Form(""),
                  user: User = Depends(current_user), db: Session = Depends(get_db)):
     patient = open_record(db, user, pid)
-    data = await file.read(MAX_UPLOAD + 1)
-    if len(data) > MAX_UPLOAD:
-        raise HTTPException(413, "This file is larger than 10 MB.")
-    if not data:
-        raise HTTPException(422, "This file is empty.")
-    mime = sniff(data)
+    data, mime = await read_upload(file)
     name = secrets.token_hex(16)
     (FILES_DIR / name).write_bytes(data)
     doc = Document(patient_id=patient.id, uploaded_by=user.id, mime=mime, file_name=name,
@@ -332,6 +353,9 @@ def document(doc_id: int, user: User = Depends(current_user), db: Session = Depe
 @app.get("/api/documents/{doc_id}/file")
 def document_file(doc_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
     d = get_document(db, user, doc_id)
+    if user.role == "doctor":
+        log(db, d.patient_id, user, f"Opened the document {d.title}")
+        db.commit()
     mime = "text/plain; charset=utf-8" if d.mime == "text/plain" else d.mime
     return FileResponse(FILES_DIR / d.file_name, media_type=mime, headers={"Content-Disposition": "inline"})
 
@@ -362,8 +386,8 @@ def read_confirmed(doc_id: int) -> None:
             save_facts(db, doc, result.facts if result else [])
             doc.status = "read"
             doc.note = f"The name on this paper is {doc.name_on_document}. The patient confirmed it is theirs."
-        except Exception:
-            logger.exception("Reading document %s failed", doc_id)
+        except Exception as e:
+            logger.error("Reading document %s failed: %s", doc_id, type(e).__name__)
             db.rollback()
             doc = db.get(Document, doc_id)
             doc.status, doc.note = "failed", "This document could not be read. Try again later."
@@ -426,10 +450,14 @@ def check_facts(pid: str, body: CheckIn, user: User = Depends(current_user), db:
     if body.action == "correct":
         if not body.name.strip():
             raise HTTPException(422, "Write the corrected name.")
+        if len(facts) != 1:
+            raise HTTPException(422, "Correct one fact at a time.")
         old = facts[0]
+        changed = {k: v for k in ("dose", "frequency", "value", "unit") if (v := getattr(body, k))}
         db.add(Fact(patient_id=patient.id, type=old.type, name=body.name.strip(),
-                    detail=(old.detail or {}) | {k: getattr(body, k) for k in ("dose", "frequency", "value", "unit")},
+                    detail=(old.detail or {}) | changed,  # what the doctor left empty stays as it was
                     date=old.date, trust="verified", quote=old.quote, document_id=old.document_id,
+                    stopped_on=old.stopped_on,  # a stopped medicine stays stopped
                     visit_id=old.visit_id, replaces_id=old.id, checked_by=user.id,
                     checked_on=today().isoformat()))
     new_trust = {"confirm": "verified", "reject": "rejected", "correct": "superseded", "dispute": "disputed"}[body.action]
@@ -463,8 +491,8 @@ def ask(pid: str, body: AskIn, user: User = Depends(current_user), db: Session =
     try:
         brief_now = build_brief(patient, facts)
         result = ai.assist(body.task, body.question, body.language, facts, brief_now)
-    except Exception:
-        logger.exception("Question failed")
+    except Exception as e:
+        logger.error("Question failed: %s", type(e).__name__)
         raise HTTPException(502, "The assistant is not answering right now. Try again in a minute.")
     by_id = {f.id: f for f in facts}
     return {"found": result.found, "answer": result.answer, "facts": [fact_out(by_id[i]) for i in result.fact_ids]}
@@ -473,7 +501,79 @@ def ask(pid: str, body: AskIn, user: User = Depends(current_user), db: Session =
 # =====================================================================
 # Appointments
 # =====================================================================
-SLOTS = [f"{h:02}:{m}" for h in range(10, 17) for m in ("00", "30") if h != 13]
+class ScheduleIn(BaseModel):
+    days: list[int] = [0, 1, 2, 3, 4, 5]  # 0 = Monday ... 6 = Sunday
+    start: str = "10:00"
+    end: str = "17:00"
+    slot_minutes: int = 30
+    break_start: str = "13:00"
+    break_end: str = "14:00"
+
+
+def minutes(clock: str) -> int:
+    """'10:30' -> 630. Raises ValueError when it is not a time."""
+    t = datetime.strptime(clock, "%H:%M")
+    return t.hour * 60 + t.minute
+
+
+def slot_times(s) -> list[str]:
+    """Every start time in the working hours. A slot must end by closing time and stay out of the break."""
+    out = []
+    pause = (minutes(s.break_start), minutes(s.break_end)) if s.break_start else None
+    for begin in range(minutes(s.start), minutes(s.end) - s.slot_minutes + 1, s.slot_minutes):
+        if not (pause and begin < pause[1] and begin + s.slot_minutes > pause[0]):
+            out.append(f"{begin // 60:02}:{begin % 60:02}")
+    return out
+
+
+SLOTS = slot_times(ScheduleIn())  # the default day: 10:00 to 16:30 with lunch at 13:00
+
+
+def schedule_of(db: Session, doctor_id: int):
+    """The doctor's saved timings, or the default when none were saved."""
+    return db.get(Schedule, doctor_id) or ScheduleIn()
+
+
+def schedule_out(s) -> dict:
+    return {"days": s.days, "start": s.start, "end": s.end, "slot_minutes": s.slot_minutes,
+            "break_start": s.break_start, "break_end": s.break_end}
+
+
+@app.get("/api/doctor/schedule")
+def my_schedule(user: User = Depends(doctor_only), db: Session = Depends(get_db)):
+    return schedule_out(schedule_of(db, user.id))
+
+
+@app.put("/api/doctor/schedule")
+def set_schedule(body: ScheduleIn, user: User = Depends(doctor_only), db: Session = Depends(get_db)):
+    """Changes which times can be booked from now on. Bookings already made stay as they are."""
+    if not body.days or len(set(body.days)) != len(body.days) or not all(0 <= d <= 6 for d in body.days):
+        raise HTTPException(422, "Choose at least one day of the week.")
+    if body.slot_minutes not in (10, 15, 20, 30, 45, 60):
+        raise HTTPException(422, "A visit can be 10, 15, 20, 30, 45 or 60 minutes long.")
+    try:
+        clocks = [body.start, body.end] + [t for t in (body.break_start, body.break_end) if t]
+        if any(len(t) != 5 for t in clocks):
+            raise ValueError
+        start, end = minutes(body.start), minutes(body.end)
+        pause = (minutes(body.break_start), minutes(body.break_end)) if body.break_start or body.break_end else None
+    except ValueError:
+        raise HTTPException(422, "Write times like 09:30. For no break, leave both break times empty.")
+    if start >= end:
+        raise HTTPException(422, "The closing time must be after the opening time.")
+    if pause and not start <= pause[0] < pause[1] <= end:
+        raise HTTPException(422, "The break must start before it ends, and be inside the working hours.")
+    body.days = sorted(body.days)
+    if not slot_times(body):
+        raise HTTPException(422, "These timings leave no time for a visit.")
+    row = db.get(Schedule, user.id)
+    if not row:
+        row = Schedule(doctor_id=user.id)
+        db.add(row)
+    for key, value in body.model_dump().items():
+        setattr(row, key, value)
+    db.commit()
+    return schedule_out(row)
 
 
 @app.get("/api/doctors")
@@ -490,10 +590,13 @@ def slots(doctor_id: int, day: str, user: User = Depends(current_user), db: Sess
         raise HTTPException(422, "Choose a valid date.")
     if not today() <= chosen <= today() + timedelta(days=60):
         return []
+    timings = schedule_of(db, doctor_id)
+    if chosen.weekday() not in timings.days:
+        return []
     taken = set(db.scalars(select(Appointment.starts_at).where(
         Appointment.doctor_id == doctor_id, Appointment.status != "cancelled", Appointment.starts_at.startswith(day))))
     current = datetime.now(IST).strftime("%Y-%m-%dT%H:%M")
-    return [s for s in SLOTS if f"{day}T{s}" not in taken and f"{day}T{s}" > current]
+    return [s for s in slot_times(timings) if f"{day}T{s}" not in taken and f"{day}T{s}" > current]
 
 
 class BookIn(BaseModel):
@@ -552,7 +655,12 @@ def appointments(user: User = Depends(current_user), db: Session = Depends(get_d
                 "patient": {"id": a.patient_id, "name": a.patient.name}}
         if user.role == "doctor" and consent and a.status == "booked":
             # What the doctor should know BEFORE the patient walks in.
-            b = build_brief(a.patient, live_facts(db, a.patient_id))
+            try:
+                b = build_brief(a.patient, live_facts(db, a.patient_id))
+            except Exception as e:  # one bad record must not empty the doctor's whole list
+                logger.error("Summary for appointment %s failed: %s", a.id, type(e).__name__)
+                out.append(item)
+                continue
             item["preview"] = {"age": b["patient"]["age"], "sex": b["patient"]["sex"],
                                "allergies": [x["name"] for x in b["allergies"]],
                                "conditions": [x["name"] + (f" ({x['date'][:4]})" if x["date"] else "") for x in b["conditions"]],
@@ -586,9 +694,8 @@ def cancel(aid: int, user: User = Depends(current_user), db: Session = Depends(g
 @app.post("/api/appointments/{aid}/share")
 def share_later(aid: int, user: User = Depends(patient_only), db: Session = Depends(get_db)):
     a = own_appointment(db, user, aid)
-    if not active_consent(db, a.patient_id, a.doctor_id):
-        share_for(db, a, user)
-        db.commit()
+    share_for(db, a, user)  # always, so that the permission covers this appointment's own day
+    db.commit()
     return {"ok": True}
 
 
@@ -622,20 +729,21 @@ def ask_for_record(body: RequestIn, user: User = Depends(hospital_only), db: Ses
         raise HTTPException(404, "This doctor is not at your hospital.")
     limit(f"request:{user.id}", 60, 3600)
     digits = "".join(c for c in body.patient if c.isdigit())
-    limit(f"request-for:{digits}", 6, 600)  # nobody can flood one patient with requests
     column = {12: User.health_id, 10: User.phone}.get(len(digits))
     if column is None:
         raise HTTPException(422, "Write the 12-digit health ID or the 10-digit phone number.")
     patient = db.scalars(select(User).where(column == digits, User.role == "patient")).first()
-    if patient:
-        for old in db.scalars(select(AccessRequest).where(AccessRequest.patient_id == patient.id,
-                              AccessRequest.asked_by == user.id, AccessRequest.state == "waiting")):
-            old.state = "blocked"
-    row = AccessRequest(patient_id=patient.id if patient else None, doctor_id=body.doctor_id, asked_by=user.id,
+    # One limit per patient, whether the phone number or the health ID was typed.
+    limit(f"request-for:{patient.id if patient else digits}", 6, 600)
+    # Older requests end by what was typed, not by who matched, so the answer never shows who has an account.
+    for old in db.scalars(select(AccessRequest).where(AccessRequest.typed == digits,
+                          AccessRequest.asked_by == user.id, AccessRequest.state == "waiting")):
+        old.state = "blocked"
+    row = AccessRequest(patient_id=patient.id if patient else None, doctor_id=body.doctor_id, asked_by=user.id, typed=digits,
                         otp=f"{secrets.randbelow(10**6):06}", expires_at=now() + timedelta(minutes=OTP_MINUTES))
     db.add(row)
     if patient:
-        log(db, patient.id, user, "Asked to open the record")
+        log(db, patient.id, user, "Asked to open the record", every_time=True)
         # The OTP appears in the patient's app. To also send an SMS, call the SMS company here.
     db.commit()
     return {"id": row.id, "minutes": OTP_MINUTES}  # the same answer whether or not the patient exists
@@ -652,13 +760,22 @@ def enter_otp(rid: int, body: OtpIn, user: User = Depends(hospital_only), db: Se
         raise HTTPException(404, "Request not found.")
     if row.state == "declined":
         raise HTTPException(403, "The patient said no.")
-    if row.state != "waiting" or row.expires_at < now():
+    if row.state != "waiting" or row.expires_at < now() or row.wrong_tries >= OTP_TRIES:
         raise HTTPException(410, "This OTP has ended. Ask for a new one.")
     if not row.patient_id or not secrets.compare_digest(row.otp, body.otp):
-        row.wrong_tries += 1
+        # Counted inside the database, so guesses sent at the same moment cannot share one try.
+        db.execute(update(AccessRequest).where(AccessRequest.id == rid)
+                   .values(wrong_tries=AccessRequest.wrong_tries + 1))
+        db.commit()
+        db.refresh(row)
         if row.wrong_tries >= OTP_TRIES:
             row.state = "blocked"
-        db.commit()
+            db.commit()
+        if row.patient_id:
+            log(db, row.patient_id, user, "Typed a wrong OTP")
+            db.commit()
+        # Ten wrong OTPs an hour for one patient, however many requests they are spread over.
+        limit(f"otp-wrong:{row.patient_id or row.typed}", 10, 3600)
         raise HTTPException(400, "Wrong OTP. Check the number with the patient.")
     row.state = "approved"
     # A booking for today, if there is one, is used. Otherwise the patient joins the doctor's list now.
@@ -836,9 +953,7 @@ class ReminderIn(BaseModel):
     @field_validator("times")
     @classmethod
     def check(cls, value):
-        for t in value:
-            datetime.strptime(t, "%H:%M")
-        return sorted({t[:5] for t in value})
+        return sorted({datetime.strptime(t, "%H:%M").strftime("%H:%M") for t in value})  # "8:00" becomes "08:00"
 
 
 @app.put("/api/care/reminders")
@@ -910,9 +1025,141 @@ def food_plan(user: User = Depends(patient_only), db: Session = Depends(get_db))
     last = db.scalars(select(Visit).where(Visit.patient_id == user.id, Visit.diet != "").order_by(Visit.id.desc())).first()
     try:
         return care.meal_plan(b, user.food or "vegetarian", last.diet if last else "")
-    except Exception:
-        logger.exception("Food plan failed")
+    except Exception as e:
+        logger.error("Food plan failed: %s", type(e).__name__)
         raise HTTPException(502, "The food plan is not available right now. Try again in a minute.")
+
+
+@app.get("/api/care/history")
+def dose_history(days: int = Query(7, ge=1, le=30), user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    """How many doses were due, taken and skipped on each of the last days, oldest first."""
+    current = {i for m in checked_medicines(db, user) for i in m["ids"]}
+    reminders = [r for r in db.scalars(select(Reminder).where(Reminder.patient_id == user.id)) if r.fact_id in current]
+    dates = [(today() - timedelta(days=n)).isoformat() for n in range(days - 1, -1, -1)]
+    out = {d: {"day": d, "due": sum(len(r.times) for r in reminders), "taken": 0, "skipped": 0} for d in dates}
+    for r in reminders:
+        for mark in db.scalars(select(DoseLog).where(DoseLog.reminder_id == r.id, DoseLog.day >= dates[0])):
+            if mark.day in out and mark.time in r.times:  # a mark for a time that was removed is not counted
+                out[mark.day][mark.status] += 1
+    return list(out.values())
+
+
+# =====================================================================
+# My data: one file with everything the patient has here
+# =====================================================================
+@app.get("/api/me/export")
+def export_my_data(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    """Each list is built field by field, so a password hash, login token or OTP can never slip in."""
+    mine = lambda table: db.scalars(select(table).where(table.patient_id == user.id).order_by(table.id))
+    profile = user_out(user)
+    profile.pop("ai")
+    reminders = []
+    for r in mine(Reminder):
+        marks = db.scalars(select(DoseLog).where(DoseLog.reminder_id == r.id).order_by(DoseLog.day, DoseLog.time))
+        reminders.append({"id": r.id, "fact_id": r.fact_id, "medicine": db.get(Fact, r.fact_id).name, "times": r.times,
+                          "doses": [{"day": m.day, "time": m.time, "status": m.status} for m in marks]})
+    data = {
+        "exported_at": utc(now()),
+        "profile": profile | {"created_at": utc(user.created_at)},
+        # Every fact, also rejected and replaced ones: this is the patient's full history.
+        "facts": [fact_out(f) | {"replaces_id": f.replaces_id, "checked_on": f.checked_on,
+                                 "created_at": utc(f.created_at)} for f in mine(Fact)],
+        "documents": [{"id": d.id, "title": d.title, "kind": d.kind, "provider": d.provider, "date": d.doc_date,
+                       "mime": d.mime, "status": d.status, "note": d.note, "uploaded_at": utc(d.created_at)}
+                      for d in mine(Document)],
+        "visits": [{"id": v.id, "date": v.date, "doctor": v.doctor.name, "hospital": v.doctor.hospital,
+                    "complaint": v.complaint, "notes": v.notes, "diet": v.diet} for v in mine(Visit)],
+        "appointments": [{"id": a.id, "starts_at": a.starts_at, "reason": a.reason, "status": a.status,
+                          "doctor": a.doctor.name, "hospital": a.doctor.hospital} for a in mine(Appointment)],
+        "permissions": [{"id": c.id, "doctor": c.doctor.name, "hospital": c.doctor.hospital,
+                         "granted_at": utc(c.granted_at), "expires_at": utc(c.expires_at),
+                         "stopped_at": utc(c.revoked_at) if c.revoked_at else ""} for c in mine(Consent)],
+        "reminders": reminders,
+        "access_log": [{"who": "You" if r.actor_id == user.id else r.actor.name, "action": r.action, "at": utc(r.at)}
+                       for r in mine(AccessLog)],
+        "insurance_policies": [policy_out(p) for p in mine(Policy)],
+    }
+    log(db, user.id, user, "Downloaded a copy of the record")
+    db.commit()
+    return JSONResponse(data, headers={"Content-Disposition": 'attachment; filename="medibridge-my-data.json"'})
+
+
+# =====================================================================
+# Coverage help: government schemes and the patient's own insurance policy
+# =====================================================================
+class SchemesIn(BaseModel):
+    state: str = Field("", max_length=60)
+    govt_employee: bool = False
+
+
+@app.post("/api/schemes/check")
+def schemes_check(body: SchemesIn | None = None, user: User = Depends(patient_only)):
+    """Plain rules, no AI. It points to the official check and never decides eligibility."""
+    body = body or SchemesIn()
+    return {"checked_on": today().isoformat(), "items": coverage.check_schemes(user.dob, body.govt_employee),
+            "note": coverage.SCHEMES_NOTE}
+
+
+def policy_out(p: Policy) -> dict:
+    return {"id": p.id, "title": p.title, "uploaded_at": utc(p.created_at), "status": p.status}
+
+
+def own_policy(db: Session, user: User, policy_id: int) -> Policy:
+    """The same answer for a policy that does not exist and one that belongs to someone else."""
+    p = db.get(Policy, policy_id)
+    if not p or p.patient_id != user.id:
+        raise HTTPException(404, "Policy not found.")
+    return p
+
+
+@app.get("/api/insurance/policies")
+def policies(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    rows = db.scalars(select(Policy).where(Policy.patient_id == user.id).order_by(Policy.id.desc()))
+    return [policy_out(p) for p in rows]
+
+
+@app.post("/api/insurance/policies")
+async def add_policy(file: UploadFile = File(...), title: str = Form(""),
+                     user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    """Only the words are kept, for searching. A policy never adds anything to the medical record."""
+    data, mime = await read_upload(file)
+    if mime not in ("application/pdf", "text/plain"):
+        raise HTTPException(415, "Please upload the policy as a PDF or text file.")
+    text = data.decode("utf-8", "replace") if mime == "text/plain" else await run_in_threadpool(ai.pdf_text, data, 300)
+    text = text.replace("\0", "").strip()[:coverage.MAX_POLICY_CHARS]
+    p = Policy(patient_id=user.id, text=text, status="ready" if text else "unreadable",
+               title=(title.strip() or (file.filename or "Policy").rsplit(".", 1)[0])[:200])
+    db.add(p)
+    db.commit()
+    return {"id": p.id, "status": p.status}
+
+
+@app.delete("/api/insurance/policies/{policy_id}")
+def delete_policy(policy_id: int, user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    db.delete(own_policy(db, user, policy_id))
+    db.commit()
+    return {"ok": True}
+
+
+class PolicyAskIn(BaseModel):
+    policy_id: int
+    question: str = Field("", max_length=500)
+
+
+@app.post("/api/insurance/ask")
+def ask_policy(body: PolicyAskIn, user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    p = own_policy(db, user, body.policy_id)
+    if len(body.question.strip()) < 3:
+        raise HTTPException(422, "Type a question first.")
+    limit(f"policy-ask:{user.id}", 30, 3600)
+    if p.status != "ready":
+        return {"found": False, "quotes": [], "by": "ai" if ai.ENABLED else "search",
+                "answer": f"The words in this file could not be read. Upload the policy as a text PDF or a text file. {coverage.ENDING}"}
+    try:
+        return coverage.ask_policy(p.text, body.question.strip())
+    except Exception as e:
+        logger.error("Policy question failed: %s", type(e).__name__)  # never log the question or the policy
+        raise HTTPException(502, "The assistant is not answering right now. Try again in a minute.")
 
 
 @app.get("/api/{path:path}", include_in_schema=False)
