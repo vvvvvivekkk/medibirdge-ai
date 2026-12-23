@@ -1,0 +1,14 @@
+NIZAM CITY HOSPITAL
+Abids, Hyderabad - 500001
+========================================================
+OPD CASE SHEET
+Name of Patient : Mr. Suresh Naidu        Age / Sex : 50 Y / M
+OP No : 41246     Date of visit : 23-May-2025
+PAST HISTORY : Known DM2
+Known Allergies : None reported
+TREATMENT ADVISED :
+| Sl | Medicine              | Frequency | Duration |
+| 1  | TAB GLYCOMET 100      | 1-0-1     | 30 days  |
+Review in OPD after 1 week.
+Consultant : Dr. Meera Krishnan, MS
+(Signature and seal)
