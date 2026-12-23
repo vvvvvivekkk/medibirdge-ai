@@ -1,0 +1,44 @@
+{
+ "paper_id": "P14-02",
+ "uploaded_by": "P14",
+ "true_patient": "P14",
+ "true_patient_name": "Arjun Mehta",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Arjun Mehta",
+ "name_variant": false,
+ "date": "2023-07-04",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Haemoglobin",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "12.5",
+   "unit": "g/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Absolute Eosinophil Count",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "567",
+   "unit": "cells/cumm"
+  }
+ ],
+ "role": "base"
+}
