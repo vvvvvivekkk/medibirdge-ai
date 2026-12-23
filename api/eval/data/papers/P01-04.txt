@@ -1,0 +1,13 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mrs. Lakshmi Goud            Sample Date : 07-Feb-2023
+Age / Sex : 51 Y / F                      Lab No      : KP42766
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+Thyroid Stimulating Hormone (TSH) 3.1      uIU/mL      0.4 - 4.0
+Haemoglobin (Hb)                  10.6     g/dL        12.0 - 16.0
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
