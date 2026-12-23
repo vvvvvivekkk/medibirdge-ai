@@ -1,0 +1,79 @@
+/* Design tokens. Every colour, size and timing in the app comes from here. */
+:root {
+  /* Colour: a quiet clinic. Teal is the brand and every action. Red, amber and green each mean one thing. */
+  --canvas: #f1f5f4;
+  --surface: #ffffff;
+  --surface-sunk: #f6f8f8;
+  --line: #d8e0de;
+  --line-strong: #7d8f8c;
+  --ink: #13262b;
+  --ink-2: #3f5357;
+  --ink-3: #5b6c70;
+
+  --brand: #0e5a63;
+  --brand-strong: #0a444b;
+  --brand-deep: #0b3f46;
+  --brand-tint: #e2eff0;
+  --brand-line: #a9cdd0;
+  --on-brand: #ffffff;
+
+  /* Red: allergies and danger only. */
+  --danger: #a3201a;
+  --danger-solid: #b3261e;
+  --danger-tint: #fdeceb;
+  --danger-line: #eeb1ab;
+  /* Amber: needs checking. */
+  --warn: #744700;
+  --warn-tint: #fff4d6;
+  --warn-line: #e5c56f;
+  /* Green: checked by a doctor. */
+  --ok: #1a6b39;
+  --ok-tint: #e5f3e9;
+  --ok-line: #a6d1b3;
+
+  /* Type: Atkinson Hyperlegible, made for readers with low vision. The mono cut is for codes read aloud. */
+  --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-code: "Atkinson Hyperlegible Mono", ui-monospace, "Roboto Mono", monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --leading: 1.5;
+  --leading-tight: 1.2;
+
+  /* Space: a 4px grid. */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.25rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s10: 2.5rem;
+  --s12: 3rem;
+  --s16: 4rem;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  --e1: 0 1px 2px rgb(19 38 43 / 0.06);
+  --e2: 0 2px 4px rgb(19 38 43 / 0.05), 0 8px 20px rgb(19 38 43 / 0.07);
+  --e3: 0 -2px 8px rgb(19 38 43 / 0.06), 0 16px 48px rgb(19 38 43 / 0.22);
+
+  --fast: 120ms;
+  --base: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --tap: 2.75rem; /* 44px: the smallest thing a finger should have to hit */
+  --topbar: 3.5rem;
+  --tabbar: 4rem;
+  --side: 16.5rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
