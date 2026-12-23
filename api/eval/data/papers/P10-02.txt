@@ -1,0 +1,14 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mr. Karthik Iyer             Sample Date : 25-Aug-2022
+Age / Sex : 27 Y / M                      Lab No      : KP63302
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+Haemoglobin (Hb)                  11.5     g/dL        12.0 - 16.0
+Cholesterol, Total                256      mg/dL       < 200
+25-OH Vitamin D                   35       ng/mL       30 - 100
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
