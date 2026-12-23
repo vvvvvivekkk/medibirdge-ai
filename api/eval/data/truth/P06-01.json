@@ -1,0 +1,44 @@
+{
+ "paper_id": "P06-01",
+ "uploaded_by": "P06",
+ "true_patient": "P06",
+ "true_patient_name": "Ayesha Sheikh",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Ayesha Sheikh",
+ "name_variant": false,
+ "date": "2023-01-16",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Viral fever",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "5 ml",
+   "frequency": "TDS",
+   "frequency_text": "1-1-1",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
