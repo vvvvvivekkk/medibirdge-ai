@@ -33,7 +33,7 @@ export function DocumentPage({ user }: { user: User }) {
         <section>
           <h2>What was copied from it</h2>
           {d.status === "reading" && <p role="status">Reading this paper. It usually takes less than a minute.</p>}
-          {d.facts.map((f) => <FactRow key={f.id} fact={f} patientId={d.patient_id} role={user.role} onChange={reload} />)}
+          {d.facts.map((f) => <FactRow key={f.id} fact={f} patientId={d.patient_id} role={patient ? "patient" : "doctor"} onChange={reload} />)}
           {d.status === "read" && d.facts.length > 0 && <p className="quiet">Compare these with the paper. Tap one if something looks wrong.</p>}
           {patient && d.status === "wrong_name" && <Action kind="main" run={() => again(true)}>This paper is mine</Action>}
           {patient && d.status === "failed" && <Action kind="main" run={() => again(false)}>Try reading again</Action>}
