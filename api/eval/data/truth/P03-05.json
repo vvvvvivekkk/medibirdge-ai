@@ -1,0 +1,61 @@
+{
+ "paper_id": "P03-05",
+ "uploaded_by": "P03",
+ "true_patient": "P08",
+ "true_patient_name": "Suresh Naidu",
+ "belongs_to_uploader": false,
+ "wrong_patient_kind": "name_not_readable",
+ "name_as_written": "Suresh Naidu",
+ "name_variant": false,
+ "date": "2023-07-22",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "has_stopped_later",
+  "dose_change_old",
+  "wrong_patient"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Glimepiride",
+   "also": [],
+   "dose": "1 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "wrong_patient"
+}
