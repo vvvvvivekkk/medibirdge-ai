@@ -1,0 +1,16 @@
+NIZAM CITY HOSPITAL
+Abids, Hyderabad - 500001
+========================================================
+OPD CASE SHEET
+Name of Patient : Mrs. Saraswathi Pillai        Age / Sex : 74 Y / F
+OP No : 10229     Date of visit : 27-Dec-2022
+PAST HISTORY : Known DM2 / HTN
+Known Allergies : None reported
+TREATMENT ADVISED :
+| Sl | Medicine              | Frequency | Duration |
+| 1  | TAB GLYCOMET 500      | 1-0-1     | 30 days  |
+| 2  | TAB AMLONG 5          | 1-0-0     | 30 days  |
+| 3  | TAB AMARYL 1          | 1-0-0     | 30 days  |
+Review in OPD after 1 week.
+Consultant : Dr. Meera Krishnan, MS
+(Signature and seal)
