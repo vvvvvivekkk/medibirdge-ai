@@ -1,0 +1,12 @@
+Deccan Diagnostics
+Plot 9, Main Road, Karimnagar
+Patient: Sunitha Reddy
+Age/Sex: 60 Y / F
+Date: 02/09/2023
+Ref. by: Self
+LABORATORY REPORT
+Total Cholesterol: 216 mg/dL
+LDL Cholesterol: 108 mg/dL
+Serum Creatinine: 1.1 mg/dL
+--- End of report ---
+Dr. L. Prasad, MD (Pathology)
