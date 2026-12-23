@@ -23,33 +23,39 @@ flowchart LR
 | File store | Stores original papers | A folder | Encrypted cloud storage in India |
 | AI | Reads papers, answers questions | Claude API | Same, after a privacy and contract review |
 
-## 2. How the doctor knows the history at the appointment
+## 2. How the hospital opens a record
+
+The patient owns the record, like documents in DigiLocker. The hospital uses MediBridge software and opens it with the patient's OTP.
 
 ```mermaid
 sequenceDiagram
   actor P as Patient
   participant S as MediBridge
+  actor R as Reception
   actor D as Doctor
-  P->>S: Books a time and chooses "Yes, share it"
-  S->>S: Creates permission for this doctor only
-  D->>S: Opens the appointment list
-  S-->>D: Allergies, current medicines, conditions, things to check
-  D->>S: Opens the full record
-  S->>S: Writes it in the patient's access log
+  P->>R: Gives health ID or phone number
+  R->>S: Types it and chooses the doctor
+  S-->>P: Shows an OTP with the hospital's name
+  P->>R: Tells the OTP
+  R->>S: Types the OTP
+  S-->>R: Name and date of birth only
+  S-->>D: Allergies, medicines, conditions, test results
   Note over P,D: The consultation
-  D->>S: Saves diagnosis, new medicines, stopped medicines
-  S-->>D: Warns if a medicine clashes with a recorded allergy
-  S-->>P: The record is updated for the next visit
+  D->>S: Saves diagnosis, medicines and food advice
+  S-->>P: Updated record, reminders and food advice
 ```
 
-| Situation | How the doctor gets access | How long |
-| --- | --- | --- |
-| Booked and shared | Automatic, before the patient arrives | From booking until 24 hours after the appointment |
-| Booked, not shared | Patient taps "Share my history" later, or shows a code | As above, or 24 hours for a code |
-| Walk-in | Patient shows a 6-digit code. It works once, for 10 minutes | 24 hours |
-| Cancelled, or patient taps "Stop access" | Access given for that booking, or all access for that doctor, ends at once | None |
+| Rule | Value |
+| --- | --- |
+| OTP | 6 digits, 5 minutes, works once, ends after 5 wrong tries |
+| Who gets access | One named doctor, not the whole hospital |
+| How long | 24 hours, or until the patient stops it |
+| Reception | Sees name, date of birth and time. Never medical details |
+| Wrong ID | The hospital gets the same answer as for a real ID, so it cannot find out who has an account |
 
-Permission goes to **one named doctor**, not to everybody in the hospital. Reception and nurse accounts are not built yet. When they are, reception should see the booking but not medical details.
+A doctor can also do this without a receptionist. Patients can book ahead and share when booking; that access lasts until 24 hours after the appointment.
+
+**The OTP appears inside the patient's app.** SMS is not connected yet. It needs an SMS company and sender registration in India. The place to add it is marked in `ask_for_record` in `api/app/main.py`.
 
 **Emergency access is not built.** Opening a record without permission needs legal and clinical rules first.
 
@@ -64,18 +70,27 @@ Permission goes to **one named doctor**, not to everybody in the hospital. Recep
 | Summary | `/` after login | The same front sheet the doctor sees |
 | Papers | `/records` | Take a photo, upload, type in, see the full history |
 | One paper | `/document/:id` | The original beside what was copied from it |
-| Doctors | `/appointments` | Book, share, cancel |
-| Sharing | `/sharing` | Who has access, stop access, make a code, access log |
-| Ask | `/ask` | Questions about the record, answered with sources |
+| Daily | `/daily` | Medicines to take today, reminders, food |
+| Hospital | `/hospital` | Health ID, who has access, stop access, access log |
+| Book a doctor | `/appointments` | Book, share, cancel |
+| Ask | `/ask` | Questions, simple explanations, what to ask the doctor |
+
+An OTP request appears on top of every patient page.
+
+### Reception
+
+| Page | Address | What it does |
+| --- | --- | --- |
+| Reception | `/` after login | Ask for a record, enter the OTP, see today's patients |
 
 ### Doctor
 
 | Page | Address | What it does |
 | --- | --- | --- |
-| Appointments | `/` after login | Each patient with allergies, medicines and conditions; box for a walk-in code |
+| Patients | `/` after login | Open with OTP; each patient with allergies, medicines and conditions |
 | Record: Summary | `/patient/:id` | Front sheet; confirm, correct or reject each entry |
 | Record: Full history | `?tab=history` | Every paper and visit by date |
-| Record: Add today's visit | `?tab=visit` | Diagnosis, new and stopped medicines, allergy warning |
+| Record: Add today's visit | `?tab=visit` | Diagnosis, new and stopped medicines, food advice, allergy warning |
 
 ## 4. The life of one paper
 
@@ -100,6 +115,10 @@ A patient can report a mistake but cannot hide an entry. A doctor will always se
 | --- | --- | --- |
 | Read a photo or scan | AI | Every hospital's paper looks different |
 | Answer a question about the record | AI, using only stored facts | People ask in their own words |
+| Explain the record in simple words, prepare questions | AI, using only stored facts | Same reason, in the patient's language |
+| Suggest a day of food | AI, then checked by rules | Rules drop meals that match a recorded allergy |
+| Decide who must not get a food plan | Plain rules | Kidney disease, pregnancy, insulin and similar need a professional |
+| Medicine reminder times | Plain rules, confirmed by the patient | A wrong time could cause harm |
 | Build the doctor's summary | Plain rules | Same facts must always give the same page |
 | Allergy and dose warnings | Plain rules | Must be testable and explainable |
 | Decide who can open a record | Plain rules | Never leave security to AI |
@@ -115,6 +134,10 @@ erDiagram
   USERS ||--o{ FACTS : has
   USERS ||--o{ APPOINTMENTS : books
   USERS ||--o{ CONSENTS : gives
+  USERS ||--o{ ACCESS_REQUESTS : "gets OTP for"
+  ACCESS_REQUESTS ||--o| CONSENTS : creates
+  FACTS ||--o| REMINDERS : has
+  REMINDERS ||--o{ DOSE_LOG : "marked in"
   USERS ||--o{ ACCESS_LOG : "is shown"
   APPOINTMENTS ||--o| CONSENTS : creates
   APPOINTMENTS ||--o| VISITS : "ends as"
@@ -130,22 +153,32 @@ erDiagram
 Built:
 
 - Passwords are stored as scrypt hashes. Logins last 12 hours and can be ended.
-- New doctor accounts are blocked until an administrator approves their registration number.
+- New doctor and reception accounts are blocked until an administrator approves them.
 - Every medical address on the server goes through one check, `open_record`.
-- Codes and logins have a limit on wrong tries.
+- OTPs and logins have a limit on wrong tries.
 - File type is decided from the content, with a 10 MB limit.
 - Viewing, adding, checking and sharing are written to a log the patient can read.
 
 Needed before real patients:
 
-- Phone OTP login and a second step for doctors
+- SMS to confirm phone numbers and send OTPs, and a second login step for hospital staff
+- A proper list of hospitals. Today, reception and doctors are matched by the hospital name they typed
+- A dietitian's review of the food plans
 - Encrypted storage, backups and a tested restore
 - Account deletion and data export
 - An independent security test
 - A legal review for the Digital Personal Data Protection Act and medical device rules
 - A pharmacist-reviewed drug database
 
-## 8. Android app plan
+## 8. Daily care
+
+**Medicine reminders.** Only current medicines that a doctor has checked can have reminders. "Twice a day" or "1-0-1" becomes suggested times, and the patient confirms them. If the wording is unclear, such as "once a week" or "if needed", the app suggests nothing. When a doctor stops a medicine, its reminder disappears.
+
+**Alarms.** A website cannot reliably ring a phone, so the patient adds alarms to the phone calendar. They say "Medicine time" without a name, because an old alarm must never tell someone to take a stopped medicine. The Android app will have its own notifications.
+
+**Food.** The doctor's advice is shown first. The suggestion covers one day, has no calorie or weight targets, and says a doctor has not checked it.
+
+## 9. Android app plan
 
 The website already works on phones and can be added to the home screen. For a real Android app:
 
@@ -153,18 +186,18 @@ The website already works on phones and can be added to the home screen. For a r
 2. Open the `android/` folder in **Android Studio** to run it on an emulator or your phone.
 3. Make the app log in with `client: "mobile"` and keep the returned token in Android's secure storage. The server already supports this.
 4. Set the server's https address in the app, and allow the app's address on the server (CORS).
-5. Add the native camera, then appointment notifications.
+5. Add the native camera, then notifications for OTP requests and medicines.
 6. Test, then make a signed build for the Play Store.
 
 A separate Kotlin app is only worth it if the app later needs something Capacitor cannot do.
 
-## 9. Roadmap
+## 10. Roadmap
 
 | Phase | Work | State |
 | --- | --- | --- |
-| 1 | Records, sharing, appointments, doctor summary, visit update | Built |
-| 2 | Test AI reading on sample papers, Telugu and Hindi screens | Next |
+| 1 | Records, OTP access, reception, doctor summary, visit update, reminders, food, assistant | Built |
+| 2 | Test all AI jobs on sample papers, connect SMS | Next |
 | 3 | Android app | Planned |
-| 4 | Hospital accounts: reception, nurses, doctor timings | Planned |
+| 4 | Nurses, reception adding new patients, doctor timings, all screens in Telugu and Hindi | Planned |
 | 5 | ABHA and ABDM connection, insurance and scheme help | Planned |
 | 6 | Small pilot with approvals | After the safety list above |
