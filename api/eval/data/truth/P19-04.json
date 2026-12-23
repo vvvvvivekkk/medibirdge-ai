@@ -1,0 +1,66 @@
+{
+ "paper_id": "P19-04",
+ "uploaded_by": "P19",
+ "true_patient": "P19",
+ "true_patient_name": "Sneha Kulkarni",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Sneha Kulkarni",
+ "name_variant": false,
+ "date": "2025-02-11",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "discharge_summary",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Right inguinal hernia",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "procedure",
+   "name": "Hernioplasty",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "650 mg",
+   "frequency": "TDS",
+   "frequency_text": "thrice a day",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Pantoprazole",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
