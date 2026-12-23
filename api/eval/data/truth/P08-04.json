@@ -1,0 +1,55 @@
+{
+ "paper_id": "P08-04",
+ "uploaded_by": "P08",
+ "true_patient": "P08",
+ "true_patient_name": "Suresh Naidu",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Suresh Naidu",
+ "name_variant": false,
+ "date": "2025-05-23",
+ "hospital": "H6",
+ "hospital_name": "NIZAM CITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": true,
+ "noisy_copy_of": "P08-03",
+ "duplicate_of": null,
+ "tags": [
+  "dose_change_new"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "GLYCOMET",
+   "also": [
+    "Metformin"
+   ],
+   "dose": "1000 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": "",
+   "as_written": {
+    "name": "GLYCOMET",
+    "dose": "100 mg"
+   },
+   "noise": "number_dropped_digit"
+  }
+ ],
+ "role": "noisy"
+}
