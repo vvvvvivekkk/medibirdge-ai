@@ -1,0 +1,14 @@
+NIZAM CITY HOSPITAL
+Abids, Hyderabad - 500001
+========================================================
+OPD CASE SHEET
+Name of Patient : Mr. Gopal Yadav        Age / Sex : 51 Y / M
+OP No : 67196     Date of visit : 23-Jun-2022
+PAST HISTORY : Known HTN
+Known Allergies : Penicillin
+TREATMENT ADVISED :
+| Sl | Medicine              | Frequency | Duration |
+| 1  | TAB TELMA 40          | 1-0-0     | 30 days  |
+Review in OPD after 1 week.
+Consultant : Dr. Meera Krishnan, MS
+(Signature and seal)
