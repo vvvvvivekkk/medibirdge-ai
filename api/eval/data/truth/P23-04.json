@@ -1,0 +1,44 @@
+{
+ "paper_id": "P23-04",
+ "uploaded_by": "P23",
+ "true_patient": "P23",
+ "true_patient_name": "Bhavani Chary",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Bhavani Chary",
+ "name_variant": false,
+ "date": "2024-02-01",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "HbA1c",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "8.0",
+   "unit": "%"
+  },
+  {
+   "type": "lab",
+   "name": "Fasting Blood Sugar",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "167",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
