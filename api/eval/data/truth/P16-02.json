@@ -1,0 +1,44 @@
+{
+ "paper_id": "P16-02",
+ "uploaded_by": "P16",
+ "true_patient": "P16",
+ "true_patient_name": "Prakash Rao",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Prakash Rao",
+ "name_variant": false,
+ "date": "2024-05-28",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Glycosylated Hb (HbA1c)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "6.9",
+   "unit": "%"
+  },
+  {
+   "type": "lab",
+   "name": "Glucose - Fasting (FBS)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "139",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
