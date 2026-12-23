@@ -1,0 +1,46 @@
+{
+ "paper_id": "P15-04",
+ "uploaded_by": "P15",
+ "true_patient": "P15",
+ "true_patient_name": "Kavitha Rao",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Kavitha Rao",
+ "name_variant": false,
+ "date": "2022-04-19",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": "P15-01",
+ "tags": [
+  "dose_change_old"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypothyroidism",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Levothyroxine",
+   "also": [],
+   "dose": "50 mcg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "duplicate"
+}
