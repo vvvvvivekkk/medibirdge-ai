@@ -1,0 +1,9 @@
+{
+  "name": "MediBridge AI",
+  "short_name": "MediBridge",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef5f6",
+  "theme_color": "#0d5c63",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
