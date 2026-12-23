@@ -1,0 +1,76 @@
+{
+ "paper_id": "P12-05",
+ "uploaded_by": "P12",
+ "true_patient": "P12",
+ "true_patient_name": "Joseph Thomas",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Joseph Thomas",
+ "name_variant": false,
+ "date": "2025-02-22",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": true,
+ "noisy_copy_of": "P12-04",
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Acute pharyngitis",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Amoxicillin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "TDS",
+   "frequency_text": "thrice a day",
+   "duration_days": 5,
+   "value": "",
+   "unit": "",
+   "as_written": {
+    "name": "Amoxicillin",
+    "dose": "050 mg"
+   },
+   "noise": "number_swapped_digits"
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "650 mg",
+   "frequency": "SOS",
+   "frequency_text": "when needed",
+   "duration_days": 0,
+   "value": "",
+   "unit": "",
+   "as_written": {
+    "name": "Paracetamol",
+    "dose": "65 mg"
+   },
+   "noise": "number_dropped_digit"
+  }
+ ],
+ "role": "noisy"
+}
