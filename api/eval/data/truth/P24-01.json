@@ -1,0 +1,55 @@
+{
+ "paper_id": "P24-01",
+ "uploaded_by": "P24",
+ "true_patient": "P24",
+ "true_patient_name": "Naveen Varma",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Naveen Varma",
+ "name_variant": false,
+ "date": "2022-04-06",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Asthma",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Montelukast",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "once a day at night",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Salbutamol",
+   "also": [],
+   "dose": "100 mcg",
+   "frequency": "SOS",
+   "frequency_text": "2 puffs when needed",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
