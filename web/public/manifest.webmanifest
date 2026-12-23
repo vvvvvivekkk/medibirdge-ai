@@ -1,9 +1,10 @@
 {
-  "name": "MediBridge AI",
+  "name": "MediBridge",
   "short_name": "MediBridge",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eef5f6",
-  "theme_color": "#0d5c63",
+  "description": "One medical history for every hospital visit. The patient decides who can open it.",
+  "background_color": "#f1f5f4",
+  "theme_color": "#0e5a63",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
