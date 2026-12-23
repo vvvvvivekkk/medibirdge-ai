@@ -58,14 +58,16 @@ def run() -> None:
             sys.exit("The database already has people in it. Nothing was changed.")
         pw = hash_password(PASSWORD)
         ramesh = User(role="patient", name="Ramesh Kumar", email="ramesh@example.com", password_hash=pw,
-                      dob="1968-04-12", sex="Male", blood_group="B+", emergency_contact="Sita Kumar (wife)")
+                      health_id="482173952046", phone="9000000001", food="vegetarian", dob="1968-04-12", sex="Male", blood_group="B+", emergency_contact="Sita Kumar (wife)")
         lakshmi = User(role="patient", name="Lakshmi Devi", email="lakshmi@example.com", password_hash=pw,
-                       dob="1990-09-30", sex="Female")
+                       health_id="731904628815", phone="9000000002", dob="1990-09-30", sex="Female")
         anita = User(role="doctor", name="Dr. Anita Rao", email="anita@example.com", password_hash=pw,
                      speciality="General physician", hospital="Hope Hospital", reg_no="DEMO-001", approved=True)
         imran = User(role="doctor", name="Dr. Imran Ali", email="imran@example.com", password_hash=pw,
                      speciality="Heart specialist", hospital="Hope Hospital", reg_no="DEMO-002", approved=True)
-        db.add_all([ramesh, lakshmi, anita, imran])
+        desk = User(role="staff", name="Hope Hospital Reception", email="desk@example.com", password_hash=pw,
+                    hospital="Hope Hospital", approved=True)
+        db.add_all([ramesh, lakshmi, anita, imran, desk])
         db.flush()
         ids = []
         for title, text in PAPERS:
@@ -88,7 +90,8 @@ def run() -> None:
     for i in ids:
         read_in_background(i)
     print(f"Ready. Password for everyone: {PASSWORD}\n  patient  ramesh@example.com\n  patient  lakshmi@example.com"
-          "\n  doctor   anita@example.com\n  doctor   imran@example.com")
+          "\n  doctor   anita@example.com\n  doctor   imran@example.com\n  reception  desk@example.com"
+          "\nRamesh: health ID 4821 7395 2046, phone 90000 00001")
 
 
 if __name__ == "__main__":
