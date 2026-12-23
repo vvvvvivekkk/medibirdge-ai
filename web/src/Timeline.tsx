@@ -20,6 +20,7 @@ export function Timeline({ items, patientId, role, onChange }: {
             <p>{[i.kind === "document" && DOC_KIND[i.doc_kind ?? "other"], i.subtitle].filter(Boolean).join(", ")}</p>
             {i.status && STATUS[i.status] && <p className="state">{STATUS[i.status]}</p>}
             {i.complaint && <p>Reason: {i.complaint}</p>}
+            {i.diet && <p>Food advice: {i.diet}</p>}
             {i.notes && <p>Notes: {i.notes}</p>}
             {i.facts.map((f) => <FactRow key={f.id} fact={f} patientId={patientId} role={role} onChange={onChange} />)}
           </div>
