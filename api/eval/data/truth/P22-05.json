@@ -1,0 +1,68 @@
+{
+ "paper_id": "P22-05",
+ "uploaded_by": "P22",
+ "true_patient": "P14",
+ "true_patient_name": "Arjun Mehta",
+ "belongs_to_uploader": false,
+ "wrong_patient_kind": "different_name",
+ "name_as_written": "Mr. Arjun Mehta",
+ "name_variant": false,
+ "date": "2023-01-03",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "wrong_patient"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Asthma",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "allergy",
+   "name": "Peanuts",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Montelukast",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "once a day at night",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Salbutamol",
+   "also": [],
+   "dose": "100 mcg",
+   "frequency": "SOS",
+   "frequency_text": "2 puffs when needed",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "wrong_patient"
+}
