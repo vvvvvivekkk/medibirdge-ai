@@ -1,0 +1,14 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mr. Ramesh Goud              Sample Date : 09-May-2024
+Age / Sex : 56 Y / M                      Lab No      : KP45953
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+LDL Cholesterol (Direct)          85       mg/dL       < 100
+Cholesterol, Total                215      mg/dL       < 200
+Glucose - Fasting (FBS)           144      mg/dL       70 - 100
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
