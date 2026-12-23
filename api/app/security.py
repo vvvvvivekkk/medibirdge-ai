@@ -125,10 +125,10 @@ def open_record(db: Session, user: User, patient_id: str | int) -> User:
     raise HTTPException(403, "You do not have the patient's permission to open this record.")
 
 
-def log(db: Session, patient_id: int, actor: User, action: str) -> None:
+def log(db: Session, patient_id: int, actor: User, action: str, every_time: bool = False) -> None:
     """Write to the access log. The same action within 10 minutes is written once."""
     seen = db.scalars(select(AccessLog).where(
         AccessLog.patient_id == patient_id, AccessLog.actor_id == actor.id,
         AccessLog.action == action, AccessLog.at > now() - timedelta(minutes=10))).first()
-    if not seen:
+    if every_time or not seen:
         db.add(AccessLog(patient_id=patient_id, actor_id=actor.id, action=action))
