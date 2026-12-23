@@ -1,0 +1,44 @@
+{
+ "paper_id": "P12-03",
+ "uploaded_by": "P12",
+ "true_patient": "P12",
+ "true_patient_name": "Joseph Thomas",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Joseph Thomas",
+ "name_variant": false,
+ "date": "2024-03-10",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Telmisartan",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
