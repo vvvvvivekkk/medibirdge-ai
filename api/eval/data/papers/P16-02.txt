@@ -1,0 +1,13 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mr. Prakash Rao              Sample Date : 28-May-2024
+Age / Sex : 74 Y / M                      Lab No      : KP91918
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+Glycosylated Hb (HbA1c)           6.9      %           4.0 - 5.6
+Glucose - Fasting (FBS)           139      mg/dL       70 - 100
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
