@@ -1,0 +1,15 @@
+NIZAM CITY HOSPITAL
+Abids, Hyderabad - 500001
+========================================================
+OPD CASE SHEET
+Name of Patient : Mrs. Meenakshi Iyer        Age / Sex : 57 Y / F
+OP No : 19918     Date of visit : 24-Oct-2023
+PAST HISTORY : Known DM2 / HTN
+Known Allergies : None reported
+TREATMENT ADVISED :
+| Sl | Medicine              | Frequency | Duration |
+| 1  | TAB GLYCOMET 1000     | 1-0-1     | 30 days  |
+| 2  | TAB TELMA 80          | 1-0-0     | 30 days  |
+Review in OPD after 1 week.
+Consultant : Dr. Meera Krishnan, MS
+(Signature and seal)
