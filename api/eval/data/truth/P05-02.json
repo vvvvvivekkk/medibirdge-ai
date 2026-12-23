@@ -1,0 +1,44 @@
+{
+ "paper_id": "P05-02",
+ "uploaded_by": "P05",
+ "true_patient": "P05",
+ "true_patient_name": "Imran Sheikh",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Imran Sheikh",
+ "name_variant": false,
+ "date": "2023-08-07",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Absolute Eosinophil Count (AEC)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "594",
+   "unit": "cells/cumm"
+  },
+  {
+   "type": "lab",
+   "name": "Haemoglobin (Hb)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "11.4",
+   "unit": "g/dL"
+  }
+ ],
+ "role": "base"
+}
