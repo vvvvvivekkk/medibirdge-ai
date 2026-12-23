@@ -1,0 +1,18 @@
+NIZAM CITY HOSPITAL
+Abids, Hyderabad - 500001
+========================================================
+DISCHARGE SUMMARY
+Name of Patient : Mr. Gopal Yadav        Age / Sex : 53 Y / M
+IP No : 55325     D.O.A : 30-Aug-2024     D.O.D : 03-Sep-2024
+PAST HISTORY : Known HTN
+Known Allergies : None reported
+FINAL DIAGNOSIS : Renal colic
+COURSE IN HOSPITAL : Patient was admitted with the above complaints and treated with
+Inj. Ceftriaxone 1 g IV BD for 3 days, IV fluids and supportive care. Condition at discharge: stable.
+ADVICE ON DISCHARGE :
+| Sl | Medicine              | Frequency | Duration |
+| 1  | TAB DOLO 650          | 1-1-1     | 3 days   |
+| 2  | TAB PAN 40            | 1-0-0     | 5 days   |
+Review in OPD after 1 week.
+Consultant : Dr. Meera Krishnan, MS
+(Signature and seal)
