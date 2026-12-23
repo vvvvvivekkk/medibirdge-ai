@@ -1,0 +1,44 @@
+{
+ "paper_id": "P25-02",
+ "uploaded_by": "P25",
+ "true_patient": "P25",
+ "true_patient_name": "Saraswathi Pillai",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "P. Saraswati",
+ "name_variant": true,
+ "date": "2023-08-30",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "LDL Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "150",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Post Prandial Blood Sugar",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "161",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
