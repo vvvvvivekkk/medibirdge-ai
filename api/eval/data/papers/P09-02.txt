@@ -1,0 +1,14 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mrs. Padma Naidu             Sample Date : 12-Aug-2022
+Age / Sex : 44 Y / F                      Lab No      : KP40710
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+Glucose - Fasting (FBS)           165      mg/dL       70 - 100
+Haemoglobin (Hb)                  12.6     g/dL        12.0 - 16.0
+Thyroid Stimulating Hormone (TSH) 3.3      uIU/mL      0.4 - 4.0
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
