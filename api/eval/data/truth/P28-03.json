@@ -1,0 +1,44 @@
+{
+ "paper_id": "P28-03",
+ "uploaded_by": "P28",
+ "true_patient": "P28",
+ "true_patient_name": "Abdul Rahman",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Abdul Rahman",
+ "name_variant": false,
+ "date": "2025-06-30",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Type 2 diabetes",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "twice a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
