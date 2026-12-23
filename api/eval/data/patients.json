@@ -1,0 +1,833 @@
+[
+ {
+  "id": "P01",
+  "name": "Ramesh Goud",
+  "sex": "M",
+  "dob": "1968-06-15",
+  "conditions": [
+   "Type 2 diabetes",
+   "Hypertension"
+  ],
+  "allergy": "Penicillin",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   },
+   {
+    "name": "Telmisartan",
+    "dose": "80 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P01-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P01-04",
+   "P01-01",
+   "P01-05",
+   "P01-02",
+   "P01-03"
+  ]
+ },
+ {
+  "id": "P02",
+  "name": "Lakshmi Goud",
+  "sex": "F",
+  "dob": "1972-06-15",
+  "conditions": [
+   "Hypothyroidism"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Levothyroxine",
+    "dose": "75 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P02-01",
+   "P02-06",
+   "P02-02",
+   "P02-05",
+   "P02-03",
+   "P02-04"
+  ]
+ },
+ {
+  "id": "P03",
+  "name": "Venkat Reddy",
+  "sex": "M",
+  "dob": "1959-06-15",
+  "conditions": [
+   "Type 2 diabetes",
+   "Hypertension"
+  ],
+  "allergy": "Sulfa",
+  "allergy_only_one_hospital": true,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   },
+   {
+    "name": "Amlodipine",
+    "dose": "10 mg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P03-01",
+   "P03-02",
+   "P03-05",
+   "P03-03",
+   "P03-06",
+   "P03-04"
+  ]
+ },
+ {
+  "id": "P04",
+  "name": "Sunitha Reddy",
+  "sex": "F",
+  "dob": "1963-06-15",
+  "conditions": [
+   "Hypertension"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Atorvastatin",
+    "dose": "10 mg"
+   },
+   {
+    "name": "Telmisartan",
+    "dose": "40 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P04-01",
+   "name": "Atorvastatin",
+   "dose": "10 mg"
+  },
+  "papers": [
+   "P04-05",
+   "P04-01",
+   "P04-06",
+   "P04-02",
+   "P04-03",
+   "P04-04"
+  ]
+ },
+ {
+  "id": "P05",
+  "name": "Imran Sheikh",
+  "sex": "M",
+  "dob": "1981-06-15",
+  "conditions": [
+   "Asthma"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Doxofylline",
+    "dose": "400 mg"
+   },
+   {
+    "name": "Montelukast",
+    "dose": "10 mg"
+   },
+   {
+    "name": "Salbutamol",
+    "dose": "100 mcg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P05-01",
+   "name": "Doxofylline",
+   "dose": "400 mg"
+  },
+  "papers": [
+   "P05-01",
+   "P05-02",
+   "P05-03",
+   "P05-05",
+   "P05-04"
+  ]
+ },
+ {
+  "id": "P06",
+  "name": "Ayesha Sheikh",
+  "sex": "F",
+  "dob": "2015-06-15",
+  "conditions": [],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P06-01",
+   "P06-04",
+   "P06-02",
+   "P06-03"
+  ]
+ },
+ {
+  "id": "P07",
+  "name": "Anjali Deshmukh",
+  "sex": "F",
+  "dob": "1990-06-15",
+  "conditions": [
+   "Hypothyroidism"
+  ],
+  "allergy": "Penicillin",
+  "allergy_only_one_hospital": true,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Levothyroxine",
+    "dose": "75 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P07-01",
+   "P07-02",
+   "P07-03",
+   "P07-04"
+  ]
+ },
+ {
+  "id": "P08",
+  "name": "Suresh Naidu",
+  "sex": "M",
+  "dob": "1975-06-15",
+  "conditions": [
+   "Type 2 diabetes"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P08-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P08-01",
+   "P08-02",
+   "P08-03",
+   "P08-04"
+  ]
+ },
+ {
+  "id": "P09",
+  "name": "Padma Naidu",
+  "sex": "F",
+  "dob": "1978-06-15",
+  "conditions": [],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P09-01",
+   "P09-02"
+  ]
+ },
+ {
+  "id": "P10",
+  "name": "Karthik Iyer",
+  "sex": "M",
+  "dob": "1995-06-15",
+  "conditions": [],
+  "allergy": "Dust",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P10-01",
+   "P10-02",
+   "P10-03",
+   "P10-05",
+   "P10-04"
+  ]
+ },
+ {
+  "id": "P11",
+  "name": "Meenakshi Iyer",
+  "sex": "F",
+  "dob": "1966-06-15",
+  "conditions": [
+   "Type 2 diabetes",
+   "Hypertension"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   },
+   {
+    "name": "Telmisartan",
+    "dose": "80 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P11-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P11-01",
+   "P11-02",
+   "P11-04",
+   "P11-03"
+  ]
+ },
+ {
+  "id": "P12",
+  "name": "Joseph Thomas",
+  "sex": "M",
+  "dob": "1955-06-15",
+  "conditions": [
+   "Hypertension"
+  ],
+  "allergy": "NSAIDs",
+  "allergy_only_one_hospital": true,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Telmisartan",
+    "dose": "40 mg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P12-01",
+   "P12-02",
+   "P12-03",
+   "P12-04",
+   "P12-05"
+  ]
+ },
+ {
+  "id": "P13",
+  "name": "Fatima Begum",
+  "sex": "F",
+  "dob": "1970-06-15",
+  "conditions": [
+   "Type 2 diabetes"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "500 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P13-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P13-01",
+   "P13-02",
+   "P13-03",
+   "P13-04",
+   "P13-05",
+   "P13-06"
+  ]
+ },
+ {
+  "id": "P14",
+  "name": "Arjun Mehta",
+  "sex": "M",
+  "dob": "2001-06-15",
+  "conditions": [
+   "Asthma"
+  ],
+  "allergy": "Peanuts",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Montelukast",
+    "dose": "10 mg"
+   },
+   {
+    "name": "Salbutamol",
+    "dose": "100 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P14-01",
+   "P14-05",
+   "P14-02",
+   "P14-03",
+   "P14-04"
+  ]
+ },
+ {
+  "id": "P15",
+  "name": "Kavitha Rao",
+  "sex": "F",
+  "dob": "1984-06-15",
+  "conditions": [
+   "Hypothyroidism"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Levothyroxine",
+    "dose": "75 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P15-01",
+   "P15-04",
+   "P15-02",
+   "P15-03"
+  ]
+ },
+ {
+  "id": "P16",
+  "name": "Prakash Rao",
+  "sex": "M",
+  "dob": "1950-06-15",
+  "conditions": [
+   "Type 2 diabetes",
+   "Hypertension"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   },
+   {
+    "name": "Telmisartan",
+    "dose": "80 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P16-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P16-04",
+   "P16-01",
+   "P16-05",
+   "P16-02",
+   "P16-03",
+   "P16-06"
+  ]
+ },
+ {
+  "id": "P17",
+  "name": "Divya Nair",
+  "sex": "F",
+  "dob": "1998-06-15",
+  "conditions": [],
+  "allergy": "Penicillin",
+  "allergy_only_one_hospital": true,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P17-01",
+   "P17-02",
+   "P17-03",
+   "P17-05",
+   "P17-04"
+  ]
+ },
+ {
+  "id": "P18",
+  "name": "Harish Patil",
+  "sex": "M",
+  "dob": "1979-06-15",
+  "conditions": [
+   "Hypertension"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Atorvastatin",
+    "dose": "10 mg"
+   },
+   {
+    "name": "Amlodipine",
+    "dose": "5 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P18-01",
+   "name": "Atorvastatin",
+   "dose": "10 mg"
+  },
+  "papers": [
+   "P18-01",
+   "P18-02",
+   "P18-03",
+   "P18-04"
+  ]
+ },
+ {
+  "id": "P19",
+  "name": "Sneha Kulkarni",
+  "sex": "F",
+  "dob": "1992-06-15",
+  "conditions": [],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P19-01",
+   "P19-02",
+   "P19-05",
+   "P19-06",
+   "P19-03",
+   "P19-04"
+  ]
+ },
+ {
+  "id": "P20",
+  "name": "Mohammed Yusuf",
+  "sex": "M",
+  "dob": "1962-06-15",
+  "conditions": [
+   "Type 2 diabetes"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P20-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P20-01",
+   "P20-02",
+   "P20-03",
+   "P20-04",
+   "P20-05"
+  ]
+ },
+ {
+  "id": "P21",
+  "name": "Rekha Sharma",
+  "sex": "F",
+  "dob": "1958-06-15",
+  "conditions": [
+   "Hypertension",
+   "Hypothyroidism"
+  ],
+  "allergy": "Sulfa",
+  "allergy_only_one_hospital": true,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Telmisartan",
+    "dose": "40 mg"
+   },
+   {
+    "name": "Levothyroxine",
+    "dose": "50 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P21-01",
+   "P21-02",
+   "P21-03"
+  ]
+ },
+ {
+  "id": "P22",
+  "name": "Vikram Singh",
+  "sex": "M",
+  "dob": "1987-06-15",
+  "conditions": [],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P22-05",
+   "P22-01",
+   "P22-02",
+   "P22-03",
+   "P22-04"
+  ]
+ },
+ {
+  "id": "P23",
+  "name": "Bhavani Chary",
+  "sex": "F",
+  "dob": "1969-06-15",
+  "conditions": [
+   "Type 2 diabetes"
+  ],
+  "allergy": "Sulfa",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Metformin",
+    "dose": "500 mg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P23-01",
+   "P23-02",
+   "P23-03",
+   "P23-04"
+  ]
+ },
+ {
+  "id": "P24",
+  "name": "Naveen Varma",
+  "sex": "M",
+  "dob": "1993-06-15",
+  "conditions": [
+   "Asthma"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Montelukast",
+    "dose": "10 mg"
+   },
+   {
+    "name": "Salbutamol",
+    "dose": "100 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P24-01",
+   "P24-04",
+   "P24-02",
+   "P24-03"
+  ]
+ },
+ {
+  "id": "P25",
+  "name": "Saraswathi Pillai",
+  "sex": "F",
+  "dob": "1948-06-15",
+  "conditions": [
+   "Type 2 diabetes",
+   "Hypertension"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": true,
+  "current_medicines": [
+   {
+    "name": "Glimepiride",
+    "dose": "1 mg"
+   },
+   {
+    "name": "Metformin",
+    "dose": "1000 mg"
+   },
+   {
+    "name": "Amlodipine",
+    "dose": "10 mg"
+   }
+  ],
+  "stop_case": {
+   "paper_id": "P25-01",
+   "name": "Glimepiride",
+   "dose": "1 mg"
+  },
+  "papers": [
+   "P25-01",
+   "P25-02",
+   "P25-03"
+  ]
+ },
+ {
+  "id": "P26",
+  "name": "Gopal Yadav",
+  "sex": "M",
+  "dob": "1971-06-15",
+  "conditions": [
+   "Hypertension"
+  ],
+  "allergy": "Penicillin",
+  "allergy_only_one_hospital": true,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Telmisartan",
+    "dose": "40 mg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P26-01",
+   "P26-05",
+   "P26-02",
+   "P26-03",
+   "P26-04"
+  ]
+ },
+ {
+  "id": "P27",
+  "name": "Nandini Joshi",
+  "sex": "F",
+  "dob": "2012-06-15",
+  "conditions": [],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P27-01",
+   "P27-03",
+   "P27-02"
+  ]
+ },
+ {
+  "id": "P28",
+  "name": "Abdul Rahman",
+  "sex": "M",
+  "dob": "1965-06-15",
+  "conditions": [
+   "Type 2 diabetes"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Metformin",
+    "dose": "500 mg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P28-01",
+   "P28-02",
+   "P28-03",
+   "P28-05",
+   "P28-04"
+  ]
+ },
+ {
+  "id": "P29",
+  "name": "Tara Banerjee",
+  "sex": "F",
+  "dob": "1989-06-15",
+  "conditions": [
+   "Hypothyroidism"
+  ],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [
+   {
+    "name": "Levothyroxine",
+    "dose": "50 mcg"
+   }
+  ],
+  "stop_case": null,
+  "papers": [
+   "P29-01",
+   "P29-02",
+   "P29-03"
+  ]
+ },
+ {
+  "id": "P30",
+  "name": "Kiran Chowdary",
+  "sex": "M",
+  "dob": "1983-06-15",
+  "conditions": [],
+  "allergy": "",
+  "allergy_only_one_hospital": false,
+  "dose_change": false,
+  "current_medicines": [],
+  "stop_case": null,
+  "papers": [
+   "P30-01",
+   "P30-02",
+   "P30-03"
+  ]
+ }
+]
