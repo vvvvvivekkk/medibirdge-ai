@@ -1,0 +1,13 @@
+KAKATIYA PATH LABS
+Hanamkonda, Warangal
+================================================================
+Name      : Mr. Venkat Reddy             Sample Date : 20-Dec-2024
+Age / Sex : 65 Y / M                      Lab No      : KP76427
+----------------------------------------------------------------
+TEST                              RESULT   UNIT        REF. RANGE
+----------------------------------------------------------------
+LDL Cholesterol (Direct)          94       mg/dL       < 100
+Cholesterol, Total                256      mg/dL       < 200
+----------------------------------------------------------------
+Interpretation to be done by the treating doctor.
+Verified by : Dr. R. Sudha, MD (Biochemistry)
