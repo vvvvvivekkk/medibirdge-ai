@@ -10,11 +10,11 @@ from datetime import timedelta  # noqa: E402
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app import security  # noqa: E402
+from app import care, security  # noqa: E402
 from app.ai import read_simple  # noqa: E402
 from app.clinical import allergy_match, today  # noqa: E402
 from app.main import app  # noqa: E402
-from app.models import Base, Consent, SessionLocal, User, engine, now  # noqa: E402
+from app.models import Base, Consent, SessionLocal, User, engine, now, prepare_database  # noqa: E402
 
 RX = """Lotus Hospital
 Patient: Ramesh Kumar
@@ -124,21 +124,128 @@ def test_one_patient_cannot_open_another(ramesh):
     assert other.get(f"/api/documents/{doc['id']}/file").status_code == 404
 
 
-def test_share_code_works_once_and_guessing_is_limited(ramesh, doctor):
-    code = ramesh.post("/api/share-codes").json()["code"]
-    assert doctor.post("/api/share-codes/redeem", json={"code": code}).json()["patient_id"] == ramesh.id
-    assert doctor.get(f"/api/patients/{ramesh.id}/brief").status_code == 200
-    answers = [doctor.post("/api/share-codes/redeem", json={"code": code}).status_code for _ in range(5)]
-    assert answers == [404, 404, 404, 404, 429]
+def staff(hospital="Hope", email="s@example.com", approve=True):
+    c = TestClient(app)
+    r = c.post("/api/auth/register", json={"role": "staff", "name": "Front desk", "email": email, "password": "long-enough", "hospital": hospital})
+    c.id = r.json()["user"]["id"]
+    if approve:
+        with SessionLocal() as db:
+            db.get(User, c.id).approved = True
+            db.commit()
+    return c
 
 
-def test_unapproved_doctor_can_do_nothing(ramesh):
+def ask_otp(desk, doctor, who):
+    return desk.post("/api/hospital/requests", json={"patient": who, "doctor_id": doctor.id})
+
+
+def test_reception_opens_the_record_with_the_patients_otp(ramesh, doctor):
+    upload(ramesh)
+    desk, number = staff(), ramesh.get("/api/me").json()["health_id"]
+    rid = ask_otp(desk, doctor, f"{number[:4]} {number[4:8]} {number[8:]}").json()["id"]
+    url = f"/api/patients/{ramesh.id}/brief"
+    assert doctor.get(url).status_code == 403
+    seen = ramesh.get("/api/requests").json()[0]
+    assert seen["hospital"] == "Hope" and seen["doctor"] == "Dr. Rao"
+    r = desk.post(f"/api/hospital/requests/{rid}/otp", json={"otp": seen["otp"]})
+    assert r.json()["patient"] == "Ramesh Kumar" and "patient_id" not in r.json()
+    assert doctor.get("/api/appointments").json()[0]["preview"]["allergies"] == ["Penicillin"]
+    assert doctor.get(url).status_code == 200
+    # Reception gets the name for the queue, and nothing medical.
+    assert desk.get(url).status_code == 403
+    assert set(desk.get("/api/appointments").json()[0]) == {"id", "starts_at", "status", "patient", "doctor"}
+    # The OTP works once.
+    assert desk.post(f"/api/hospital/requests/{rid}/otp", json={"otp": seen["otp"]}).status_code == 410
+    assert ramesh.get("/api/requests").json() == []
+
+
+def test_otp_guessing_is_blocked(ramesh, doctor):
+    rid = ask_otp(doctor, doctor, ramesh.get("/api/me").json()["health_id"]).json()["id"]
+    otp = ramesh.get("/api/requests").json()[0]["otp"]
+    wrong = "000000" if otp != "000000" else "111111"
+    url = f"/api/hospital/requests/{rid}/otp"
+    assert [doctor.post(url, json={"otp": wrong}).status_code for _ in range(5)] == [400] * 5
+    assert doctor.post(url, json={"otp": otp}).status_code == 410
+
+
+def test_hospital_cannot_learn_who_has_an_account(ramesh, doctor):
+    real = ask_otp(doctor, doctor, ramesh.get("/api/me").json()["health_id"])
+    fake = ask_otp(doctor, doctor, "999999999999")
+    assert real.status_code == fake.status_code == 200 and set(real.json()) == set(fake.json())
+
+
+def test_patient_can_say_no_and_others_cannot_use_the_request(ramesh, doctor):
+    other = person("doctor", "Dr. Ali", "a@example.com")
+    rid = ask_otp(doctor, doctor, ramesh.get("/api/me").json()["health_id"]).json()["id"]
+    otp = ramesh.get("/api/requests").json()[0]["otp"]
+    assert other.post(f"/api/hospital/requests/{rid}/otp", json={"otp": otp}).status_code == 404
+    ramesh.post(f"/api/requests/{rid}/decline")
+    assert doctor.post(f"/api/hospital/requests/{rid}/otp", json={"otp": otp}).status_code == 403
+
+
+def test_unapproved_or_other_hospital_accounts_cannot_ask(ramesh, doctor):
+    number = ramesh.get("/api/me").json()["health_id"]
     fake = person("doctor", "Dr. Nobody", "n@example.com", approve=False)
-    code = ramesh.post("/api/share-codes").json()["code"]
-    assert fake.post("/api/share-codes/redeem", json={"code": code}).status_code == 403
-    assert fake.get("/api/appointments").status_code == 403
-    assert ramesh.get("/api/doctors").json() == []
+    assert ask_otp(fake, fake, number).status_code == 403
+    assert ask_otp(staff(email="x@example.com", approve=False), doctor, number).status_code == 403
+    assert ask_otp(staff("Another Hospital", "y@example.com"), doctor, number).status_code == 404
+    assert [d["name"] for d in ramesh.get("/api/doctors").json()] == ["Dr. Rao"]
     assert book(ramesh, fake, share=True).status_code == 404
+
+
+def test_reminders_only_for_checked_medicines(ramesh, doctor):
+    upload(ramesh)
+    m = ramesh.get("/api/care/medicines").json()[0]
+    assert m["suggested"] == ["08:00", "20:00"] and not m["checked"]
+    body = {"fact_id": m["fact_id"], "times": m["suggested"]}
+    assert ramesh.put("/api/care/reminders", json=body).status_code == 409
+    book(ramesh, doctor, share=True)
+    doctor.post(f"/api/patients/{ramesh.id}/facts/check", json={"ids": [m["fact_id"]], "action": "confirm"})
+    assert ramesh.put("/api/care/reminders", json=body).status_code == 200
+    rid = ramesh.get("/api/care/medicines").json()[0]["reminder"]["id"]
+    ramesh.post(f"/api/care/reminders/{rid}/dose", json={"time": "08:00", "status": "taken"})
+    assert ramesh.get("/api/care/medicines").json()[0]["reminder"]["doses"][0] == {"time": "08:00", "status": "taken"}
+    ics = ramesh.get("/api/care/reminders.ics").text
+    assert "T023000Z" in ics and "T143000Z" in ics and "Metformin" not in ics  # 8 am and 8 pm in India
+    # When the doctor stops the medicine, its reminder stops too.
+    doctor.post(f"/api/patients/{ramesh.id}/visits", json={"complaint": "Review", "stop_ids": [m["fact_id"]]})
+    assert ramesh.get("/api/care/medicines").json() == []
+    assert ramesh.get("/api/care/reminders.ics").status_code == 404
+
+
+def test_medicine_times():
+    assert care.suggest_times("1-0-1 after food") == ["08:00", "20:00"]
+    assert care.suggest_times("once a day at night") == ["21:00"]
+    for unsure in ("once a week", "SOS", "twice a day if needed", "", "as told"):
+        assert care.suggest_times(unsure) == [], unsure
+
+
+def test_food_plan_respects_allergies_and_risky_conditions(ramesh, doctor):
+    assert ramesh.post("/api/care/food").json()["meals"] == []  # age not known
+    ramesh.patch("/api/me", json={"dob": "1968-04-12", "food": "vegetarian"})
+    ramesh.post("/api/patients/me/facts", json={"type": "allergy", "name": "Wheat"})
+    ramesh.post("/api/patients/me/facts", json={"type": "allergy", "name": "Milk"})
+    plan = ramesh.post("/api/care/food").json()
+    foods = " ".join(m["food"] for m in plan["meals"]).lower()
+    assert len(plan["meals"]) == 5 and "upma" not in foods and "buttermilk" not in foods and "two rotis" not in foods
+    ramesh.post("/api/patients/me/facts", json={"type": "condition", "name": "Chronic kidney disease"})
+    plan = ramesh.post("/api/care/food").json()
+    assert plan["meals"] == [] and "dietitian" in plan["message"]
+
+
+def test_prepare_for_a_visit(ramesh):
+    upload(ramesh)
+    upload(ramesh, RX.replace("500 mg", "1000 mg"))
+    r = ramesh.post("/api/patients/me/ask", json={"task": "prepare"}).json()
+    assert "different doses" in r["answer"] and r["facts"]
+
+
+def test_old_database_is_upgraded():
+    from sqlalchemy import inspect, text
+    with engine.begin() as c:
+        c.execute(text("ALTER TABLE visits DROP COLUMN diet"))
+    prepare_database()
+    assert "diet" in {c["name"] for c in inspect(engine).get_columns("visits")}
 
 
 def test_visit_warns_about_allergy_then_updates_the_record(ramesh, doctor):
@@ -189,6 +296,15 @@ def test_checking_facts(ramesh, doctor):
     assert doctor.post(url, json={"ids": ids, "action": "correct", "name": "Amoxicillin"}).status_code == 200
     a = doctor.get(f"/api/patients/{ramesh.id}/brief").json()["allergies"]
     assert [(x["name"], x["trust"]) for x in a] == [("Amoxicillin", "verified")]
+
+
+def test_doctor_confirmation_clears_the_old_medicine_flag(ramesh, doctor):
+    upload(ramesh, RX.replace("05/11/2026", "05/11/2024"))
+    book(ramesh, doctor, share=True)
+    b = doctor.get(f"/api/patients/{ramesh.id}/brief").json()
+    assert "last recorded on 5 Nov 2024" in b["flags"][0]["text"]
+    doctor.post(f"/api/patients/{ramesh.id}/facts/check", json={"ids": b["medicines"][0]["ids"], "action": "confirm"})
+    assert doctor.get(f"/api/patients/{ramesh.id}/brief").json()["flags"] == []
 
 
 def test_paper_with_another_name_is_held_back(ramesh):
