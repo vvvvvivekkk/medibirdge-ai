@@ -1,0 +1,55 @@
+{
+ "paper_id": "P30-02",
+ "uploaded_by": "P30",
+ "true_patient": "P30",
+ "true_patient_name": "Kiran Chowdary",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Kiran Chowdary",
+ "name_variant": false,
+ "date": "2023-02-05",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "lab_report",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "TSH",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "5.1",
+   "unit": "uIU/mL"
+  },
+  {
+   "type": "lab",
+   "name": "Vit D",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "16",
+   "unit": "ng/mL"
+  },
+  {
+   "type": "lab",
+   "name": "FBS",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "104",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
