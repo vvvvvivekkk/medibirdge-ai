@@ -1,0 +1,54 @@
+{
+ "note": "Imaginary data made by eval/make_records.py. No real person, hospital or doctor is described.",
+ "seed": 20261223,
+ "patients": 30,
+ "counts": {
+  "papers": 135,
+  "base": 105,
+  "wrong_patient": 10,
+  "duplicate": 8,
+  "noisy": 12
+ },
+ "hospitals": {
+  "H1": {
+   "name": "Sanjeevani Clinic",
+   "difficulty": "easy",
+   "imaginary": true
+  },
+  "H2": {
+   "name": "Lotus Family Hospital",
+   "difficulty": "easy",
+   "imaginary": true
+  },
+  "H3": {
+   "name": "DR. RAO'S DIABETES & THYROID CARE",
+   "difficulty": "medium",
+   "imaginary": true
+  },
+  "H4": {
+   "name": "Sri Balaji Nursing Home",
+   "difficulty": "medium",
+   "imaginary": true
+  },
+  "H5": {
+   "name": "AAROGYA MULTISPECIALITY HOSPITAL",
+   "difficulty": "hard",
+   "imaginary": true
+  },
+  "H6": {
+   "name": "NIZAM CITY HOSPITAL",
+   "difficulty": "hard",
+   "imaginary": true
+  },
+  "H7": {
+   "name": "Deccan Diagnostics",
+   "difficulty": "easy",
+   "imaginary": true
+  },
+  "H8": {
+   "name": "KAKATIYA PATH LABS",
+   "difficulty": "hard",
+   "imaginary": true
+  }
+ }
+}
