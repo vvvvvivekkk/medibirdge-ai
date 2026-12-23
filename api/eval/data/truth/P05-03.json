@@ -1,0 +1,59 @@
+{
+ "paper_id": "P05-03",
+ "uploaded_by": "P05",
+ "true_patient": "P05",
+ "true_patient_name": "Imran Sheikh",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. IMRAN SHEIKH",
+ "name_variant": false,
+ "date": "2024-06-04",
+ "hospital": "H5",
+ "hospital_name": "AAROGYA MULTISPECIALITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Asthma",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "MONTAIR",
+   "also": [
+    "Montelukast"
+   ],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "0-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "ASTHALIN",
+   "also": [
+    "Salbutamol"
+   ],
+   "dose": "100 mcg",
+   "frequency": "SOS",
+   "frequency_text": "2 puffs SOS",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
