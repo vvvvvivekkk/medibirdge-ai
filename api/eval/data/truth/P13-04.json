@@ -1,0 +1,83 @@
+{
+ "paper_id": "P13-04",
+ "uploaded_by": "P13",
+ "true_patient": "P13",
+ "true_patient_name": "Fatima Begum",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Fatima Begum",
+ "name_variant": false,
+ "date": "2024-11-04",
+ "hospital": "H6",
+ "hospital_name": "NIZAM CITY HOSPITAL",
+ "kind": "discharge_summary",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Renal colic",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Ceftriaxone",
+   "also": [],
+   "dose": "1 g",
+   "frequency": "BD",
+   "frequency_text": "BD",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "DOLO",
+   "also": [
+    "Paracetamol"
+   ],
+   "dose": "650 mg",
+   "frequency": "TDS",
+   "frequency_text": "1-1-1",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "PAN",
+   "also": [
+    "Pantoprazole"
+   ],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
