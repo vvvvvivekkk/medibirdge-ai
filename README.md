@@ -2,13 +2,13 @@
 
 <img src="web/public/icon.svg" width="76" alt="">
 
-# MediBridge AI
+# MediBridge
 
 **Your doctor should know your history before you sit down.**
 
 Like DigiLocker, for your health. Your records stay with you, and a hospital opens them with your OTP.
 
-[How it works](#at-the-hospital) · [How we use AI](#how-we-use-ai) · [Run it](#run-it) · [Architecture](docs/ARCHITECTURE.md)
+[How it works](#at-the-hospital) · [How we use AI](#how-we-use-ai) · [Run it](#run-it) · [Test results](#how-well-it-works) · [Android app](docs/ANDROID.md) · [Progress](PROGRESS.md)
 
 </div>
 
@@ -78,6 +78,38 @@ AI does not diagnose, prescribe, or decide who can open a record. Allergy and do
 | Medicine reminders, with alarms in the phone calendar | Confirm, correct or reject entries |
 | Food ideas and the doctor's food advice | Get an allergy warning before saving a medicine |
 | Allow, stop and see who opened the record | Add new medicines and stop old ones |
+| Government scheme check, and questions about an insurance policy answered with its exact words | Set working days and appointment times |
+| Download all of your own data as one file | |
+
+<p>
+<img src="docs/screens/phone-home.png" width="24%" alt="Patient home with the health ID card">
+<img src="docs/screens/phone-otp.png" width="24%" alt="The OTP request on the patient's phone">
+<img src="docs/screens/phone-daily.png" width="24%" alt="Medicines for today">
+<img src="docs/screens/phone-doctor-record.png" width="24%" alt="The doctor's view of a patient">
+</p>
+
+## How well it works
+
+We wrote 135 imaginary typed papers for 30 imaginary patients, with known answers, and ran the app on them
+([full results and how to repeat them](api/eval/RESULTS.md)). AI was switched off for this run, so the numbers are
+for the simple built-in reader. **The AI reader has not been measured yet.**
+
+| Question | Result |
+| --- | --- |
+| How many of the true facts does the simple reader find? | 173 of 317 (54.6%). Simple layouts are read well, tables and short forms mostly not |
+| Wrong facts shown as trusted | 0 of 16. Every fact stays "not checked" until a doctor confirms it |
+| Reminders set for a wrong medicine | 0 of 78 tries |
+| Papers of another person held back | 7 of 10. The 3 misses had no readable name |
+| A stopped medicine brought back by an old paper | 0 of 7 |
+
+The server has 52 automatic tests, and a browser test walks through every screen at phone and computer size.
+An independent security review found no way for one account to read another patient's record; the 10 problems
+it did find are fixed and each has a test ([details](docs/SECURITY.md)).
+
+## Android app
+
+The same screens build into an Android app with medicine alarms: `cd web && npm run android:apk`.
+It builds, but has not been run on a phone yet. See [docs/ANDROID.md](docs/ANDROID.md).
 
 ## Run it
 
@@ -118,7 +150,7 @@ To see the OTP flow, open the patient in one browser and reception in another (o
 
 **Change the website:** keep the server running, run `npm run dev` in `web/`, and open <http://localhost:5173>.
 
-**Run the tests:** run `python -m pytest` in `api/`.
+**Run the tests:** run `python -m pytest` in `api/`, and `bash web/e2e/run.sh` for the browser test. See [docs/TESTING.md](docs/TESTING.md).
 
 ## Folders
 
@@ -130,20 +162,39 @@ api/app/clinical.py   the doctor's summary and warnings
 api/app/security.py   login and permission rules
 api/app/models.py     database tables
 api/tests/            automatic tests
+api/app/coverage.py   government schemes and insurance questions
+api/eval/             imaginary papers and the measurements on them
 web/src/pages/        one file for each screen
-docs/                 architecture and screenshots
+web/src/platform.ts   the only file that differs between website and Android app
+web/android/          the Android project
+web/e2e/              the browser test
+docs/                 architecture, plan, testing, security and screenshots
 ```
+
+## For the team
+
+| File | What it is for |
+| --- | --- |
+| [PROGRESS.md](PROGRESS.md) | What is done, what is broken, what is next |
+| [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Phases, roles, backlog and risks |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, rules and the pull-request checklist |
+| [docs/TESTING.md](docs/TESTING.md) | Every test and how to run it |
+| [docs/SECURITY.md](docs/SECURITY.md) | Who could misuse what, and what stops them |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Pages, flows, database |
 
 ## What comes next
 
 - [x] Records, OTP access, reception, doctor's summary, visit update
 - [x] Medicine reminders, food and the assistant
-- [ ] Test AI reading on sample prescriptions
+- [x] Schemes and insurance help, doctor timings, download my data
+- [x] Measurements on imaginary papers, security review, accessibility review
+- [x] Android project that builds
+- [ ] Run the Android app on a phone and see an alarm ring
+- [ ] Measure the AI reader on the same papers
 - [ ] OTP by SMS, for patients without the app open
 - [ ] All screens in Telugu and Hindi
-- [ ] Android app from the same screens
 - [ ] Nurse accounts, and reception adding new patients
-- [ ] ABHA connection, insurance and government scheme help
+- [ ] ABHA connection
 
 > [!WARNING]
 > This is a prototype. All people in it are imaginary. Do not store real medical records or use it for medical decisions until the [safety list](docs/ARCHITECTURE.md#7-security) is complete.
