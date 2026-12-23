@@ -1,0 +1,46 @@
+{
+ "paper_id": "P02-06",
+ "uploaded_by": "P02",
+ "true_patient": "P02",
+ "true_patient_name": "Lakshmi Goud",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Laxmi Gowd",
+ "name_variant": true,
+ "date": "2022-04-12",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": "P02-01",
+ "tags": [
+  "dose_change_old"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypothyroidism",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Levothyroxine",
+   "also": [],
+   "dose": "50 mcg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "duplicate"
+}
