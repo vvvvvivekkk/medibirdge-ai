@@ -1,0 +1,78 @@
+{
+ "paper_id": "P20-05",
+ "uploaded_by": "P20",
+ "true_patient": "P20",
+ "true_patient_name": "Mohammed Yusuf",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mohammed Yusuf",
+ "name_variant": false,
+ "date": "2023-09-20",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": true,
+ "noisy_copy_of": "P20-04",
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Upper respiratory infection",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Azithromycin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 3,
+   "value": "",
+   "unit": "",
+   "as_written": {
+    "name": "Azithromycin",
+    "dose": "5O0 mg"
+   },
+   "noise": "number_zero_read_as_letter_O"
+  },
+  {
+   "type": "medicine",
+   "name": "Cetirizine",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "0-0-1",
+   "duration_days": 5,
+   "value": "",
+   "unit": "",
+   "as_written": {
+    "name": "Cetiriine",
+    "dose": "10 mg"
+   },
+   "noise": "name_dropped_letter"
+  }
+ ],
+ "role": "noisy"
+}
