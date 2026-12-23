@@ -1,0 +1,44 @@
+{
+ "paper_id": "P20-02",
+ "uploaded_by": "P20",
+ "true_patient": "P20",
+ "true_patient_name": "Mohammed Yusuf",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mohammed Yusuf",
+ "name_variant": false,
+ "date": "2022-11-28",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Serum Creatinine",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "1.0",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Post Prandial Blood Sugar",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "144",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
