@@ -1,0 +1,14 @@
+NIZAM CITY HOSPITAL
+Abids, Hyderabad - 500001
+========================================================
+OPD CASE SHEET
+Name of Patient : Mrs. Anjali Deshmukh        Age / Sex : 34 Y / F
+OP No : 84960     Date of visit : 07-Feb-2024
+PAST HISTORY : Known Hypothyroidism
+Known Allergies : None reported
+TREATMENT ADVISED :
+| Sl | Medicine              | Frequency | Duration |
+| 1  | TAB THYRONORM 75      | 1-0-0     | 30 days  |
+Review in OPD after 1 week.
+Consultant : Dr. Meera Krishnan, MS
+(Signature and seal)
