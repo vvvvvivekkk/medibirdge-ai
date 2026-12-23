@@ -1,0 +1,44 @@
+{
+ "paper_id": "P18-02",
+ "uploaded_by": "P18",
+ "true_patient": "P18",
+ "true_patient_name": "Harish Patil",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Harish Patil",
+ "name_variant": false,
+ "date": "2023-03-30",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Serum Creatinine",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "1.4",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "LDL Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "162",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
