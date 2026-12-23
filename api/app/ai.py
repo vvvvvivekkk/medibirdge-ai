@@ -88,10 +88,10 @@ def _client():
     return Anthropic(api_key=AI_KEY, timeout=120)
 
 
-def pdf_text(data: bytes) -> str:
+def pdf_text(data: bytes, max_pages: int = 30) -> str:
     from pypdf import PdfReader
     try:
-        return "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages[:30])
+        return "\n".join(page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages[:max_pages])
     except Exception:
         return ""
 
@@ -129,7 +129,8 @@ MEDICINE = re.compile(
     r"^(?:\d+[.)]\s*)?(?:tab|tablet|cap|capsule|syp|syrup|inj)\b\.?\s+([A-Za-z][A-Za-z \-]*?)\s+"
     r"(\d+(?:\.\d+)?\s?(?:mg|mcg|g|ml|iu|units))\b[\s,\-]*(.*)$", re.I)
 LAB = re.compile(r"^([A-Za-z][A-Za-z0-9 ()\-]{1,40}?)\s*:\s*(\d+(?:\.\d+)?)\s*(%|[A-Za-z/]+(?:/[A-Za-z]+)?)\s*$")
-DAYS = re.compile(r"\bfor (\d+) days?\b", re.I)
+DAYS = re.compile(r"\b(?:for|x)\s*(\d{1,4}) ?days?\b", re.I)  # "for 30 days", "x 5 days"
+NOT_A_TEST = {"age", "weight", "height", "wt", "ht", "bed", "room", "ward", "token", "bill", "amount", "phone"}
 
 
 def iso_date(text: str) -> str:
@@ -158,7 +159,8 @@ def read_simple(text: str) -> ReadResult:
         if label == "date":
             r.doc_date = iso_date(rest)
         elif label in ("patient", "patient name", "name"):
-            r.patient_name = rest.strip()[:120]
+            # Only the name: "Mr. R. Kumar    Age/Sex: 58/M" is cut before the gap.
+            r.patient_name = re.split(r"\s{2,}|\t|\d|\bage\b|\bsex\b", rest.strip(), flags=re.I)[0].strip(" ,-")[:120]
         elif label in lists and rest.strip():
             if not re.match(r"\s*(no\b|none|nil|nkda|not known)", rest, re.I):
                 for name in re.split(r",|;", rest):
@@ -168,7 +170,7 @@ def read_simple(text: str) -> ReadResult:
             days = DAYS.search(m[3])
             add("medicine", m[1], line, dose=m[2], frequency=DAYS.sub("", m[3]).strip(" ,."),
                 duration_days=int(days[1]) if days else 0)
-        elif m := LAB.match(line):
+        elif (m := LAB.match(line)) and m[1].lower().strip() not in NOT_A_TEST:
             add("lab", m[1], line, value=m[2], unit=m[3])
     kinds = {f.type for f in r.facts}
     low = text.lower()
