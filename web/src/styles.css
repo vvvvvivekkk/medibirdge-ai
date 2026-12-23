@@ -74,6 +74,7 @@ input[type=radio], input[type=checkbox] { width: 21px; height: 21px; accent-colo
 .page { max-width: 1020px; margin: 0 auto; padding: 18px 14px 110px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 .page > * { width: 100%; }
 .page > .btn, .page > .link { width: auto; }
+.page > div:empty { margin-bottom: -16px; }
 .page > h2 { margin-top: 10px; }
 .next { background: #d6e9e9; border-radius: 8px; padding: 12px 16px; }
 
@@ -124,6 +125,29 @@ h2 + .fact { margin-top: 6px; }
 .code { background: var(--wall); border-radius: 8px; padding: 14px; text-align: center; }
 .code b { display: block; font-size: 2.7rem; line-height: 1.2; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
 .ask { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+
+/* ---------- health ID, OTP and daily care ---------- */
+.card { background: var(--sign); color: #fff; border-radius: 10px; padding: 14px 18px; max-width: 420px; }
+.card b { display: block; font-size: 1.7rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.request { background: #fff; border: 3px solid #d9942a; border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; justify-items: start; }
+.request .code { width: 100%; }
+.how { padding-left: 1.4em; } .how li { padding: 4px 0; }
+.otp { font-size: 1.6rem !important; letter-spacing: .2em; max-width: 9em; }
+.done { background: #e2f2e9; border-radius: 8px; padding: 12px 16px; }
+.done b { font-size: 1.2rem; }
+.lines { white-space: pre-line; }
+.doses { list-style: none; }
+.doses li { display: grid; grid-template-columns: 5.4em 1fr; gap: 6px 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
+.doses time { font-weight: 700; color: var(--sign); align-self: start; }
+.doses small { display: block; color: var(--soft); font-size: .93rem; }
+.doses .mark { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.doses .taken .mark { color: var(--leaf); font-weight: 700; }
+.set { border-top: 1px solid var(--line); padding: 12px 0; display: grid; gap: 8px; }
+.set .row { justify-content: space-between; } .set .row + .row, .set .row:has(.field) { justify-content: flex-start; }
+.advice { border-top: 1px solid var(--line); padding-top: 10px; white-space: pre-line; }
+.plan { display: grid; gap: 12px; }
+.plan dl div { display: grid; grid-template-columns: 7em 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.plan dt { color: var(--soft); } .plan dd { font-weight: 700; } .plan ul { padding-left: 20px; }
 
 /* ---------- doctor ---------- */
 .queue { list-style: none; display: grid; gap: 12px; margin-top: 8px; }
@@ -184,6 +208,7 @@ h2 + .fact { margin-top: 6px; }
   .columns { grid-template-columns: 1fr 1fr; }
   .timeline > li, .queue > li { grid-template-columns: 7.5em 1fr; }
   .doc { grid-template-columns: 1.1fr 1fr; } .doc iframe { height: 520px; }
+  .doses li { grid-template-columns: 6em 1fr auto; } .doses .mark { grid-column: auto; }
   .med { grid-template-columns: 2fr 1fr 1.5fr .7fr; } .med > :nth-child(n) { grid-column: auto; order: 0; }
   .tabs button { flex: none; padding-inline: 18px; }
 }
