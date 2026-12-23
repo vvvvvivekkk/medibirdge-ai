@@ -97,10 +97,15 @@ def _is_current(f: Fact, stops: dict[tuple[str, str], str]) -> bool:
     if f.stopped_on:
         return False
     # An old paper uploaded later must not bring back a medicine a doctor has stopped.
-    if f.date and stops.get(med_key(f), "") > f.date:
+    # A paper with no date, or the stop day's date, cannot bring it back either: only a newer one can.
+    stop = stops.get(med_key(f), "")
+    if stop and (not f.date or stop > f.date or (stop == f.date and f.trust != "verified")):
         return False
     start, days = _day(f.date), (f.detail or {}).get("duration_days")
-    return not (start and days and start + timedelta(days=int(days)) < today())
+    try:
+        return not (start and days and start + timedelta(days=int(days)) < today())
+    except (OverflowError, ValueError, TypeError):  # a misread number of days
+        return True
 
 
 def build_brief(patient: User, facts: list[Fact]) -> dict:
