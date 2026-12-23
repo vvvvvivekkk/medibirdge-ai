@@ -1,0 +1,62 @@
+{
+ "paper_id": "P20-01",
+ "uploaded_by": "P20",
+ "true_patient": "P20",
+ "true_patient_name": "Mohammed Yusuf",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. MOHAMMED YUSUF",
+ "name_variant": false,
+ "date": "2022-01-06",
+ "hospital": "H5",
+ "hospital_name": "AAROGYA MULTISPECIALITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "has_stopped_later",
+  "dose_change_old"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Type 2 diabetes Mellitus",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "GLYCOMET",
+   "also": [
+    "Metformin"
+   ],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "AMARYL",
+   "also": [
+    "Glimepiride"
+   ],
+   "dose": "1 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
