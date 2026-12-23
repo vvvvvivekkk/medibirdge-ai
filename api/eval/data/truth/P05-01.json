@@ -1,0 +1,70 @@
+{
+ "paper_id": "P05-01",
+ "uploaded_by": "P05",
+ "true_patient": "P05",
+ "true_patient_name": "Imran Sheikh",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. I. Sheikh",
+ "name_variant": false,
+ "date": "2023-02-24",
+ "hospital": "H3",
+ "hospital_name": "DR. RAO'S DIABETES & THYROID CARE",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "has_stopped_later"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Br. asthma",
+   "also": [
+    "Asthma"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Montelukast",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "HS",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Salbutamol",
+   "also": [],
+   "dose": "100 mcg",
+   "frequency": "SOS",
+   "frequency_text": "2 puffs SOS",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Doxofylline",
+   "also": [],
+   "dose": "400 mg",
+   "frequency": "BD",
+   "frequency_text": "BD",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
