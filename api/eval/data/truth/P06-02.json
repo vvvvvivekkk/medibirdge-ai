@@ -1,0 +1,55 @@
+{
+ "paper_id": "P06-02",
+ "uploaded_by": "P06",
+ "true_patient": "P06",
+ "true_patient_name": "Ayesha Sheikh",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Ayesha Sheikh",
+ "name_variant": false,
+ "date": "2023-11-20",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "lab_report",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Hb",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "11.0",
+   "unit": "g/dL"
+  },
+  {
+   "type": "lab",
+   "name": "T. Chol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "246",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "FBS",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "162",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
