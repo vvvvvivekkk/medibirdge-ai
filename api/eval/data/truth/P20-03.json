@@ -1,0 +1,48 @@
+{
+ "paper_id": "P20-03",
+ "uploaded_by": "P20",
+ "true_patient": "P20",
+ "true_patient_name": "Mohammed Yusuf",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mohammed Yusuf",
+ "name_variant": false,
+ "date": "2023-02-20",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "dose_change_new"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "DM2",
+   "also": [
+    "Type 2 diabetes"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "1000 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
