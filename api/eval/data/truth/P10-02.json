@@ -1,0 +1,55 @@
+{
+ "paper_id": "P10-02",
+ "uploaded_by": "P10",
+ "true_patient": "P10",
+ "true_patient_name": "Karthik Iyer",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Karthik Iyer",
+ "name_variant": false,
+ "date": "2022-08-25",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Haemoglobin (Hb)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "11.5",
+   "unit": "g/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Cholesterol, Total",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "256",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "25-OH Vitamin D",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "35",
+   "unit": "ng/mL"
+  }
+ ],
+ "role": "base"
+}
