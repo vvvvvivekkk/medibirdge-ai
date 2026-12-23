@@ -1,0 +1,55 @@
+{
+ "paper_id": "P12-02",
+ "uploaded_by": "P12",
+ "true_patient": "P12",
+ "true_patient_name": "Joseph Thomas",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Joseph Thomas",
+ "name_variant": false,
+ "date": "2023-08-03",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "LDL Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "156",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Serum Creatinine",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "1.1",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Total Cholesterol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "260",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
