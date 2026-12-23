@@ -1,0 +1,55 @@
+{
+ "paper_id": "P17-05",
+ "uploaded_by": "P17",
+ "true_patient": "P17",
+ "true_patient_name": "Divya Nair",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Ms. D. Nair",
+ "name_variant": false,
+ "date": "2025-09-11",
+ "hospital": "H3",
+ "hospital_name": "DR. RAO'S DIABETES & THYROID CARE",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": "P17-03",
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Acute pharyngitis",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Amoxicillin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "TDS",
+   "frequency_text": "TDS",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "650 mg",
+   "frequency": "SOS",
+   "frequency_text": "SOS",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "duplicate"
+}
