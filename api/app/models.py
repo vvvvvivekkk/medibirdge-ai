@@ -8,7 +8,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship,
 from .config import DATABASE_URL
 
 _sqlite = DATABASE_URL.startswith("sqlite")
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False} if _sqlite else {})
+engine = create_engine(DATABASE_URL, hide_parameters=True, connect_args={"check_same_thread": False} if _sqlite else {})
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
 if _sqlite:
@@ -150,6 +150,7 @@ class AccessRequest(Base):
     doctor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     asked_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
     otp: Mapped[str] = mapped_column(String(6))
+    typed: Mapped[str] = mapped_column(String(12), default="", index=True)  # the digits the hospital typed
     wrong_tries: Mapped[int] = mapped_column(default=0)
     state: Mapped[str] = mapped_column(String(10), default="waiting")  # waiting | approved | declined | blocked
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
@@ -174,6 +175,29 @@ class DoseLog(Base):
     time: Mapped[str] = mapped_column(String(5))
     status: Mapped[str] = mapped_column(String(8))  # taken | skipped
     __table_args__ = (Index("one_mark_per_dose", "reminder_id", "day", "time", unique=True),)
+
+
+class Schedule(Base):
+    """One doctor's consultation timings. A doctor without a row uses the default (see main.py)."""
+    __tablename__ = "schedules"
+    doctor_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    days: Mapped[list] = mapped_column(JSON)  # [0, 1, 2], 0 = Monday
+    start: Mapped[str] = mapped_column(String(5))  # "10:00", India time
+    end: Mapped[str] = mapped_column(String(5))
+    slot_minutes: Mapped[int] = mapped_column()
+    break_start: Mapped[str] = mapped_column(String(5), default="")
+    break_end: Mapped[str] = mapped_column(String(5), default="")
+
+
+class Policy(Base):
+    """The words of an insurance policy, kept so the patient can search them. Never a source of medical facts."""
+    __tablename__ = "policies"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    text: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(12), default="ready")  # ready | unreadable
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
 class AccessLog(Base):
