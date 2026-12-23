@@ -1,0 +1,66 @@
+{
+ "paper_id": "P17-04",
+ "uploaded_by": "P17",
+ "true_patient": "P17",
+ "true_patient_name": "Divya Nair",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Divya Nair",
+ "name_variant": false,
+ "date": "2026-03-28",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "discharge_summary",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Acute appendicitis",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "procedure",
+   "name": "Laparoscopic appendicectomy",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "650 mg",
+   "frequency": "TDS",
+   "frequency_text": "thrice a day",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Pantoprazole",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
