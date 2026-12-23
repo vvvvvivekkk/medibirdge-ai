@@ -1,0 +1,44 @@
+{
+ "paper_id": "P09-01",
+ "uploaded_by": "P09",
+ "true_patient": "P09",
+ "true_patient_name": "Padma Naidu",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Padma Naidu",
+ "name_variant": false,
+ "date": "2022-04-14",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Acute gastritis",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Pantoprazole",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 14,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
