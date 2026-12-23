@@ -1,0 +1,44 @@
+{
+ "paper_id": "P07-04",
+ "uploaded_by": "P07",
+ "true_patient": "P07",
+ "true_patient_name": "Anjali Deshmukh",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Anjali Deshmukh",
+ "name_variant": false,
+ "date": "2024-11-20",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "lab_report",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Hb",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "14.4",
+   "unit": "g/dL"
+  },
+  {
+   "type": "lab",
+   "name": "TSH",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "6.3",
+   "unit": "uIU/mL"
+  }
+ ],
+ "role": "base"
+}
