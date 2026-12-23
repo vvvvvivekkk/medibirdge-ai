@@ -1,0 +1,83 @@
+{
+ "paper_id": "P21-01",
+ "uploaded_by": "P21",
+ "true_patient": "P21",
+ "true_patient_name": "Rekha Sharma",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Rekha Sharma",
+ "name_variant": false,
+ "date": "2022-06-08",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "allergy_only_here"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "HTN",
+   "also": [
+    "Hypertension"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Hypothyroidism",
+   "also": [
+    "Hypothyroidism"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "allergy",
+   "name": "Sulfa",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Telmisartan",
+   "also": [],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Levothyroxine",
+   "also": [],
+   "dose": "50 mcg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
