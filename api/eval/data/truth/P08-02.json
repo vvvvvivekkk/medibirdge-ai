@@ -1,0 +1,44 @@
+{
+ "paper_id": "P08-02",
+ "uploaded_by": "P08",
+ "true_patient": "P08",
+ "true_patient_name": "Suresh Naidu",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Suresh Naidu",
+ "name_variant": false,
+ "date": "2024-03-17",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "lab_report",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "FBS",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "114",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "PPBS",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "267",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
