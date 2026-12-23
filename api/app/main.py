@@ -11,17 +11,17 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import ai
+from . import ai, care
 from .clinical import IST, LIVE, allergy_match, build_brief, clean_name, fact_out, today
 from .config import COOKIE_SECURE, FILES_DIR, MAX_UPLOAD, WEB_DIST
-from .models import (AccessLog, Appointment, Base, Consent, Document, Fact, SessionLocal, ShareCode,
-                     User, Visit, engine, now)
+from .models import (AccessLog, Appointment, Consent, Document, Fact, DoseLog, Reminder, SessionLocal,
+                     AccessRequest, User, Visit, now, prepare_database)
 from .security import (DUMMY_HASH, SESSION_HOURS, active_consent, check_password, current_user, doctor_only,
-                       end_session, get_db, hash_password, limit, log, open_record, patient_only,
+                       end_session, get_db, hash_password, hospital_only, limit, log, open_record, patient_only,
                        read_token, start_session)
 
 logger = logging.getLogger("medibridge")
-Base.metadata.create_all(engine)
+prepare_database()
 app = FastAPI(title="MediBridge AI")
 
 
@@ -48,11 +48,21 @@ def valid_date(value: str) -> str:
 # =====================================================================
 # Accounts
 # =====================================================================
+def clean_phone(value: str) -> str:
+    digits = "".join(c for c in value if c.isdigit())
+    if len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    if digits and len(digits) != 10:
+        raise ValueError("Write a 10-digit phone number.")
+    return digits
+
+
 class RegisterIn(BaseModel):
-    role: Literal["patient", "doctor"]
+    role: Literal["patient", "doctor", "staff"]
     name: str = Field(min_length=2, max_length=120)
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=200)
     password: str = Field(min_length=8, max_length=200)
+    phone: str = ""
     dob: str = ""
     sex: str = Field("", max_length=20)
     speciality: str = Field("", max_length=120)
@@ -60,6 +70,7 @@ class RegisterIn(BaseModel):
     reg_no: str = Field("", max_length=60)
     client: Literal["web", "mobile"] = "web"
     _dob = field_validator("dob")(valid_date)
+    _phone = field_validator("phone")(clean_phone)
 
 
 class LoginIn(BaseModel):
@@ -69,18 +80,33 @@ class LoginIn(BaseModel):
 
 
 class ProfileIn(BaseModel):
+    phone: str = ""
+    food: Literal["", "vegetarian", "eggs", "non-vegetarian"] = ""
     dob: str = ""
     sex: str = Field("", max_length=20)
     blood_group: str = Field("", max_length=5)
     emergency_contact: str = Field("", max_length=120)
     _dob = field_validator("dob")(valid_date)
+    _phone = field_validator("phone")(clean_phone)
+
+
+def phone_is_free(db: Session, phone: str, user_id: int = 0) -> None:
+    if phone and db.scalars(select(User).where(User.phone == phone, User.role == "patient", User.id != user_id)).first():
+        raise HTTPException(409, "This phone number is already used by another account.")
+
+
+def new_health_id(db: Session) -> str:
+    while True:
+        number = str(secrets.randbelow(9 * 10**11) + 10**11)
+        if not db.scalars(select(User).where(User.health_id == number)).first():
+            return number
 
 
 def user_out(u: User) -> dict:
     out = {"id": u.id, "role": u.role, "name": u.name, "email": u.email, "ai": ai.ENABLED}
-    if u.role == "doctor":
+    if u.role != "patient":
         return out | {"speciality": u.speciality, "hospital": u.hospital, "approved": u.approved}
-    return out | {"dob": u.dob, "sex": u.sex, "blood_group": u.blood_group, "emergency_contact": u.emergency_contact}
+    return out | {"health_id": u.health_id, "phone": u.phone, "food": u.food, "dob": u.dob, "sex": u.sex, "blood_group": u.blood_group, "emergency_contact": u.emergency_contact}
 
 
 def logged_in(db: Session, user: User, client: str, response: Response) -> dict:
@@ -96,7 +122,12 @@ def logged_in(db: Session, user: User, client: str, response: Response) -> dict:
 def register(body: RegisterIn, response: Response, db: Session = Depends(get_db)):
     if body.role == "doctor" and not (body.reg_no.strip() and body.hospital.strip() and body.speciality.strip()):
         raise HTTPException(422, "Doctors must give a speciality, hospital and registration number.")
+    if body.role == "staff" and not body.hospital.strip():
+        raise HTTPException(422, "Write the name of your hospital.")
+    if body.role == "patient":
+        phone_is_free(db, body.phone)
     user = User(password_hash=hash_password(body.password), email=body.email.lower(), approved=False,
+                health_id=new_health_id(db) if body.role == "patient" else "",
                 **body.model_dump(exclude={"password", "email", "client"}))
     db.add(user)
     try:
@@ -125,13 +156,18 @@ def logout(response: Response, token: str = Depends(read_token), db: Session = D
 
 
 @app.get("/api/me")
-def me(user: User = Depends(current_user)):
+def me(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    if user.role == "patient" and not user.health_id:  # account made before health IDs existed
+        user = db.get(User, user.id)
+        user.health_id = new_health_id(db)
+        db.commit()
     return user_out(user)
 
 
 @app.patch("/api/me")
 def update_me(body: ProfileIn, user: User = Depends(patient_only), db: Session = Depends(get_db)):
     user = db.get(User, user.id)
+    phone_is_free(db, body.phone, user.id)
     for key, value in body.model_dump().items():
         setattr(user, key, value)
     db.commit()
@@ -167,7 +203,7 @@ def timeline(pid: str, user: User = Depends(current_user), db: Session = Depends
                       "facts": [fact_out(f) for f in facts if f.document_id == d.id]})
     for v in db.scalars(select(Visit).where(Visit.patient_id == patient.id)):
         items.append({"kind": "visit", "id": v.id, "date": v.date, "title": f"Visit with {v.doctor.name}",
-                      "subtitle": v.doctor.hospital, "complaint": v.complaint, "notes": v.notes,
+                      "subtitle": v.doctor.hospital, "complaint": v.complaint, "notes": v.notes, "diet": v.diet,
                       "facts": [fact_out(f) for f in facts if f.visit_id == v.id]})
     told = [fact_out(f) for f in facts if not f.document_id and not f.visit_id]
     for f in told:
@@ -394,11 +430,14 @@ def check_facts(pid: str, body: CheckIn, user: User = Depends(current_user), db:
         db.add(Fact(patient_id=patient.id, type=old.type, name=body.name.strip(),
                     detail=(old.detail or {}) | {k: getattr(body, k) for k in ("dose", "frequency", "value", "unit")},
                     date=old.date, trust="verified", quote=old.quote, document_id=old.document_id,
-                    visit_id=old.visit_id, replaces_id=old.id, checked_by=user.id))
+                    visit_id=old.visit_id, replaces_id=old.id, checked_by=user.id,
+                    checked_on=today().isoformat()))
     new_trust = {"confirm": "verified", "reject": "rejected", "correct": "superseded", "dispute": "disputed"}[body.action]
     for f in facts:
         f.trust = new_trust
         f.checked_by = user.id
+        if user.role == "doctor":
+            f.checked_on = today().isoformat()
     word = {"confirm": "Verified", "reject": "Rejected", "correct": "Corrected", "dispute": "Reported a mistake in"}
     log(db, patient.id, user, f"{word[body.action]} {facts[0].type}: {facts[0].name}")
     db.commit()
@@ -406,19 +445,24 @@ def check_facts(pid: str, body: CheckIn, user: User = Depends(current_user), db:
 
 
 class AskIn(BaseModel):
-    question: str = Field(min_length=3, max_length=500)
+    question: str = Field("", max_length=500)
+    task: Literal["ask", "explain", "prepare"] = "ask"
+    language: Literal["English", "Telugu", "Hindi"] = "English"
 
 
 @app.post("/api/patients/{pid}/ask")
 def ask(pid: str, body: AskIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
     patient = open_record(db, user, pid)
+    if body.task == "ask" and len(body.question.strip()) < 3:
+        raise HTTPException(422, "Type a question first.")
     limit(f"ask:{user.id}", 30, 3600)
     facts = live_facts(db, patient.id)
     if user.role == "doctor":
         log(db, patient.id, user, "Asked a question about the record")
         db.commit()
     try:
-        result = ai.answer_question(body.question, facts)
+        brief_now = build_brief(patient, facts)
+        result = ai.assist(body.task, body.question, body.language, facts, brief_now)
     except Exception:
         logger.exception("Question failed")
         raise HTTPException(502, "The assistant is not answering right now. Try again in a minute.")
@@ -489,10 +533,16 @@ def book(body: BookIn, user: User = Depends(patient_only), db: Session = Depends
 
 @app.get("/api/appointments")
 def appointments(user: User = Depends(current_user), db: Session = Depends(get_db)):
-    if user.role == "doctor":
-        doctor_only(user)
+    if user.role != "patient":
+        hospital_only(user)
+    query = select(Appointment).order_by(Appointment.starts_at)
+    if user.role == "staff":  # Reception sees who is coming, and nothing medical.
+        rows = db.scalars(query.where(Appointment.doctor_id.in_([d.id for d in hospital_doctors(db, user)]),
+                                      Appointment.starts_at >= today().isoformat()))
+        return [{"id": a.id, "starts_at": a.starts_at, "status": a.status, "patient": {"name": a.patient.name},
+                 "doctor": {"name": a.doctor.name}} for a in rows]
     mine = Appointment.doctor_id if user.role == "doctor" else Appointment.patient_id
-    rows = db.scalars(select(Appointment).where(mine == user.id).order_by(Appointment.starts_at)).all()
+    rows = db.scalars(query.where(mine == user.id)).all()
     out = []
     for a in rows:
         consent = active_consent(db, a.patient_id, a.doctor_id)
@@ -543,48 +593,128 @@ def share_later(aid: int, user: User = Depends(patient_only), db: Session = Depe
 
 
 # =====================================================================
+# The hospital opens a record with an OTP, like DigiLocker
+# =====================================================================
+OTP_MINUTES = 5
+OTP_TRIES = 5
+
+
+def hospital_doctors(db: Session, user: User) -> list[User]:
+    if user.role == "doctor":
+        return [user]
+    rows = db.scalars(select(User).where(User.role == "doctor", User.approved.is_(True)).order_by(User.name))
+    return [d for d in rows if d.hospital.strip().lower() == user.hospital.strip().lower()]
+
+
+@app.get("/api/hospital/doctors")
+def my_doctors(user: User = Depends(hospital_only), db: Session = Depends(get_db)):
+    return [{"id": d.id, "name": d.name, "speciality": d.speciality} for d in hospital_doctors(db, user)]
+
+
+class RequestIn(BaseModel):
+    patient: str = Field(min_length=10, max_length=20)  # health ID or phone number
+    doctor_id: int
+
+
+@app.post("/api/hospital/requests")
+def ask_for_record(body: RequestIn, user: User = Depends(hospital_only), db: Session = Depends(get_db)):
+    if body.doctor_id not in [d.id for d in hospital_doctors(db, user)]:
+        raise HTTPException(404, "This doctor is not at your hospital.")
+    limit(f"request:{user.id}", 60, 3600)
+    digits = "".join(c for c in body.patient if c.isdigit())
+    limit(f"request-for:{digits}", 6, 600)  # nobody can flood one patient with requests
+    column = {12: User.health_id, 10: User.phone}.get(len(digits))
+    if column is None:
+        raise HTTPException(422, "Write the 12-digit health ID or the 10-digit phone number.")
+    patient = db.scalars(select(User).where(column == digits, User.role == "patient")).first()
+    if patient:
+        for old in db.scalars(select(AccessRequest).where(AccessRequest.patient_id == patient.id,
+                              AccessRequest.asked_by == user.id, AccessRequest.state == "waiting")):
+            old.state = "blocked"
+    row = AccessRequest(patient_id=patient.id if patient else None, doctor_id=body.doctor_id, asked_by=user.id,
+                        otp=f"{secrets.randbelow(10**6):06}", expires_at=now() + timedelta(minutes=OTP_MINUTES))
+    db.add(row)
+    if patient:
+        log(db, patient.id, user, "Asked to open the record")
+        # The OTP appears in the patient's app. To also send an SMS, call the SMS company here.
+    db.commit()
+    return {"id": row.id, "minutes": OTP_MINUTES}  # the same answer whether or not the patient exists
+
+
+class OtpIn(BaseModel):
+    otp: str = Field(pattern=r"^\d{6}$")
+
+
+@app.post("/api/hospital/requests/{rid}/otp")
+def enter_otp(rid: int, body: OtpIn, user: User = Depends(hospital_only), db: Session = Depends(get_db)):
+    row = db.scalars(select(AccessRequest).where(AccessRequest.id == rid).with_for_update()).first()
+    if not row or row.asked_by != user.id:
+        raise HTTPException(404, "Request not found.")
+    if row.state == "declined":
+        raise HTTPException(403, "The patient said no.")
+    if row.state != "waiting" or row.expires_at < now():
+        raise HTTPException(410, "This OTP has ended. Ask for a new one.")
+    if not row.patient_id or not secrets.compare_digest(row.otp, body.otp):
+        row.wrong_tries += 1
+        if row.wrong_tries >= OTP_TRIES:
+            row.state = "blocked"
+        db.commit()
+        raise HTTPException(400, "Wrong OTP. Check the number with the patient.")
+    row.state = "approved"
+    # A booking for today, if there is one, is used. Otherwise the patient joins the doctor's list now.
+    day = today().isoformat()
+    a = db.scalars(select(Appointment).where(Appointment.patient_id == row.patient_id, Appointment.doctor_id == row.doctor_id,
+                   Appointment.status == "booked", Appointment.starts_at.startswith(day))).first()
+    if not a:
+        moment = datetime.now(IST)
+        taken = set(db.scalars(select(Appointment.starts_at).where(Appointment.doctor_id == row.doctor_id,
+                                                                  Appointment.status != "cancelled")))
+        while moment.strftime("%Y-%m-%dT%H:%M") in taken:
+            moment += timedelta(minutes=1)
+        a = Appointment(patient_id=row.patient_id, doctor_id=row.doctor_id, reason="Came to the hospital",
+                        starts_at=moment.strftime("%Y-%m-%dT%H:%M"))
+        db.add(a)
+        db.flush()
+    db.add(Consent(patient_id=row.patient_id, doctor_id=row.doctor_id, appointment_id=a.id,
+                   expires_at=now() + timedelta(hours=24)))
+    log(db, row.patient_id, user, f"Opened the record for {row.doctor.name} with the patient's OTP")
+    db.commit()
+    patient = db.get(User, row.patient_id)
+    out = {"patient": patient.name, "dob": patient.dob, "sex": patient.sex, "doctor": row.doctor.name}
+    if user.role == "doctor":
+        out |= {"patient_id": patient.id, "appointment_id": a.id}
+    return out
+
+
+@app.get("/api/requests")
+def requests_for_me(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    rows = db.scalars(select(AccessRequest).where(AccessRequest.patient_id == user.id, AccessRequest.state == "waiting",
+                                                  AccessRequest.expires_at > now()).order_by(AccessRequest.id.desc()))
+    return [{"id": r.id, "otp": r.otp, "doctor": r.doctor.name, "hospital": r.doctor.hospital,
+             "expires_at": utc(r.expires_at)} for r in rows]
+
+
+@app.post("/api/requests/{rid}/decline")
+def decline(rid: int, user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    row = db.get(AccessRequest, rid)
+    if not row or row.patient_id != user.id:
+        raise HTTPException(404, "Request not found.")
+    if row.state == "waiting":
+        row.state = "declined"
+        log(db, user.id, user, f"Said no to {row.doctor.hospital}")
+        db.commit()
+    return {"ok": True}
+
+
+# =====================================================================
 # Sharing and the access log
 # =====================================================================
-@app.post("/api/share-codes")
-def make_code(user: User = Depends(patient_only), db: Session = Depends(get_db)):
-    limit(f"make-code:{user.id}", 10, 600)
-    for old in db.scalars(select(ShareCode).where(ShareCode.patient_id == user.id, ShareCode.used.is_(False))):
-        old.used = True
-    while True:
-        code = f"{secrets.randbelow(10**6):06}"
-        if not db.scalars(select(ShareCode).where(ShareCode.code == code, ShareCode.used.is_(False),
-                                                  ShareCode.expires_at > now())).first():
-            break
-    row = ShareCode(patient_id=user.id, code=code, expires_at=now() + timedelta(minutes=10))
-    db.add(row)
-    db.commit()
-    return {"code": code, "expires_at": utc(row.expires_at)}
-
-
-class CodeIn(BaseModel):
-    code: str = Field(pattern=r"^\d{6}$")
-
-
-@app.post("/api/share-codes/redeem")
-def use_code(body: CodeIn, user: User = Depends(doctor_only), db: Session = Depends(get_db)):
-    limit(f"use-code:{user.id}", 5, 600)
-    row = db.scalars(select(ShareCode).where(ShareCode.code == body.code, ShareCode.used.is_(False),
-                                             ShareCode.expires_at > now()).with_for_update()).first()
-    if not row:
-        raise HTTPException(404, "This code is wrong or has expired. Ask the patient for a new one.")
-    row.used = True
-    db.add(Consent(patient_id=row.patient_id, doctor_id=user.id, expires_at=now() + timedelta(hours=24)))
-    log(db, row.patient_id, user, "Opened the record with a code from the patient")
-    db.commit()
-    return {"patient_id": row.patient_id}
-
-
 @app.get("/api/consents")
 def consents(user: User = Depends(patient_only), db: Session = Depends(get_db)):
     rows = db.scalars(select(Consent).where(Consent.patient_id == user.id, Consent.revoked_at.is_(None),
                                             Consent.expires_at > now()).order_by(Consent.expires_at))
     return [{"id": c.id, "doctor": c.doctor.name, "hospital": c.doctor.hospital, "expires_at": utc(c.expires_at),
-             "for": "appointment" if c.appointment_id else "code"} for c in rows]
+             } for c in rows]
 
 
 @app.post("/api/consents/{cid}/revoke")
@@ -622,6 +752,7 @@ class VisitIn(BaseModel):
     appointment_id: int | None = None
     complaint: str = Field(min_length=2, max_length=2000)
     notes: str = Field("", max_length=5000)
+    diet: str = Field("", max_length=2000)
     diagnoses: list[str] = Field([], max_length=20)
     allergies: list[str] = Field([], max_length=20)
     medicines: list[NewMedicine] = Field([], max_length=30)
@@ -648,7 +779,7 @@ def finish_visit(pid: str, body: VisitIn, user: User = Depends(doctor_only), db:
 
     day = today().isoformat()
     visit = Visit(patient_id=patient.id, doctor_id=user.id, appointment_id=body.appointment_id, date=day,
-                  complaint=body.complaint.strip(), notes=body.notes.strip())
+                  complaint=body.complaint.strip(), notes=body.notes.strip(), diet=body.diet.strip())
     db.add(visit)
     db.flush()
 
@@ -671,6 +802,117 @@ def finish_visit(pid: str, body: VisitIn, user: User = Depends(doctor_only), db:
         + (" (saved after an allergy warning)" if warnings else ""))
     db.commit()
     return {"id": visit.id}
+
+
+# =====================================================================
+# Daily care: medicine reminders and food
+# =====================================================================
+def checked_medicines(db: Session, user: User) -> list[dict]:
+    """Only medicines that are current AND checked by a doctor may have reminders."""
+    return [m for m in build_brief(user, live_facts(db, user.id))["medicines"] if m["trust"] == "verified"]
+
+
+@app.get("/api/care/medicines")
+def care_medicines(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    everything = build_brief(user, live_facts(db, user.id))["medicines"]
+    reminders = db.scalars(select(Reminder).where(Reminder.patient_id == user.id)).all()
+    day = today().isoformat()
+    out = []
+    for m in everything:
+        item = {"fact_id": m["id"], "name": m["name"], "detail": m["detail"], "checked": m["trust"] == "verified",
+                "suggested": care.suggest_times(m["detail"].get("frequency", "")), "reminder": None}
+        r = next((r for r in reminders if r.fact_id in m["ids"]), None)
+        if r and item["checked"]:
+            marks = {l.time: l.status for l in db.scalars(select(DoseLog).where(DoseLog.reminder_id == r.id, DoseLog.day == day))}
+            item["reminder"] = {"id": r.id, "doses": [{"time": t, "status": marks.get(t, "")} for t in r.times]}
+        out.append(item)
+    return out
+
+
+class ReminderIn(BaseModel):
+    fact_id: int
+    times: list[str] = Field(max_length=6)
+
+    @field_validator("times")
+    @classmethod
+    def check(cls, value):
+        for t in value:
+            datetime.strptime(t, "%H:%M")
+        return sorted({t[:5] for t in value})
+
+
+@app.put("/api/care/reminders")
+def set_reminder(body: ReminderIn, user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    """An empty list of times turns the reminder off."""
+    m = next((m for m in checked_medicines(db, user) if body.fact_id in m["ids"]), None)
+    if not m:
+        raise HTTPException(409, "Reminders work only for current medicines that a doctor has checked.")
+    r = db.scalars(select(Reminder).where(Reminder.patient_id == user.id, Reminder.fact_id.in_(m["ids"]))).first()
+    if r and not body.times:
+        for mark in db.scalars(select(DoseLog).where(DoseLog.reminder_id == r.id)):
+            db.delete(mark)
+        db.flush()
+        db.delete(r)
+    elif r:
+        r.times = body.times
+    elif body.times:
+        db.add(Reminder(patient_id=user.id, fact_id=body.fact_id, times=body.times))
+    db.commit()
+    return {"ok": True}
+
+
+class DoseIn(BaseModel):
+    time: str
+    status: Literal["taken", "skipped", ""]
+
+
+@app.post("/api/care/reminders/{rid}/dose")
+def mark_dose(rid: int, body: DoseIn, user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    r = db.get(Reminder, rid)
+    if not r or r.patient_id != user.id or body.time not in r.times:
+        raise HTTPException(404, "Reminder not found.")
+    day = today().isoformat()
+    mark = db.scalars(select(DoseLog).where(DoseLog.reminder_id == rid, DoseLog.day == day, DoseLog.time == body.time)).first()
+    if mark and not body.status:
+        db.delete(mark)
+    elif mark:
+        mark.status = body.status
+    elif body.status:
+        db.add(DoseLog(reminder_id=rid, day=day, time=body.time, status=body.status))
+    db.commit()
+    return {"ok": True}
+
+
+@app.get("/api/care/reminders.ics")
+def calendar(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    current = {i for m in checked_medicines(db, user) for i in m["ids"]}
+    times = {t for r in db.scalars(select(Reminder).where(Reminder.patient_id == user.id)) if r.fact_id in current for t in r.times}
+    if not times:
+        raise HTTPException(404, "Set a reminder first.")
+    return Response(care.calendar_file(sorted(times)), media_type="text/calendar",
+                    headers={"Content-Disposition": 'attachment; filename="medicine-times.ics"'})
+
+
+@app.get("/api/care/food")
+def food_advice(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    """What doctors wrote about food, newest first."""
+    rows = db.scalars(select(Visit).where(Visit.patient_id == user.id, Visit.diet != "").order_by(Visit.id.desc()).limit(3))
+    return [{"doctor": v.doctor.name, "date": v.date, "text": v.diet} for v in rows]
+
+
+@app.post("/api/care/food")
+def food_plan(user: User = Depends(patient_only), db: Session = Depends(get_db)):
+    limit(f"food:{user.id}", 10, 3600)
+    b = build_brief(user, live_facts(db, user.id))
+    reason = care.needs_dietitian(b)
+    if reason:
+        return {"meals": [], "tips": [], "message": reason, "by": "rules"}
+    last = db.scalars(select(Visit).where(Visit.patient_id == user.id, Visit.diet != "").order_by(Visit.id.desc())).first()
+    try:
+        return care.meal_plan(b, user.food or "vegetarian", last.diet if last else "")
+    except Exception:
+        logger.exception("Food plan failed")
+        raise HTTPException(502, "The food plan is not available right now. Try again in a minute.")
 
 
 @app.get("/api/{path:path}", include_in_schema=False)
