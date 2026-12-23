@@ -1,0 +1,61 @@
+{
+ "paper_id": "P26-05",
+ "uploaded_by": "P26",
+ "true_patient": "P26",
+ "true_patient_name": "Gopal Yadav",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Gopal Yadav",
+ "name_variant": false,
+ "date": "2022-06-23",
+ "hospital": "H6",
+ "hospital_name": "NIZAM CITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": "P26-01",
+ "tags": [
+  "allergy_only_here"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "HTN",
+   "also": [
+    "Hypertension"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "allergy",
+   "name": "Penicillin",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "TELMA",
+   "also": [
+    "Telmisartan"
+   ],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "duplicate"
+}
