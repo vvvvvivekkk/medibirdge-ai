@@ -60,7 +60,7 @@ function Book({ onClose }: { onClose: () => void }) {
         <Field label="Why do you need the doctor?"><input value={reason} maxLength={300} onChange={(e) => setReason(e.target.value)} placeholder="Fever for three days" /></Field>
         <fieldset className="options"><legend>Can {doctor.name} read your medical history?</legend>
           <label><input type="radio" name="share" checked={share === true} onChange={() => setShare(true)} /><span><b>Yes, share it</b><br />From now until 24 hours after the appointment. You can stop it at any time.</span></label>
-          <label><input type="radio" name="share" checked={share === false} onChange={() => setShare(false)} /><span><b>Not now</b><br />You can share it later or show a code at the hospital.</span></label>
+          <label><input type="radio" name="share" checked={share === false} onChange={() => setShare(false)} /><span><b>Not now</b><br />You can share it later, or with an OTP at the hospital.</span></label>
         </fieldset>
       </>}
       <div className="row">
