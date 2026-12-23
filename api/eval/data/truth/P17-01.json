@@ -1,0 +1,68 @@
+{
+ "paper_id": "P17-01",
+ "uploaded_by": "P17",
+ "true_patient": "P17",
+ "true_patient_name": "Divya Nair",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Ms. Divya Nair",
+ "name_variant": false,
+ "date": "2023-09-30",
+ "hospital": "H2",
+ "hospital_name": "Lotus Family Hospital",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "allergy_only_here"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Acute pharyngitis",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "allergy",
+   "name": "Penicillin",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Amoxicillin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "TDS",
+   "frequency_text": "thrice a day",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "650 mg",
+   "frequency": "SOS",
+   "frequency_text": "when needed",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
