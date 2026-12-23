@@ -1,0 +1,46 @@
+{
+ "paper_id": "P10-05",
+ "uploaded_by": "P10",
+ "true_patient": "P29",
+ "true_patient_name": "Tara Banerjee",
+ "belongs_to_uploader": false,
+ "wrong_patient_kind": "different_name",
+ "name_as_written": "Tara Banerjee",
+ "name_variant": false,
+ "date": "2023-08-10",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "wrong_patient"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypothyroidism",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Levothyroxine",
+   "also": [],
+   "dose": "50 mcg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "wrong_patient"
+}
