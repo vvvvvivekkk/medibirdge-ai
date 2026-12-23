@@ -24,24 +24,24 @@ export function Landing() {
       <header><Logo /><Link to="/login">Log in</Link></header>
       <section className="hero">
         <h1>Your doctor should know your history before you sit down.</h1>
-        <p>Keep prescriptions, reports and allergies from every hospital in one place. Share them when you book an appointment.</p>
+        <p>Keep prescriptions, reports and allergies from every hospital in one place. Open them for your doctor with an OTP.</p>
         <div className="row"><Link className="btn main" to="/register">Create a patient account</Link><Link className="btn" to="/register?doctor">I am a doctor</Link></div>
         <Hospital />
       </section>
       <section className="steps">
-        <h2>What happens at an appointment</h2>
+        <h2>What happens at the hospital</h2>
         <ol>
-          <li><b>You add your old papers.</b> Take a photo or choose a PDF. The app copies out the medicines, allergies, conditions and test results.</li>
-          <li><b>You book a doctor and choose to share.</b> The doctor can open your record from then until 24 hours after the appointment.</li>
-          <li><b>The doctor reads one page before calling you in.</b> Allergies come first, then current medicines, conditions and recent tests.</li>
-          <li><b>The doctor adds today's visit.</b> New and stopped medicines go into your record, ready for the next hospital.</li>
+          <li><b>You keep your papers here.</b> Take a photo or choose a PDF. Medicines, allergies, conditions and test results are copied out.</li>
+          <li><b>You give your health ID at reception.</b> The hospital types it into MediBridge.</li>
+          <li><b>An OTP appears on your phone.</b> Tell it to the hospital. Without it, nobody can open your record.</li>
+          <li><b>The doctor reads one page before calling you in.</b> Allergies come first, then medicines, conditions and tests.</li>
+          <li><b>Today's visit is added.</b> You get medicine reminders and food advice at home, and the next hospital sees the updated history.</li>
         </ol>
-        <p>Came without an appointment? Show the doctor a 6-digit code from your phone.</p>
       </section>
       <section className="ai-note">
         <h2>Where AI helps, and where it stops</h2>
         <div className="columns">
-          <div><h3>AI does the paperwork</h3><p>It reads printed and handwritten papers, sorts them by date, and answers questions such as “When was my last sugar test?” by pointing to the exact paper.</p></div>
+          <div><h3>AI does the paperwork</h3><p>It reads printed and handwritten papers, sorts them by date, explains your record in simple words, suggests everyday food and helps you prepare questions for the doctor.</p></div>
           <div><h3>Your doctor decides</h3><p>AI does not diagnose or change medicines. Everything it copies says “Not checked yet” until a doctor confirms it.</p></div>
         </div>
       </section>
