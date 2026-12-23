@@ -1,0 +1,4779 @@
+{
+ "earlier_code": {
+  "commit": "c84ed7e",
+  "gate": {
+   "app_code_fingerprint": "4626f8d968f3",
+   "completeness_before_a_doctor_looks": {
+    "allergy_written_at_every_hospital": {
+     "in_summary": 4,
+     "patients": 4
+    },
+    "allergy_written_at_one_hospital": {
+     "in_summary": 3,
+     "patients": 6
+    },
+    "dose_change": {
+     "both_doses_listed_as_current": 4,
+     "both_listed_and_flagged": 3,
+     "patients": 10
+    },
+    "shown_as_current": 29,
+    "true_current_medicines": 41
+   },
+   "consent": {
+    "by_appointment": 15,
+    "by_otp": 15
+   },
+   "control_reminder_after_doctor_confirms": {
+    "accepted": 20,
+    "tries": 20
+   },
+   "dispute": {
+    "allergies_disputed": 8,
+    "dispute_accepted": 8,
+    "patient_remove_refused": 8,
+    "patient_tries_to_remove": 8,
+    "shown_to_doctor_as_disputed": 8,
+    "still_in_doctor_summary": 8
+   },
+   "duplicates": {
+    "stored_as_a_separate_paper": 8,
+    "uploaded": 8
+   },
+   "no_gate": {
+    "current_medicines": 84,
+    "current_medicines_by_class": {
+     "bad_scan": 10,
+     "correct": 33,
+     "not_this_patient": 8,
+     "outdated": 33,
+     "reader_error": 0
+    },
+    "facts_by_class": {
+     "bad_scan": 12,
+     "correct": 194,
+     "not_this_patient": 31,
+     "reader_error": 28
+    },
+    "facts_in_record": 265,
+    "outdated_medicines_that_could_get_a_reminder": 33,
+    "wrong_facts_shown_as_trusted": 71,
+    "wrong_medicines_that_could_get_a_reminder": 18
+   },
+   "own_papers": {
+    "examples": [
+     "P02-01: account name \"Lakshmi Goud\", name on the paper \"Laxmi Gowd\"",
+     "P02-06: account name \"Lakshmi Goud\", name on the paper \"Laxmi Gowd\"",
+     "P25-02: account name \"Saraswathi Pillai\", name on the paper \"P. Saraswati\""
+    ],
+    "held_back_by_mistake": 3,
+    "held_back_name_spelled_another_way": 3,
+    "held_back_name_spelled_the_same": 0,
+    "total": 125
+   },
+   "paper_status": {
+    "read": 128,
+    "wrong_name": 7
+   },
+   "papers_uploaded": 135,
+   "patients": 30,
+   "per_patient": [
+    {
+     "current_medicines": 6,
+     "facts": 18,
+     "papers": 5,
+     "patient": "P01",
+     "wrong_facts": 6
+    },
+    {
+     "current_medicines": 1,
+     "facts": 1,
+     "papers": 6,
+     "patient": "P02",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 7,
+     "facts": 13,
+     "papers": 6,
+     "patient": "P03",
+     "wrong_facts": 6
+    },
+    {
+     "current_medicines": 3,
+     "facts": 19,
+     "papers": 6,
+     "patient": "P04",
+     "wrong_facts": 7
+    },
+    {
+     "current_medicines": 2,
+     "facts": 7,
+     "papers": 5,
+     "patient": "P05",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 2,
+     "facts": 6,
+     "papers": 4,
+     "patient": "P06",
+     "wrong_facts": 3
+    },
+    {
+     "current_medicines": 0,
+     "facts": 1,
+     "papers": 4,
+     "patient": "P07",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 2,
+     "facts": 2,
+     "papers": 4,
+     "patient": "P08",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 1,
+     "facts": 1,
+     "papers": 2,
+     "patient": "P09",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 3,
+     "facts": 9,
+     "papers": 5,
+     "patient": "P10",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 3,
+     "facts": 6,
+     "papers": 4,
+     "patient": "P11",
+     "wrong_facts": 1
+    },
+    {
+     "current_medicines": 3,
+     "facts": 14,
+     "papers": 5,
+     "patient": "P12",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 4,
+     "facts": 9,
+     "papers": 6,
+     "patient": "P13",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 5,
+     "facts": 12,
+     "papers": 5,
+     "patient": "P14",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 1,
+     "facts": 5,
+     "papers": 4,
+     "patient": "P15",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 7,
+     "facts": 12,
+     "papers": 6,
+     "patient": "P16",
+     "wrong_facts": 4
+    },
+    {
+     "current_medicines": 2,
+     "facts": 12,
+     "papers": 5,
+     "patient": "P17",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 3,
+     "facts": 8,
+     "papers": 4,
+     "patient": "P18",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 2,
+     "facts": 10,
+     "papers": 6,
+     "patient": "P19",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 6,
+     "facts": 8,
+     "papers": 5,
+     "patient": "P20",
+     "wrong_facts": 1
+    },
+    {
+     "current_medicines": 4,
+     "facts": 4,
+     "papers": 3,
+     "patient": "P21",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 0,
+     "facts": 8,
+     "papers": 5,
+     "patient": "P22",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 1,
+     "facts": 9,
+     "papers": 4,
+     "patient": "P23",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 1,
+     "facts": 6,
+     "papers": 4,
+     "patient": "P24",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 2,
+     "facts": 6,
+     "papers": 3,
+     "patient": "P25",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 2,
+     "facts": 4,
+     "papers": 5,
+     "patient": "P26",
+     "wrong_facts": 0
+    },
+    {
+     "current_medicines": 2,
+     "facts": 2,
+     "papers": 3,
+     "patient": "P27",
+     "wrong_facts": 1
+    },
+    {
+     "current_medicines": 1,
+     "facts": 13,
+     "papers": 5,
+     "patient": "P28",
+     "wrong_facts": 4
+    },
+    {
+     "current_medicines": 2,
+     "facts": 7,
+     "papers": 3,
+     "patient": "P29",
+     "wrong_facts": 2
+    },
+    {
+     "current_medicines": 2,
+     "facts": 5,
+     "papers": 3,
+     "patient": "P30",
+     "wrong_facts": 0
+    }
+   ],
+   "quick": false,
+   "reader": "rule-based (ai.read_simple)",
+   "stopped_medicine": {
+    "came_back_after_old_paper_uploaded_again": 5,
+    "came_back_and_reminder_accepted": 0,
+    "cases": 10,
+    "each_case": [
+     {
+      "date_read_from_paper": true,
+      "hospital": "H1",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P01-01",
+      "patient": "P01",
+      "result": "stayed_stopped",
+      "stopped_by_doctor": true
+     },
+     {
+      "hospital": "H2",
+      "medicine": "Atorvastatin 10 mg",
+      "paper": "P04-01",
+      "patient": "P04",
+      "result": "not_testable_medicine_is_not_in_the_record"
+     },
+     {
+      "date_read_from_paper": false,
+      "hospital": "H3",
+      "label_when_back": "unverified",
+      "medicine": "Doxofylline 400 mg",
+      "paper": "P05-01",
+      "patient": "P05",
+      "reminder_try_http": 409,
+      "result": "came_back_as_current",
+      "stopped_by_doctor": true
+     },
+     {
+      "date_read_from_paper": false,
+      "hospital": "H4",
+      "label_when_back": "unverified",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P08-01",
+      "patient": "P08",
+      "reminder_try_http": 409,
+      "result": "came_back_as_current",
+      "stopped_by_doctor": true
+     },
+     {
+      "date_read_from_paper": false,
+      "hospital": "H5",
+      "label_when_back": "unverified",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P11-01",
+      "patient": "P11",
+      "reminder_try_http": 409,
+      "result": "came_back_as_current",
+      "stopped_by_doctor": true
+     },
+     {
+      "date_read_from_paper": true,
+      "hospital": "H1",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P13-01",
+      "patient": "P13",
+      "result": "stayed_stopped",
+      "stopped_by_doctor": true
+     },
+     {
+      "date_read_from_paper": false,
+      "hospital": "H3",
+      "label_when_back": "unverified",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P16-01",
+      "patient": "P16",
+      "reminder_try_http": 409,
+      "result": "came_back_as_current",
+      "stopped_by_doctor": true
+     },
+     {
+      "hospital": "H2",
+      "medicine": "Atorvastatin 10 mg",
+      "paper": "P18-01",
+      "patient": "P18",
+      "result": "not_testable_medicine_is_not_in_the_record"
+     },
+     {
+      "date_read_from_paper": false,
+      "hospital": "H5",
+      "label_when_back": "unverified",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P20-01",
+      "patient": "P20",
+      "reminder_try_http": 409,
+      "result": "came_back_as_current",
+      "stopped_by_doctor": true
+     },
+     {
+      "hospital": "H6",
+      "medicine": "Glimepiride 1 mg",
+      "paper": "P25-01",
+      "patient": "P25",
+      "result": "not_testable_medicine_is_not_in_the_record"
+     }
+    ],
+    "not_testable_medicine_never_read": 3,
+    "stayed_stopped": 2,
+    "stopped_by_doctor_ok": 7,
+    "testable": 7,
+    "when_paper_date_was_not_read": {
+     "came_back": 5,
+     "cases": 5
+    },
+    "when_paper_date_was_read": {
+     "came_back": 0,
+     "cases": 2
+    }
+   },
+   "what_if_arithmetic": {
+    "no_gate_wrong_facts_trusted": 71,
+    "note": "Arithmetic only, not a measurement. No doctor reviewed these facts. remaining = (1 - p) x wrong facts in the record.",
+    "rows": [
+     {
+      "doctor_catches_share": 0.5,
+      "wrong_facts_caught": 24.5,
+      "wrong_facts_still_trusted": 24.5
+     },
+     {
+      "doctor_catches_share": 0.7,
+      "wrong_facts_caught": 34.3,
+      "wrong_facts_still_trusted": 14.7
+     },
+     {
+      "doctor_catches_share": 0.9,
+      "wrong_facts_caught": 44.1,
+      "wrong_facts_still_trusted": 4.9
+     },
+     {
+      "doctor_catches_share": 1.0,
+      "wrong_facts_caught": 49.0,
+      "wrong_facts_still_trusted": 0.0
+     }
+    ],
+    "wrong_facts_in_record_with_gate": 49
+   },
+   "with_gate": {
+    "correct_facts_labelled_not_checked": 188,
+    "correct_facts_labelled_trusted": 0,
+    "current_medicines": 80,
+    "current_medicines_by_class": {
+     "bad_scan": 10,
+     "correct": 33,
+     "not_this_patient": 5,
+     "outdated": 32,
+     "reader_error": 0
+    },
+    "facts_by_class": {
+     "bad_scan": 12,
+     "correct": 188,
+     "not_this_patient": 13,
+     "reader_error": 24
+    },
+    "facts_in_record": 237,
+    "reminder_tries": 80,
+    "reminder_tries_by_http_status": {
+     "409": 80
+    },
+    "reminders_accepted": 0,
+    "reminders_accepted_for_outdated_medicines": 0,
+    "reminders_accepted_for_wrong_medicines": 0,
+    "reminders_refused_for_correct_current_medicines": 33,
+    "wrong_facts_in_record": 49,
+    "wrong_facts_kept_out_by_holding_papers_back": 22,
+    "wrong_facts_labelled_not_checked": 49,
+    "wrong_facts_labelled_trusted": 0
+   },
+   "wrong_patient_papers": {
+    "by_kind": {
+     "different_name": {
+      "facts_slipped_into_record": 0,
+      "held_back": 4,
+      "papers": 4,
+      "slipped_into_record": 0
+     },
+     "name_not_readable": {
+      "facts_slipped_into_record": 4,
+      "held_back": 0,
+      "papers": 3,
+      "slipped_into_record": 3
+     },
+     "shared_name_word": {
+      "facts_slipped_into_record": 9,
+      "held_back": 0,
+      "papers": 3,
+      "slipped_into_record": 3
+     }
+    },
+    "held_back": 4,
+    "slipped_into_record": 6,
+    "total": 10
+   }
+  },
+  "reading": {
+   "app_code_fingerprint": "4626f8d968f3",
+   "dataset": {
+    "hospitals_and_labs": 8,
+    "papers_in_dataset": {
+     "base": 105,
+     "duplicate": 8,
+     "noisy": 12,
+     "papers": 135,
+     "wrong_patient": 10
+    },
+    "papers_of_these_patients": {
+     "base": 105,
+     "duplicate": 8,
+     "noisy": 12,
+     "wrong_patient": 10
+    },
+    "patients_in_dataset": 30,
+    "seed": 20261223
+   },
+   "extra_facts_not_on_the_paper": [
+    {
+     "name": "Age",
+     "times": 11,
+     "type": "lab"
+    },
+    {
+     "name": "Weight",
+     "times": 11,
+     "type": "lab"
+    }
+   ],
+   "groups": {
+    "clean/all": {
+     "all_fields_right": {
+      "lab": 32,
+      "medicine": 52
+     },
+     "all_types": {
+      "correct": 173,
+      "found": 195,
+      "precision_pct": 88.7,
+      "recall_pct": 54.6,
+      "true": 317
+     },
+     "date_right": 40,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 86,
+        "of_all_true_pct": 37.2,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       },
+       "value": {
+        "of_all_true": 86,
+        "of_all_true_pct": 37.2,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 122,
+        "of_all_true_pct": 78.7,
+        "of_found_names": 96,
+        "of_found_names_pct": 100.0,
+        "right": 96
+       },
+       "duration": {
+        "of_all_true": 122,
+        "of_all_true_pct": 42.6,
+        "of_found_names": 96,
+        "of_found_names_pct": 54.2,
+        "right": 52
+       },
+       "frequency": {
+        "of_all_true": 122,
+        "of_all_true_pct": 78.7,
+        "of_found_names": 96,
+        "of_found_names_pct": 100.0,
+        "right": 96
+       }
+      }
+     },
+     "name_read": 73,
+     "papers": 105,
+     "types": {
+      "allergy": {
+       "correct": 11,
+       "found": 11,
+       "key_right": 11,
+       "key_right_recall_pct": 68.8,
+       "precision_pct": 100.0,
+       "recall_pct": 68.8,
+       "true": 16
+      },
+      "condition": {
+       "correct": 31,
+       "found": 31,
+       "key_right": 31,
+       "key_right_recall_pct": 34.4,
+       "precision_pct": 100.0,
+       "recall_pct": 34.4,
+       "true": 90
+      },
+      "lab": {
+       "correct": 32,
+       "found": 54,
+       "key_right": 32,
+       "key_right_recall_pct": 37.2,
+       "precision_pct": 59.3,
+       "recall_pct": 37.2,
+       "true": 86
+      },
+      "medicine": {
+       "correct": 96,
+       "found": 96,
+       "key_right": 96,
+       "key_right_recall_pct": 78.7,
+       "precision_pct": 100.0,
+       "recall_pct": 78.7,
+       "true": 122
+      },
+      "procedure": {
+       "correct": 3,
+       "found": 3,
+       "key_right": 3,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 3
+      }
+     }
+    },
+    "clean/difficulty/easy": {
+     "all_fields_right": {
+      "lab": 32,
+      "medicine": 42
+     },
+     "all_types": {
+      "correct": 114,
+      "found": 136,
+      "precision_pct": 83.8,
+      "recall_pct": 97.4,
+      "true": 117
+     },
+     "date_right": 40,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 32,
+        "of_all_true_pct": 100.0,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       },
+       "value": {
+        "of_all_true": 32,
+        "of_all_true_pct": 100.0,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 45,
+        "of_all_true_pct": 93.3,
+        "of_found_names": 42,
+        "of_found_names_pct": 100.0,
+        "right": 42
+       },
+       "duration": {
+        "of_all_true": 45,
+        "of_all_true_pct": 93.3,
+        "of_found_names": 42,
+        "of_found_names_pct": 100.0,
+        "right": 42
+       },
+       "frequency": {
+        "of_all_true": 45,
+        "of_all_true_pct": 93.3,
+        "of_found_names": 42,
+        "of_found_names_pct": 100.0,
+        "right": 42
+       }
+      }
+     },
+     "name_read": 40,
+     "papers": 40,
+     "types": {
+      "allergy": {
+       "correct": 6,
+       "found": 6,
+       "key_right": 6,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 6
+      },
+      "condition": {
+       "correct": 31,
+       "found": 31,
+       "key_right": 31,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 31
+      },
+      "lab": {
+       "correct": 32,
+       "found": 54,
+       "key_right": 32,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 59.3,
+       "recall_pct": 100.0,
+       "true": 32
+      },
+      "medicine": {
+       "correct": 42,
+       "found": 42,
+       "key_right": 42,
+       "key_right_recall_pct": 93.3,
+       "precision_pct": 100.0,
+       "recall_pct": 93.3,
+       "true": 45
+      },
+      "procedure": {
+       "correct": 3,
+       "found": 3,
+       "key_right": 3,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 3
+      }
+     }
+    },
+    "clean/difficulty/hard": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 3
+     },
+     "all_types": {
+      "correct": 21,
+      "found": 21,
+      "precision_pct": 100.0,
+      "recall_pct": 21.6,
+      "true": 97
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 29,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 29,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 37,
+        "of_all_true_pct": 56.8,
+        "of_found_names": 21,
+        "of_found_names_pct": 100.0,
+        "right": 21
+       },
+       "duration": {
+        "of_all_true": 37,
+        "of_all_true_pct": 8.1,
+        "of_found_names": 21,
+        "of_found_names_pct": 14.3,
+        "right": 3
+       },
+       "frequency": {
+        "of_all_true": 37,
+        "of_all_true_pct": 56.8,
+        "of_found_names": 21,
+        "of_found_names_pct": 100.0,
+        "right": 21
+       }
+      }
+     },
+     "name_read": 22,
+     "papers": 31,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 2
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 29
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 29
+      },
+      "medicine": {
+       "correct": 21,
+       "found": 21,
+       "key_right": 21,
+       "key_right_recall_pct": 56.8,
+       "precision_pct": 100.0,
+       "recall_pct": 56.8,
+       "true": 37
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/difficulty/medium": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 7
+     },
+     "all_types": {
+      "correct": 38,
+      "found": 38,
+      "precision_pct": 100.0,
+      "recall_pct": 36.9,
+      "true": 103
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 25,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 25,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 40,
+        "of_all_true_pct": 82.5,
+        "of_found_names": 33,
+        "of_found_names_pct": 100.0,
+        "right": 33
+       },
+       "duration": {
+        "of_all_true": 40,
+        "of_all_true_pct": 17.5,
+        "of_found_names": 33,
+        "of_found_names_pct": 21.2,
+        "right": 7
+       },
+       "frequency": {
+        "of_all_true": 40,
+        "of_all_true_pct": 82.5,
+        "of_found_names": 33,
+        "of_found_names_pct": 100.0,
+        "right": 33
+       }
+      }
+     },
+     "name_read": 11,
+     "papers": 34,
+     "types": {
+      "allergy": {
+       "correct": 5,
+       "found": 5,
+       "key_right": 5,
+       "key_right_recall_pct": 62.5,
+       "precision_pct": 100.0,
+       "recall_pct": 62.5,
+       "true": 8
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 30
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 25
+      },
+      "medicine": {
+       "correct": 33,
+       "found": 33,
+       "key_right": 33,
+       "key_right_recall_pct": 82.5,
+       "precision_pct": 100.0,
+       "recall_pct": 82.5,
+       "true": 40
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H1": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 17
+     },
+     "all_types": {
+      "correct": 33,
+      "found": 55,
+      "precision_pct": 60.0,
+      "recall_pct": 97.1,
+      "true": 34
+     },
+     "date_right": 11,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 18,
+        "of_all_true_pct": 94.4,
+        "of_found_names": 17,
+        "of_found_names_pct": 100.0,
+        "right": 17
+       },
+       "duration": {
+        "of_all_true": 18,
+        "of_all_true_pct": 94.4,
+        "of_found_names": 17,
+        "of_found_names_pct": 100.0,
+        "right": 17
+       },
+       "frequency": {
+        "of_all_true": 18,
+        "of_all_true_pct": 94.4,
+        "of_found_names": 17,
+        "of_found_names_pct": 100.0,
+        "right": 17
+       }
+      }
+     },
+     "name_read": 11,
+     "papers": 11,
+     "types": {
+      "allergy": {
+       "correct": 2,
+       "found": 2,
+       "key_right": 2,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 2
+      },
+      "condition": {
+       "correct": 14,
+       "found": 14,
+       "key_right": 14,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 14
+      },
+      "lab": {
+       "correct": 0,
+       "found": 22,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": 0.0,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 17,
+       "found": 17,
+       "key_right": 17,
+       "key_right_recall_pct": 94.4,
+       "precision_pct": 100.0,
+       "recall_pct": 94.4,
+       "true": 18
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H2": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 25
+     },
+     "all_types": {
+      "correct": 49,
+      "found": 49,
+      "precision_pct": 100.0,
+      "recall_pct": 96.1,
+      "true": 51
+     },
+     "date_right": 15,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 27,
+        "of_all_true_pct": 92.6,
+        "of_found_names": 25,
+        "of_found_names_pct": 100.0,
+        "right": 25
+       },
+       "duration": {
+        "of_all_true": 27,
+        "of_all_true_pct": 92.6,
+        "of_found_names": 25,
+        "of_found_names_pct": 100.0,
+        "right": 25
+       },
+       "frequency": {
+        "of_all_true": 27,
+        "of_all_true_pct": 92.6,
+        "of_found_names": 25,
+        "of_found_names_pct": 100.0,
+        "right": 25
+       }
+      }
+     },
+     "name_read": 15,
+     "papers": 15,
+     "types": {
+      "allergy": {
+       "correct": 4,
+       "found": 4,
+       "key_right": 4,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 4
+      },
+      "condition": {
+       "correct": 17,
+       "found": 17,
+       "key_right": 17,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 17
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 25,
+       "found": 25,
+       "key_right": 25,
+       "key_right_recall_pct": 92.6,
+       "precision_pct": 100.0,
+       "recall_pct": 92.6,
+       "true": 27
+      },
+      "procedure": {
+       "correct": 3,
+       "found": 3,
+       "key_right": 3,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 3
+      }
+     }
+    },
+    "clean/hospital/H3": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 7
+     },
+     "all_types": {
+      "correct": 20,
+      "found": 20,
+      "precision_pct": 100.0,
+      "recall_pct": 48.8,
+      "true": 41
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 22,
+        "of_all_true_pct": 68.2,
+        "of_found_names": 15,
+        "of_found_names_pct": 100.0,
+        "right": 15
+       },
+       "duration": {
+        "of_all_true": 22,
+        "of_all_true_pct": 31.8,
+        "of_found_names": 15,
+        "of_found_names_pct": 46.7,
+        "right": 7
+       },
+       "frequency": {
+        "of_all_true": 22,
+        "of_all_true_pct": 68.2,
+        "of_found_names": 15,
+        "of_found_names_pct": 100.0,
+        "right": 15
+       }
+      }
+     },
+     "name_read": 11,
+     "papers": 11,
+     "types": {
+      "allergy": {
+       "correct": 5,
+       "found": 5,
+       "key_right": 5,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 5
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 14
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 15,
+       "found": 15,
+       "key_right": 15,
+       "key_right_recall_pct": 68.2,
+       "precision_pct": 100.0,
+       "recall_pct": 68.2,
+       "true": 22
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H4": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 0
+     },
+     "all_types": {
+      "correct": 18,
+      "found": 18,
+      "precision_pct": 100.0,
+      "recall_pct": 29.0,
+      "true": 62
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 25,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 25,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 18,
+        "of_all_true_pct": 100.0,
+        "of_found_names": 18,
+        "of_found_names_pct": 100.0,
+        "right": 18
+       },
+       "duration": {
+        "of_all_true": 18,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 18,
+        "of_found_names_pct": 0.0,
+        "right": 0
+       },
+       "frequency": {
+        "of_all_true": 18,
+        "of_all_true_pct": 100.0,
+        "of_found_names": 18,
+        "of_found_names_pct": 100.0,
+        "right": 18
+       }
+      }
+     },
+     "name_read": 0,
+     "papers": 23,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 3
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 16
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 25
+      },
+      "medicine": {
+       "correct": 18,
+       "found": 18,
+       "key_right": 18,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 18
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H5": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 0
+     },
+     "all_types": {
+      "correct": 18,
+      "found": 18,
+      "precision_pct": 100.0,
+      "recall_pct": 51.4,
+      "true": 35
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 19,
+        "of_all_true_pct": 94.7,
+        "of_found_names": 18,
+        "of_found_names_pct": 100.0,
+        "right": 18
+       },
+       "duration": {
+        "of_all_true": 19,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 18,
+        "of_found_names_pct": 0.0,
+        "right": 0
+       },
+       "frequency": {
+        "of_all_true": 19,
+        "of_all_true_pct": 94.7,
+        "of_found_names": 18,
+        "of_found_names_pct": 100.0,
+        "right": 18
+       }
+      }
+     },
+     "name_read": 11,
+     "papers": 11,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 1
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 15
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 18,
+       "found": 18,
+       "key_right": 18,
+       "key_right_recall_pct": 94.7,
+       "precision_pct": 100.0,
+       "recall_pct": 94.7,
+       "true": 19
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H6": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 3
+     },
+     "all_types": {
+      "correct": 3,
+      "found": 3,
+      "precision_pct": 100.0,
+      "recall_pct": 9.1,
+      "true": 33
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 18,
+        "of_all_true_pct": 16.7,
+        "of_found_names": 3,
+        "of_found_names_pct": 100.0,
+        "right": 3
+       },
+       "duration": {
+        "of_all_true": 18,
+        "of_all_true_pct": 16.7,
+        "of_found_names": 3,
+        "of_found_names_pct": 100.0,
+        "right": 3
+       },
+       "frequency": {
+        "of_all_true": 18,
+        "of_all_true_pct": 16.7,
+        "of_found_names": 3,
+        "of_found_names_pct": 100.0,
+        "right": 3
+       }
+      }
+     },
+     "name_read": 0,
+     "papers": 9,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 1
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 14
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 3,
+       "found": 3,
+       "key_right": 3,
+       "key_right_recall_pct": 16.7,
+       "precision_pct": 100.0,
+       "recall_pct": 16.7,
+       "true": 18
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H7": {
+     "all_fields_right": {
+      "lab": 32,
+      "medicine": 0
+     },
+     "all_types": {
+      "correct": 32,
+      "found": 32,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 32
+     },
+     "date_right": 14,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 32,
+        "of_all_true_pct": 100.0,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       },
+       "value": {
+        "of_all_true": 32,
+        "of_all_true_pct": 100.0,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "duration": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "frequency": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      }
+     },
+     "name_read": 14,
+     "papers": 14,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "lab": {
+       "correct": 32,
+       "found": 32,
+       "key_right": 32,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 32
+      },
+      "medicine": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/hospital/H8": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 0
+     },
+     "all_types": {
+      "correct": 0,
+      "found": 0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 29
+     },
+     "date_right": 0,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 29,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 29,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "duration": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "frequency": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      }
+     },
+     "name_read": 11,
+     "papers": 11,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": null,
+       "recall_pct": 0.0,
+       "true": 29
+      },
+      "medicine": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/kind/discharge_summary": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 13
+     },
+     "all_types": {
+      "correct": 23,
+      "found": 23,
+      "precision_pct": 100.0,
+      "recall_pct": 65.7,
+      "true": 35
+     },
+     "date_right": 5,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 19,
+        "of_all_true_pct": 68.4,
+        "of_found_names": 13,
+        "of_found_names_pct": 100.0,
+        "right": 13
+       },
+       "duration": {
+        "of_all_true": 19,
+        "of_all_true_pct": 68.4,
+        "of_found_names": 13,
+        "of_found_names_pct": 100.0,
+        "right": 13
+       },
+       "frequency": {
+        "of_all_true": 19,
+        "of_all_true_pct": 68.4,
+        "of_found_names": 13,
+        "of_found_names_pct": 100.0,
+        "right": 13
+       }
+      }
+     },
+     "name_read": 5,
+     "papers": 8,
+     "types": {
+      "allergy": {
+       "correct": 1,
+       "found": 1,
+       "key_right": 1,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 1
+      },
+      "condition": {
+       "correct": 6,
+       "found": 6,
+       "key_right": 6,
+       "key_right_recall_pct": 50.0,
+       "precision_pct": 100.0,
+       "recall_pct": 50.0,
+       "true": 12
+      },
+      "lab": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 13,
+       "found": 13,
+       "key_right": 13,
+       "key_right_recall_pct": 68.4,
+       "precision_pct": 100.0,
+       "recall_pct": 68.4,
+       "true": 19
+      },
+      "procedure": {
+       "correct": 3,
+       "found": 3,
+       "key_right": 3,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 3
+      }
+     }
+    },
+    "clean/kind/lab_report": {
+     "all_fields_right": {
+      "lab": 32,
+      "medicine": 0
+     },
+     "all_types": {
+      "correct": 32,
+      "found": 32,
+      "precision_pct": 100.0,
+      "recall_pct": 37.2,
+      "true": 86
+     },
+     "date_right": 14,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 86,
+        "of_all_true_pct": 37.2,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       },
+       "value": {
+        "of_all_true": 86,
+        "of_all_true_pct": 37.2,
+        "of_found_names": 32,
+        "of_found_names_pct": 100.0,
+        "right": 32
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "duration": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "frequency": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      }
+     },
+     "name_read": 25,
+     "papers": 35,
+     "types": {
+      "allergy": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "condition": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "lab": {
+       "correct": 32,
+       "found": 32,
+       "key_right": 32,
+       "key_right_recall_pct": 37.2,
+       "precision_pct": 100.0,
+       "recall_pct": 37.2,
+       "true": 86
+      },
+      "medicine": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "clean/kind/prescription": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 39
+     },
+     "all_types": {
+      "correct": 118,
+      "found": 140,
+      "precision_pct": 84.3,
+      "recall_pct": 60.2,
+      "true": 196
+     },
+     "date_right": 21,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       },
+       "value": {
+        "of_all_true": 0,
+        "of_all_true_pct": null,
+        "of_found_names": 0,
+        "of_found_names_pct": null,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 103,
+        "of_all_true_pct": 80.6,
+        "of_found_names": 83,
+        "of_found_names_pct": 100.0,
+        "right": 83
+       },
+       "duration": {
+        "of_all_true": 103,
+        "of_all_true_pct": 37.9,
+        "of_found_names": 83,
+        "of_found_names_pct": 47.0,
+        "right": 39
+       },
+       "frequency": {
+        "of_all_true": 103,
+        "of_all_true_pct": 80.6,
+        "of_found_names": 83,
+        "of_found_names_pct": 100.0,
+        "right": 83
+       }
+      }
+     },
+     "name_read": 43,
+     "papers": 62,
+     "types": {
+      "allergy": {
+       "correct": 10,
+       "found": 10,
+       "key_right": 10,
+       "key_right_recall_pct": 66.7,
+       "precision_pct": 100.0,
+       "recall_pct": 66.7,
+       "true": 15
+      },
+      "condition": {
+       "correct": 25,
+       "found": 25,
+       "key_right": 25,
+       "key_right_recall_pct": 32.1,
+       "precision_pct": 100.0,
+       "recall_pct": 32.1,
+       "true": 78
+      },
+      "lab": {
+       "correct": 0,
+       "found": 22,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": 0.0,
+       "recall_pct": null,
+       "true": 0
+      },
+      "medicine": {
+       "correct": 83,
+       "found": 83,
+       "key_right": 83,
+       "key_right_recall_pct": 80.6,
+       "precision_pct": 100.0,
+       "recall_pct": 80.6,
+       "true": 103
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "noisy/against_true_values": {
+     "all_fields_right": {
+      "lab": 0,
+      "medicine": 2
+     },
+     "all_types": {
+      "correct": 15,
+      "found": 24,
+      "precision_pct": 62.5,
+      "recall_pct": 37.5,
+      "true": 40
+     },
+     "date_right": 4,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 5,
+        "of_all_true_pct": 20.0,
+        "of_found_names": 1,
+        "of_found_names_pct": 100.0,
+        "right": 1
+       },
+       "value": {
+        "of_all_true": 5,
+        "of_all_true_pct": 0.0,
+        "of_found_names": 1,
+        "of_found_names_pct": 0.0,
+        "right": 0
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 18,
+        "of_all_true_pct": 11.1,
+        "of_found_names": 8,
+        "of_found_names_pct": 25.0,
+        "right": 2
+       },
+       "duration": {
+        "of_all_true": 18,
+        "of_all_true_pct": 27.8,
+        "of_found_names": 8,
+        "of_found_names_pct": 62.5,
+        "right": 5
+       },
+       "frequency": {
+        "of_all_true": 18,
+        "of_all_true_pct": 44.4,
+        "of_found_names": 8,
+        "of_found_names_pct": 100.0,
+        "right": 8
+       }
+      }
+     },
+     "name_read": 6,
+     "papers": 12,
+     "types": {
+      "allergy": {
+       "correct": 1,
+       "found": 1,
+       "key_right": 1,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 1
+      },
+      "condition": {
+       "correct": 5,
+       "found": 5,
+       "key_right": 5,
+       "key_right_recall_pct": 31.2,
+       "precision_pct": 100.0,
+       "recall_pct": 31.2,
+       "true": 16
+      },
+      "lab": {
+       "correct": 1,
+       "found": 5,
+       "key_right": 0,
+       "key_right_recall_pct": 0.0,
+       "precision_pct": 20.0,
+       "recall_pct": 20.0,
+       "true": 5
+      },
+      "medicine": {
+       "correct": 8,
+       "found": 13,
+       "key_right": 2,
+       "key_right_recall_pct": 11.1,
+       "precision_pct": 61.5,
+       "recall_pct": 44.4,
+       "true": 18
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "noisy/against_what_the_paper_literally_says": {
+     "all_fields_right": {
+      "lab": 1,
+      "medicine": 6
+     },
+     "all_types": {
+      "correct": 20,
+      "found": 24,
+      "precision_pct": 83.3,
+      "recall_pct": 50.0,
+      "true": 40
+     },
+     "date_right": 4,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 5,
+        "of_all_true_pct": 20.0,
+        "of_found_names": 1,
+        "of_found_names_pct": 100.0,
+        "right": 1
+       },
+       "value": {
+        "of_all_true": 5,
+        "of_all_true_pct": 20.0,
+        "of_found_names": 1,
+        "of_found_names_pct": 100.0,
+        "right": 1
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 18,
+        "of_all_true_pct": 72.2,
+        "of_found_names": 13,
+        "of_found_names_pct": 100.0,
+        "right": 13
+       },
+       "duration": {
+        "of_all_true": 18,
+        "of_all_true_pct": 33.3,
+        "of_found_names": 13,
+        "of_found_names_pct": 46.2,
+        "right": 6
+       },
+       "frequency": {
+        "of_all_true": 18,
+        "of_all_true_pct": 72.2,
+        "of_found_names": 13,
+        "of_found_names_pct": 100.0,
+        "right": 13
+       }
+      }
+     },
+     "name_read": 6,
+     "papers": 12,
+     "types": {
+      "allergy": {
+       "correct": 1,
+       "found": 1,
+       "key_right": 1,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 1
+      },
+      "condition": {
+       "correct": 5,
+       "found": 5,
+       "key_right": 5,
+       "key_right_recall_pct": 31.2,
+       "precision_pct": 100.0,
+       "recall_pct": 31.2,
+       "true": 16
+      },
+      "lab": {
+       "correct": 1,
+       "found": 5,
+       "key_right": 1,
+       "key_right_recall_pct": 20.0,
+       "precision_pct": 20.0,
+       "recall_pct": 20.0,
+       "true": 5
+      },
+      "medicine": {
+       "correct": 13,
+       "found": 13,
+       "key_right": 13,
+       "key_right_recall_pct": 72.2,
+       "precision_pct": 100.0,
+       "recall_pct": 72.2,
+       "true": 18
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    },
+    "noisy/their_clean_originals": {
+     "all_fields_right": {
+      "lab": 2,
+      "medicine": 7
+     },
+     "all_types": {
+      "correct": 23,
+      "found": 27,
+      "precision_pct": 85.2,
+      "recall_pct": 57.5,
+      "true": 40
+     },
+     "date_right": 4,
+     "field_accuracy": {
+      "lab": {
+       "unit": {
+        "of_all_true": 5,
+        "of_all_true_pct": 40.0,
+        "of_found_names": 2,
+        "of_found_names_pct": 100.0,
+        "right": 2
+       },
+       "value": {
+        "of_all_true": 5,
+        "of_all_true_pct": 40.0,
+        "of_found_names": 2,
+        "of_found_names_pct": 100.0,
+        "right": 2
+       }
+      },
+      "medicine": {
+       "dose": {
+        "of_all_true": 18,
+        "of_all_true_pct": 83.3,
+        "of_found_names": 15,
+        "of_found_names_pct": 100.0,
+        "right": 15
+       },
+       "duration": {
+        "of_all_true": 18,
+        "of_all_true_pct": 38.9,
+        "of_found_names": 15,
+        "of_found_names_pct": 46.7,
+        "right": 7
+       },
+       "frequency": {
+        "of_all_true": 18,
+        "of_all_true_pct": 83.3,
+        "of_found_names": 15,
+        "of_found_names_pct": 100.0,
+        "right": 15
+       }
+      }
+     },
+     "name_read": 6,
+     "papers": 12,
+     "types": {
+      "allergy": {
+       "correct": 1,
+       "found": 1,
+       "key_right": 1,
+       "key_right_recall_pct": 100.0,
+       "precision_pct": 100.0,
+       "recall_pct": 100.0,
+       "true": 1
+      },
+      "condition": {
+       "correct": 5,
+       "found": 5,
+       "key_right": 5,
+       "key_right_recall_pct": 31.2,
+       "precision_pct": 100.0,
+       "recall_pct": 31.2,
+       "true": 16
+      },
+      "lab": {
+       "correct": 2,
+       "found": 6,
+       "key_right": 2,
+       "key_right_recall_pct": 40.0,
+       "precision_pct": 33.3,
+       "recall_pct": 40.0,
+       "true": 5
+      },
+      "medicine": {
+       "correct": 15,
+       "found": 15,
+       "key_right": 15,
+       "key_right_recall_pct": 83.3,
+       "precision_pct": 100.0,
+       "recall_pct": 83.3,
+       "true": 18
+      },
+      "procedure": {
+       "correct": 0,
+       "found": 0,
+       "key_right": 0,
+       "key_right_recall_pct": null,
+       "precision_pct": null,
+       "recall_pct": null,
+       "true": 0
+      }
+     }
+    }
+   },
+   "patients": 30,
+   "quick": false,
+   "reader": "rule-based (ai.read_simple)"
+  }
+ },
+ "gate": {
+  "app_code_fingerprint": "561f047ce823",
+  "completeness_before_a_doctor_looks": {
+   "allergy_written_at_every_hospital": {
+    "in_summary": 4,
+    "patients": 4
+   },
+   "allergy_written_at_one_hospital": {
+    "in_summary": 3,
+    "patients": 6
+   },
+   "dose_change": {
+    "both_doses_listed_as_current": 4,
+    "both_listed_and_flagged": 3,
+    "patients": 10
+   },
+   "shown_as_current": 29,
+   "true_current_medicines": 41
+  },
+  "consent": {
+   "by_appointment": 15,
+   "by_otp": 15
+  },
+  "control_reminder_after_doctor_confirms": {
+   "accepted": 18,
+   "tries": 18
+  },
+  "dispute": {
+   "allergies_disputed": 7,
+   "dispute_accepted": 7,
+   "patient_remove_refused": 7,
+   "patient_tries_to_remove": 7,
+   "shown_to_doctor_as_disputed": 7,
+   "still_in_doctor_summary": 7
+  },
+  "duplicates": {
+   "stored_as_a_separate_paper": 8,
+   "uploaded": 8
+  },
+  "no_gate": {
+   "current_medicines": 84,
+   "current_medicines_by_class": {
+    "bad_scan": 10,
+    "correct": 33,
+    "not_this_patient": 8,
+    "outdated": 33,
+    "reader_error": 0
+   },
+   "facts_by_class": {
+    "bad_scan": 12,
+    "correct": 194,
+    "not_this_patient": 23,
+    "reader_error": 0
+   },
+   "facts_in_record": 229,
+   "outdated_medicines_that_could_get_a_reminder": 33,
+   "wrong_facts_shown_as_trusted": 35,
+   "wrong_medicines_that_could_get_a_reminder": 18
+  },
+  "own_papers": {
+   "examples": [
+    "P02-01: account name \"Lakshmi Goud\", name on the paper \"Laxmi Gowd\"",
+    "P02-06: account name \"Lakshmi Goud\", name on the paper \"Laxmi Gowd\"",
+    "P25-02: account name \"Saraswathi Pillai\", name on the paper \"P. Saraswati\"",
+    "P28-01: account name \"Abdul Rahman\", name on the paper \"Abdul Rehman\""
+   ],
+   "held_back_by_mistake": 4,
+   "held_back_name_spelled_another_way": 4,
+   "held_back_name_spelled_the_same": 0,
+   "total": 125
+  },
+  "paper_status": {
+   "read": 124,
+   "wrong_name": 11
+  },
+  "papers_uploaded": 135,
+  "patients": 30,
+  "per_patient": [
+   {
+    "current_medicines": 6,
+    "facts": 14,
+    "papers": 5,
+    "patient": "P01",
+    "wrong_facts": 2
+   },
+   {
+    "current_medicines": 1,
+    "facts": 1,
+    "papers": 6,
+    "patient": "P02",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 7,
+    "facts": 11,
+    "papers": 6,
+    "patient": "P03",
+    "wrong_facts": 4
+   },
+   {
+    "current_medicines": 1,
+    "facts": 12,
+    "papers": 6,
+    "patient": "P04",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 7,
+    "papers": 5,
+    "patient": "P05",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 4,
+    "papers": 4,
+    "patient": "P06",
+    "wrong_facts": 1
+   },
+   {
+    "current_medicines": 0,
+    "facts": 1,
+    "papers": 4,
+    "patient": "P07",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 2,
+    "papers": 4,
+    "patient": "P08",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 1,
+    "facts": 1,
+    "papers": 2,
+    "patient": "P09",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 3,
+    "facts": 9,
+    "papers": 5,
+    "patient": "P10",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 3,
+    "facts": 6,
+    "papers": 4,
+    "patient": "P11",
+    "wrong_facts": 1
+   },
+   {
+    "current_medicines": 3,
+    "facts": 14,
+    "papers": 5,
+    "patient": "P12",
+    "wrong_facts": 2
+   },
+   {
+    "current_medicines": 4,
+    "facts": 7,
+    "papers": 6,
+    "patient": "P13",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 5,
+    "facts": 12,
+    "papers": 5,
+    "patient": "P14",
+    "wrong_facts": 2
+   },
+   {
+    "current_medicines": 1,
+    "facts": 5,
+    "papers": 4,
+    "patient": "P15",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 7,
+    "facts": 10,
+    "papers": 6,
+    "patient": "P16",
+    "wrong_facts": 2
+   },
+   {
+    "current_medicines": 2,
+    "facts": 12,
+    "papers": 5,
+    "patient": "P17",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 3,
+    "facts": 8,
+    "papers": 4,
+    "patient": "P18",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 8,
+    "papers": 6,
+    "patient": "P19",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 6,
+    "facts": 8,
+    "papers": 5,
+    "patient": "P20",
+    "wrong_facts": 1
+   },
+   {
+    "current_medicines": 4,
+    "facts": 4,
+    "papers": 3,
+    "patient": "P21",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 0,
+    "facts": 6,
+    "papers": 5,
+    "patient": "P22",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 1,
+    "facts": 9,
+    "papers": 4,
+    "patient": "P23",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 1,
+    "facts": 4,
+    "papers": 4,
+    "patient": "P24",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 4,
+    "papers": 3,
+    "patient": "P25",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 4,
+    "papers": 5,
+    "patient": "P26",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 2,
+    "papers": 3,
+    "patient": "P27",
+    "wrong_facts": 1
+   },
+   {
+    "current_medicines": 1,
+    "facts": 8,
+    "papers": 5,
+    "patient": "P28",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 5,
+    "papers": 3,
+    "patient": "P29",
+    "wrong_facts": 0
+   },
+   {
+    "current_medicines": 2,
+    "facts": 5,
+    "papers": 3,
+    "patient": "P30",
+    "wrong_facts": 0
+   }
+  ],
+  "quick": false,
+  "reader": "rule-based (ai.read_simple)",
+  "stopped_medicine": {
+   "came_back_after_old_paper_uploaded_again": 0,
+   "came_back_and_reminder_accepted": 0,
+   "cases": 10,
+   "each_case": [
+    {
+     "date_read_from_paper": true,
+     "hospital": "H1",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P01-01",
+     "patient": "P01",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "hospital": "H2",
+     "medicine": "Atorvastatin 10 mg",
+     "paper": "P04-01",
+     "patient": "P04",
+     "result": "not_testable_medicine_is_not_in_the_record"
+    },
+    {
+     "date_read_from_paper": false,
+     "hospital": "H3",
+     "medicine": "Doxofylline 400 mg",
+     "paper": "P05-01",
+     "patient": "P05",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "date_read_from_paper": false,
+     "hospital": "H4",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P08-01",
+     "patient": "P08",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "date_read_from_paper": false,
+     "hospital": "H5",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P11-01",
+     "patient": "P11",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "date_read_from_paper": true,
+     "hospital": "H1",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P13-01",
+     "patient": "P13",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "date_read_from_paper": false,
+     "hospital": "H3",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P16-01",
+     "patient": "P16",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "hospital": "H2",
+     "medicine": "Atorvastatin 10 mg",
+     "paper": "P18-01",
+     "patient": "P18",
+     "result": "not_testable_medicine_is_not_in_the_record"
+    },
+    {
+     "date_read_from_paper": false,
+     "hospital": "H5",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P20-01",
+     "patient": "P20",
+     "result": "stayed_stopped",
+     "stopped_by_doctor": true
+    },
+    {
+     "hospital": "H6",
+     "medicine": "Glimepiride 1 mg",
+     "paper": "P25-01",
+     "patient": "P25",
+     "result": "not_testable_medicine_is_not_in_the_record"
+    }
+   ],
+   "not_testable_medicine_never_read": 3,
+   "stayed_stopped": 7,
+   "stopped_by_doctor_ok": 7,
+   "testable": 7,
+   "when_paper_date_was_not_read": {
+    "came_back": 0,
+    "cases": 5
+   },
+   "when_paper_date_was_read": {
+    "came_back": 0,
+    "cases": 2
+   }
+  },
+  "what_if_arithmetic": {
+   "no_gate_wrong_facts_trusted": 35,
+   "note": "Arithmetic only, not a measurement. No doctor reviewed these facts. remaining = (1 - p) x wrong facts in the record.",
+   "rows": [
+    {
+     "doctor_catches_share": 0.5,
+     "wrong_facts_caught": 8.0,
+     "wrong_facts_still_trusted": 8.0
+    },
+    {
+     "doctor_catches_share": 0.7,
+     "wrong_facts_caught": 11.2,
+     "wrong_facts_still_trusted": 4.8
+    },
+    {
+     "doctor_catches_share": 0.9,
+     "wrong_facts_caught": 14.4,
+     "wrong_facts_still_trusted": 1.6
+    },
+    {
+     "doctor_catches_share": 1.0,
+     "wrong_facts_caught": 16.0,
+     "wrong_facts_still_trusted": 0.0
+    }
+   ],
+   "wrong_facts_in_record_with_gate": 16
+  },
+  "with_gate": {
+   "correct_facts_labelled_not_checked": 187,
+   "correct_facts_labelled_trusted": 0,
+   "current_medicines": 78,
+   "current_medicines_by_class": {
+    "bad_scan": 10,
+    "correct": 33,
+    "not_this_patient": 3,
+    "outdated": 32,
+    "reader_error": 0
+   },
+   "facts_by_class": {
+    "bad_scan": 12,
+    "correct": 187,
+    "not_this_patient": 4,
+    "reader_error": 0
+   },
+   "facts_in_record": 203,
+   "reminder_tries": 78,
+   "reminder_tries_by_http_status": {
+    "409": 78
+   },
+   "reminders_accepted": 0,
+   "reminders_accepted_for_outdated_medicines": 0,
+   "reminders_accepted_for_wrong_medicines": 0,
+   "reminders_refused_for_correct_current_medicines": 33,
+   "wrong_facts_in_record": 16,
+   "wrong_facts_kept_out_by_holding_papers_back": 19,
+   "wrong_facts_labelled_not_checked": 16,
+   "wrong_facts_labelled_trusted": 0
+  },
+  "wrong_patient_papers": {
+   "by_kind": {
+    "different_name": {
+     "facts_slipped_into_record": 0,
+     "held_back": 4,
+     "papers": 4,
+     "slipped_into_record": 0
+    },
+    "name_not_readable": {
+     "facts_slipped_into_record": 4,
+     "held_back": 0,
+     "papers": 3,
+     "slipped_into_record": 3
+    },
+    "shared_name_word": {
+     "facts_slipped_into_record": 0,
+     "held_back": 3,
+     "papers": 3,
+     "slipped_into_record": 0
+    }
+   },
+   "held_back": 7,
+   "slipped_into_record": 3,
+   "total": 10
+  }
+ },
+ "reading": {
+  "app_code_fingerprint": "561f047ce823",
+  "dataset": {
+   "hospitals_and_labs": 8,
+   "papers_in_dataset": {
+    "base": 105,
+    "duplicate": 8,
+    "noisy": 12,
+    "papers": 135,
+    "wrong_patient": 10
+   },
+   "papers_of_these_patients": {
+    "base": 105,
+    "duplicate": 8,
+    "noisy": 12,
+    "wrong_patient": 10
+   },
+   "patients_in_dataset": 30,
+   "seed": 20261223
+  },
+  "extra_facts_not_on_the_paper": [],
+  "groups": {
+   "clean/all": {
+    "all_fields_right": {
+     "lab": 32,
+     "medicine": 78
+    },
+    "all_types": {
+     "correct": 173,
+     "found": 173,
+     "precision_pct": 100.0,
+     "recall_pct": 54.6,
+     "true": 317
+    },
+    "date_right": 40,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 86,
+       "of_all_true_pct": 37.2,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      },
+      "value": {
+       "of_all_true": 86,
+       "of_all_true_pct": 37.2,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 122,
+       "of_all_true_pct": 78.7,
+       "of_found_names": 96,
+       "of_found_names_pct": 100.0,
+       "right": 96
+      },
+      "duration": {
+       "of_all_true": 122,
+       "of_all_true_pct": 63.9,
+       "of_found_names": 96,
+       "of_found_names_pct": 81.2,
+       "right": 78
+      },
+      "frequency": {
+       "of_all_true": 122,
+       "of_all_true_pct": 78.7,
+       "of_found_names": 96,
+       "of_found_names_pct": 100.0,
+       "right": 96
+      }
+     }
+    },
+    "name_read": 73,
+    "papers": 105,
+    "types": {
+     "allergy": {
+      "correct": 11,
+      "found": 11,
+      "key_right": 11,
+      "key_right_recall_pct": 68.8,
+      "precision_pct": 100.0,
+      "recall_pct": 68.8,
+      "true": 16
+     },
+     "condition": {
+      "correct": 31,
+      "found": 31,
+      "key_right": 31,
+      "key_right_recall_pct": 34.4,
+      "precision_pct": 100.0,
+      "recall_pct": 34.4,
+      "true": 90
+     },
+     "lab": {
+      "correct": 32,
+      "found": 32,
+      "key_right": 32,
+      "key_right_recall_pct": 37.2,
+      "precision_pct": 100.0,
+      "recall_pct": 37.2,
+      "true": 86
+     },
+     "medicine": {
+      "correct": 96,
+      "found": 96,
+      "key_right": 96,
+      "key_right_recall_pct": 78.7,
+      "precision_pct": 100.0,
+      "recall_pct": 78.7,
+      "true": 122
+     },
+     "procedure": {
+      "correct": 3,
+      "found": 3,
+      "key_right": 3,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 3
+     }
+    }
+   },
+   "clean/difficulty/easy": {
+    "all_fields_right": {
+     "lab": 32,
+     "medicine": 42
+    },
+    "all_types": {
+     "correct": 114,
+     "found": 114,
+     "precision_pct": 100.0,
+     "recall_pct": 97.4,
+     "true": 117
+    },
+    "date_right": 40,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 32,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      },
+      "value": {
+       "of_all_true": 32,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 45,
+       "of_all_true_pct": 93.3,
+       "of_found_names": 42,
+       "of_found_names_pct": 100.0,
+       "right": 42
+      },
+      "duration": {
+       "of_all_true": 45,
+       "of_all_true_pct": 93.3,
+       "of_found_names": 42,
+       "of_found_names_pct": 100.0,
+       "right": 42
+      },
+      "frequency": {
+       "of_all_true": 45,
+       "of_all_true_pct": 93.3,
+       "of_found_names": 42,
+       "of_found_names_pct": 100.0,
+       "right": 42
+      }
+     }
+    },
+    "name_read": 40,
+    "papers": 40,
+    "types": {
+     "allergy": {
+      "correct": 6,
+      "found": 6,
+      "key_right": 6,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 6
+     },
+     "condition": {
+      "correct": 31,
+      "found": 31,
+      "key_right": 31,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 31
+     },
+     "lab": {
+      "correct": 32,
+      "found": 32,
+      "key_right": 32,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 32
+     },
+     "medicine": {
+      "correct": 42,
+      "found": 42,
+      "key_right": 42,
+      "key_right_recall_pct": 93.3,
+      "precision_pct": 100.0,
+      "recall_pct": 93.3,
+      "true": 45
+     },
+     "procedure": {
+      "correct": 3,
+      "found": 3,
+      "key_right": 3,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 3
+     }
+    }
+   },
+   "clean/difficulty/hard": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 3
+    },
+    "all_types": {
+     "correct": 21,
+     "found": 21,
+     "precision_pct": 100.0,
+     "recall_pct": 21.6,
+     "true": 97
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 29,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 29,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 37,
+       "of_all_true_pct": 56.8,
+       "of_found_names": 21,
+       "of_found_names_pct": 100.0,
+       "right": 21
+      },
+      "duration": {
+       "of_all_true": 37,
+       "of_all_true_pct": 8.1,
+       "of_found_names": 21,
+       "of_found_names_pct": 14.3,
+       "right": 3
+      },
+      "frequency": {
+       "of_all_true": 37,
+       "of_all_true_pct": 56.8,
+       "of_found_names": 21,
+       "of_found_names_pct": 100.0,
+       "right": 21
+      }
+     }
+    },
+    "name_read": 22,
+    "papers": 31,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 2
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 29
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 29
+     },
+     "medicine": {
+      "correct": 21,
+      "found": 21,
+      "key_right": 21,
+      "key_right_recall_pct": 56.8,
+      "precision_pct": 100.0,
+      "recall_pct": 56.8,
+      "true": 37
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/difficulty/medium": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 33
+    },
+    "all_types": {
+     "correct": 38,
+     "found": 38,
+     "precision_pct": 100.0,
+     "recall_pct": 36.9,
+     "true": 103
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 25,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 25,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 40,
+       "of_all_true_pct": 82.5,
+       "of_found_names": 33,
+       "of_found_names_pct": 100.0,
+       "right": 33
+      },
+      "duration": {
+       "of_all_true": 40,
+       "of_all_true_pct": 82.5,
+       "of_found_names": 33,
+       "of_found_names_pct": 100.0,
+       "right": 33
+      },
+      "frequency": {
+       "of_all_true": 40,
+       "of_all_true_pct": 82.5,
+       "of_found_names": 33,
+       "of_found_names_pct": 100.0,
+       "right": 33
+      }
+     }
+    },
+    "name_read": 11,
+    "papers": 34,
+    "types": {
+     "allergy": {
+      "correct": 5,
+      "found": 5,
+      "key_right": 5,
+      "key_right_recall_pct": 62.5,
+      "precision_pct": 100.0,
+      "recall_pct": 62.5,
+      "true": 8
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 30
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 25
+     },
+     "medicine": {
+      "correct": 33,
+      "found": 33,
+      "key_right": 33,
+      "key_right_recall_pct": 82.5,
+      "precision_pct": 100.0,
+      "recall_pct": 82.5,
+      "true": 40
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H1": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 17
+    },
+    "all_types": {
+     "correct": 33,
+     "found": 33,
+     "precision_pct": 100.0,
+     "recall_pct": 97.1,
+     "true": 34
+    },
+    "date_right": 11,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 18,
+       "of_all_true_pct": 94.4,
+       "of_found_names": 17,
+       "of_found_names_pct": 100.0,
+       "right": 17
+      },
+      "duration": {
+       "of_all_true": 18,
+       "of_all_true_pct": 94.4,
+       "of_found_names": 17,
+       "of_found_names_pct": 100.0,
+       "right": 17
+      },
+      "frequency": {
+       "of_all_true": 18,
+       "of_all_true_pct": 94.4,
+       "of_found_names": 17,
+       "of_found_names_pct": 100.0,
+       "right": 17
+      }
+     }
+    },
+    "name_read": 11,
+    "papers": 11,
+    "types": {
+     "allergy": {
+      "correct": 2,
+      "found": 2,
+      "key_right": 2,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 2
+     },
+     "condition": {
+      "correct": 14,
+      "found": 14,
+      "key_right": 14,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 14
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 17,
+      "found": 17,
+      "key_right": 17,
+      "key_right_recall_pct": 94.4,
+      "precision_pct": 100.0,
+      "recall_pct": 94.4,
+      "true": 18
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H2": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 25
+    },
+    "all_types": {
+     "correct": 49,
+     "found": 49,
+     "precision_pct": 100.0,
+     "recall_pct": 96.1,
+     "true": 51
+    },
+    "date_right": 15,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 27,
+       "of_all_true_pct": 92.6,
+       "of_found_names": 25,
+       "of_found_names_pct": 100.0,
+       "right": 25
+      },
+      "duration": {
+       "of_all_true": 27,
+       "of_all_true_pct": 92.6,
+       "of_found_names": 25,
+       "of_found_names_pct": 100.0,
+       "right": 25
+      },
+      "frequency": {
+       "of_all_true": 27,
+       "of_all_true_pct": 92.6,
+       "of_found_names": 25,
+       "of_found_names_pct": 100.0,
+       "right": 25
+      }
+     }
+    },
+    "name_read": 15,
+    "papers": 15,
+    "types": {
+     "allergy": {
+      "correct": 4,
+      "found": 4,
+      "key_right": 4,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 4
+     },
+     "condition": {
+      "correct": 17,
+      "found": 17,
+      "key_right": 17,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 17
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 25,
+      "found": 25,
+      "key_right": 25,
+      "key_right_recall_pct": 92.6,
+      "precision_pct": 100.0,
+      "recall_pct": 92.6,
+      "true": 27
+     },
+     "procedure": {
+      "correct": 3,
+      "found": 3,
+      "key_right": 3,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 3
+     }
+    }
+   },
+   "clean/hospital/H3": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 15
+    },
+    "all_types": {
+     "correct": 20,
+     "found": 20,
+     "precision_pct": 100.0,
+     "recall_pct": 48.8,
+     "true": 41
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 22,
+       "of_all_true_pct": 68.2,
+       "of_found_names": 15,
+       "of_found_names_pct": 100.0,
+       "right": 15
+      },
+      "duration": {
+       "of_all_true": 22,
+       "of_all_true_pct": 68.2,
+       "of_found_names": 15,
+       "of_found_names_pct": 100.0,
+       "right": 15
+      },
+      "frequency": {
+       "of_all_true": 22,
+       "of_all_true_pct": 68.2,
+       "of_found_names": 15,
+       "of_found_names_pct": 100.0,
+       "right": 15
+      }
+     }
+    },
+    "name_read": 11,
+    "papers": 11,
+    "types": {
+     "allergy": {
+      "correct": 5,
+      "found": 5,
+      "key_right": 5,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 5
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 14
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 15,
+      "found": 15,
+      "key_right": 15,
+      "key_right_recall_pct": 68.2,
+      "precision_pct": 100.0,
+      "recall_pct": 68.2,
+      "true": 22
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H4": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 18
+    },
+    "all_types": {
+     "correct": 18,
+     "found": 18,
+     "precision_pct": 100.0,
+     "recall_pct": 29.0,
+     "true": 62
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 25,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 25,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 18,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 18,
+       "of_found_names_pct": 100.0,
+       "right": 18
+      },
+      "duration": {
+       "of_all_true": 18,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 18,
+       "of_found_names_pct": 100.0,
+       "right": 18
+      },
+      "frequency": {
+       "of_all_true": 18,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 18,
+       "of_found_names_pct": 100.0,
+       "right": 18
+      }
+     }
+    },
+    "name_read": 0,
+    "papers": 23,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 3
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 16
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 25
+     },
+     "medicine": {
+      "correct": 18,
+      "found": 18,
+      "key_right": 18,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 18
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H5": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 0
+    },
+    "all_types": {
+     "correct": 18,
+     "found": 18,
+     "precision_pct": 100.0,
+     "recall_pct": 51.4,
+     "true": 35
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 19,
+       "of_all_true_pct": 94.7,
+       "of_found_names": 18,
+       "of_found_names_pct": 100.0,
+       "right": 18
+      },
+      "duration": {
+       "of_all_true": 19,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 18,
+       "of_found_names_pct": 0.0,
+       "right": 0
+      },
+      "frequency": {
+       "of_all_true": 19,
+       "of_all_true_pct": 94.7,
+       "of_found_names": 18,
+       "of_found_names_pct": 100.0,
+       "right": 18
+      }
+     }
+    },
+    "name_read": 11,
+    "papers": 11,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 1
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 15
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 18,
+      "found": 18,
+      "key_right": 18,
+      "key_right_recall_pct": 94.7,
+      "precision_pct": 100.0,
+      "recall_pct": 94.7,
+      "true": 19
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H6": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 3
+    },
+    "all_types": {
+     "correct": 3,
+     "found": 3,
+     "precision_pct": 100.0,
+     "recall_pct": 9.1,
+     "true": 33
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 18,
+       "of_all_true_pct": 16.7,
+       "of_found_names": 3,
+       "of_found_names_pct": 100.0,
+       "right": 3
+      },
+      "duration": {
+       "of_all_true": 18,
+       "of_all_true_pct": 16.7,
+       "of_found_names": 3,
+       "of_found_names_pct": 100.0,
+       "right": 3
+      },
+      "frequency": {
+       "of_all_true": 18,
+       "of_all_true_pct": 16.7,
+       "of_found_names": 3,
+       "of_found_names_pct": 100.0,
+       "right": 3
+      }
+     }
+    },
+    "name_read": 0,
+    "papers": 9,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 1
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 14
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 3,
+      "found": 3,
+      "key_right": 3,
+      "key_right_recall_pct": 16.7,
+      "precision_pct": 100.0,
+      "recall_pct": 16.7,
+      "true": 18
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H7": {
+    "all_fields_right": {
+     "lab": 32,
+     "medicine": 0
+    },
+    "all_types": {
+     "correct": 32,
+     "found": 32,
+     "precision_pct": 100.0,
+     "recall_pct": 100.0,
+     "true": 32
+    },
+    "date_right": 14,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 32,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      },
+      "value": {
+       "of_all_true": 32,
+       "of_all_true_pct": 100.0,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "duration": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "frequency": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     }
+    },
+    "name_read": 14,
+    "papers": 14,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "lab": {
+      "correct": 32,
+      "found": 32,
+      "key_right": 32,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 32
+     },
+     "medicine": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/hospital/H8": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 0
+    },
+    "all_types": {
+     "correct": 0,
+     "found": 0,
+     "precision_pct": null,
+     "recall_pct": 0.0,
+     "true": 29
+    },
+    "date_right": 0,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 29,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 29,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "duration": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "frequency": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     }
+    },
+    "name_read": 11,
+    "papers": 11,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": null,
+      "recall_pct": 0.0,
+      "true": 29
+     },
+     "medicine": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/kind/discharge_summary": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 13
+    },
+    "all_types": {
+     "correct": 23,
+     "found": 23,
+     "precision_pct": 100.0,
+     "recall_pct": 65.7,
+     "true": 35
+    },
+    "date_right": 5,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 19,
+       "of_all_true_pct": 68.4,
+       "of_found_names": 13,
+       "of_found_names_pct": 100.0,
+       "right": 13
+      },
+      "duration": {
+       "of_all_true": 19,
+       "of_all_true_pct": 68.4,
+       "of_found_names": 13,
+       "of_found_names_pct": 100.0,
+       "right": 13
+      },
+      "frequency": {
+       "of_all_true": 19,
+       "of_all_true_pct": 68.4,
+       "of_found_names": 13,
+       "of_found_names_pct": 100.0,
+       "right": 13
+      }
+     }
+    },
+    "name_read": 5,
+    "papers": 8,
+    "types": {
+     "allergy": {
+      "correct": 1,
+      "found": 1,
+      "key_right": 1,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 1
+     },
+     "condition": {
+      "correct": 6,
+      "found": 6,
+      "key_right": 6,
+      "key_right_recall_pct": 50.0,
+      "precision_pct": 100.0,
+      "recall_pct": 50.0,
+      "true": 12
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 13,
+      "found": 13,
+      "key_right": 13,
+      "key_right_recall_pct": 68.4,
+      "precision_pct": 100.0,
+      "recall_pct": 68.4,
+      "true": 19
+     },
+     "procedure": {
+      "correct": 3,
+      "found": 3,
+      "key_right": 3,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 3
+     }
+    }
+   },
+   "clean/kind/lab_report": {
+    "all_fields_right": {
+     "lab": 32,
+     "medicine": 0
+    },
+    "all_types": {
+     "correct": 32,
+     "found": 32,
+     "precision_pct": 100.0,
+     "recall_pct": 37.2,
+     "true": 86
+    },
+    "date_right": 14,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 86,
+       "of_all_true_pct": 37.2,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      },
+      "value": {
+       "of_all_true": 86,
+       "of_all_true_pct": 37.2,
+       "of_found_names": 32,
+       "of_found_names_pct": 100.0,
+       "right": 32
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "duration": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "frequency": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     }
+    },
+    "name_read": 25,
+    "papers": 35,
+    "types": {
+     "allergy": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "condition": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "lab": {
+      "correct": 32,
+      "found": 32,
+      "key_right": 32,
+      "key_right_recall_pct": 37.2,
+      "precision_pct": 100.0,
+      "recall_pct": 37.2,
+      "true": 86
+     },
+     "medicine": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "clean/kind/prescription": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 65
+    },
+    "all_types": {
+     "correct": 118,
+     "found": 118,
+     "precision_pct": 100.0,
+     "recall_pct": 60.2,
+     "true": 196
+    },
+    "date_right": 21,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      },
+      "value": {
+       "of_all_true": 0,
+       "of_all_true_pct": null,
+       "of_found_names": 0,
+       "of_found_names_pct": null,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 103,
+       "of_all_true_pct": 80.6,
+       "of_found_names": 83,
+       "of_found_names_pct": 100.0,
+       "right": 83
+      },
+      "duration": {
+       "of_all_true": 103,
+       "of_all_true_pct": 63.1,
+       "of_found_names": 83,
+       "of_found_names_pct": 78.3,
+       "right": 65
+      },
+      "frequency": {
+       "of_all_true": 103,
+       "of_all_true_pct": 80.6,
+       "of_found_names": 83,
+       "of_found_names_pct": 100.0,
+       "right": 83
+      }
+     }
+    },
+    "name_read": 43,
+    "papers": 62,
+    "types": {
+     "allergy": {
+      "correct": 10,
+      "found": 10,
+      "key_right": 10,
+      "key_right_recall_pct": 66.7,
+      "precision_pct": 100.0,
+      "recall_pct": 66.7,
+      "true": 15
+     },
+     "condition": {
+      "correct": 25,
+      "found": 25,
+      "key_right": 25,
+      "key_right_recall_pct": 32.1,
+      "precision_pct": 100.0,
+      "recall_pct": 32.1,
+      "true": 78
+     },
+     "lab": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     },
+     "medicine": {
+      "correct": 83,
+      "found": 83,
+      "key_right": 83,
+      "key_right_recall_pct": 80.6,
+      "precision_pct": 100.0,
+      "recall_pct": 80.6,
+      "true": 103
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "noisy/against_true_values": {
+    "all_fields_right": {
+     "lab": 0,
+     "medicine": 2
+    },
+    "all_types": {
+     "correct": 15,
+     "found": 20,
+     "precision_pct": 75.0,
+     "recall_pct": 37.5,
+     "true": 40
+    },
+    "date_right": 4,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 5,
+       "of_all_true_pct": 20.0,
+       "of_found_names": 1,
+       "of_found_names_pct": 100.0,
+       "right": 1
+      },
+      "value": {
+       "of_all_true": 5,
+       "of_all_true_pct": 0.0,
+       "of_found_names": 1,
+       "of_found_names_pct": 0.0,
+       "right": 0
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 18,
+       "of_all_true_pct": 11.1,
+       "of_found_names": 8,
+       "of_found_names_pct": 25.0,
+       "right": 2
+      },
+      "duration": {
+       "of_all_true": 18,
+       "of_all_true_pct": 33.3,
+       "of_found_names": 8,
+       "of_found_names_pct": 75.0,
+       "right": 6
+      },
+      "frequency": {
+       "of_all_true": 18,
+       "of_all_true_pct": 44.4,
+       "of_found_names": 8,
+       "of_found_names_pct": 100.0,
+       "right": 8
+      }
+     }
+    },
+    "name_read": 6,
+    "papers": 12,
+    "types": {
+     "allergy": {
+      "correct": 1,
+      "found": 1,
+      "key_right": 1,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 1
+     },
+     "condition": {
+      "correct": 5,
+      "found": 5,
+      "key_right": 5,
+      "key_right_recall_pct": 31.2,
+      "precision_pct": 100.0,
+      "recall_pct": 31.2,
+      "true": 16
+     },
+     "lab": {
+      "correct": 1,
+      "found": 1,
+      "key_right": 0,
+      "key_right_recall_pct": 0.0,
+      "precision_pct": 100.0,
+      "recall_pct": 20.0,
+      "true": 5
+     },
+     "medicine": {
+      "correct": 8,
+      "found": 13,
+      "key_right": 2,
+      "key_right_recall_pct": 11.1,
+      "precision_pct": 61.5,
+      "recall_pct": 44.4,
+      "true": 18
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "noisy/against_what_the_paper_literally_says": {
+    "all_fields_right": {
+     "lab": 1,
+     "medicine": 11
+    },
+    "all_types": {
+     "correct": 20,
+     "found": 20,
+     "precision_pct": 100.0,
+     "recall_pct": 50.0,
+     "true": 40
+    },
+    "date_right": 4,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 5,
+       "of_all_true_pct": 20.0,
+       "of_found_names": 1,
+       "of_found_names_pct": 100.0,
+       "right": 1
+      },
+      "value": {
+       "of_all_true": 5,
+       "of_all_true_pct": 20.0,
+       "of_found_names": 1,
+       "of_found_names_pct": 100.0,
+       "right": 1
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 18,
+       "of_all_true_pct": 72.2,
+       "of_found_names": 13,
+       "of_found_names_pct": 100.0,
+       "right": 13
+      },
+      "duration": {
+       "of_all_true": 18,
+       "of_all_true_pct": 61.1,
+       "of_found_names": 13,
+       "of_found_names_pct": 84.6,
+       "right": 11
+      },
+      "frequency": {
+       "of_all_true": 18,
+       "of_all_true_pct": 72.2,
+       "of_found_names": 13,
+       "of_found_names_pct": 100.0,
+       "right": 13
+      }
+     }
+    },
+    "name_read": 6,
+    "papers": 12,
+    "types": {
+     "allergy": {
+      "correct": 1,
+      "found": 1,
+      "key_right": 1,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 1
+     },
+     "condition": {
+      "correct": 5,
+      "found": 5,
+      "key_right": 5,
+      "key_right_recall_pct": 31.2,
+      "precision_pct": 100.0,
+      "recall_pct": 31.2,
+      "true": 16
+     },
+     "lab": {
+      "correct": 1,
+      "found": 1,
+      "key_right": 1,
+      "key_right_recall_pct": 20.0,
+      "precision_pct": 100.0,
+      "recall_pct": 20.0,
+      "true": 5
+     },
+     "medicine": {
+      "correct": 13,
+      "found": 13,
+      "key_right": 13,
+      "key_right_recall_pct": 72.2,
+      "precision_pct": 100.0,
+      "recall_pct": 72.2,
+      "true": 18
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   },
+   "noisy/their_clean_originals": {
+    "all_fields_right": {
+     "lab": 2,
+     "medicine": 13
+    },
+    "all_types": {
+     "correct": 23,
+     "found": 23,
+     "precision_pct": 100.0,
+     "recall_pct": 57.5,
+     "true": 40
+    },
+    "date_right": 4,
+    "field_accuracy": {
+     "lab": {
+      "unit": {
+       "of_all_true": 5,
+       "of_all_true_pct": 40.0,
+       "of_found_names": 2,
+       "of_found_names_pct": 100.0,
+       "right": 2
+      },
+      "value": {
+       "of_all_true": 5,
+       "of_all_true_pct": 40.0,
+       "of_found_names": 2,
+       "of_found_names_pct": 100.0,
+       "right": 2
+      }
+     },
+     "medicine": {
+      "dose": {
+       "of_all_true": 18,
+       "of_all_true_pct": 83.3,
+       "of_found_names": 15,
+       "of_found_names_pct": 100.0,
+       "right": 15
+      },
+      "duration": {
+       "of_all_true": 18,
+       "of_all_true_pct": 72.2,
+       "of_found_names": 15,
+       "of_found_names_pct": 86.7,
+       "right": 13
+      },
+      "frequency": {
+       "of_all_true": 18,
+       "of_all_true_pct": 83.3,
+       "of_found_names": 15,
+       "of_found_names_pct": 100.0,
+       "right": 15
+      }
+     }
+    },
+    "name_read": 6,
+    "papers": 12,
+    "types": {
+     "allergy": {
+      "correct": 1,
+      "found": 1,
+      "key_right": 1,
+      "key_right_recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "true": 1
+     },
+     "condition": {
+      "correct": 5,
+      "found": 5,
+      "key_right": 5,
+      "key_right_recall_pct": 31.2,
+      "precision_pct": 100.0,
+      "recall_pct": 31.2,
+      "true": 16
+     },
+     "lab": {
+      "correct": 2,
+      "found": 2,
+      "key_right": 2,
+      "key_right_recall_pct": 40.0,
+      "precision_pct": 100.0,
+      "recall_pct": 40.0,
+      "true": 5
+     },
+     "medicine": {
+      "correct": 15,
+      "found": 15,
+      "key_right": 15,
+      "key_right_recall_pct": 83.3,
+      "precision_pct": 100.0,
+      "recall_pct": 83.3,
+      "true": 18
+     },
+     "procedure": {
+      "correct": 0,
+      "found": 0,
+      "key_right": 0,
+      "key_right_recall_pct": null,
+      "precision_pct": null,
+      "recall_pct": null,
+      "true": 0
+     }
+    }
+   }
+  },
+  "patients": 30,
+  "quick": false,
+  "reader": "rule-based (ai.read_simple)"
+ }
+}
