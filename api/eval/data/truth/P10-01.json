@@ -1,0 +1,66 @@
+{
+ "paper_id": "P10-01",
+ "uploaded_by": "P10",
+ "true_patient": "P10",
+ "true_patient_name": "Karthik Iyer",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. K. Iyer",
+ "name_variant": false,
+ "date": "2022-04-24",
+ "hospital": "H3",
+ "hospital_name": "DR. RAO'S DIABETES & THYROID CARE",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "allergy",
+   "name": "dust",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Viral fever",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Paracetamol",
+   "also": [],
+   "dose": "650 mg",
+   "frequency": "TDS",
+   "frequency_text": "1-1-1",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Cetirizine",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "0-0-1",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
