@@ -49,15 +49,18 @@ export function Register({ onDone }: Props) {
   return (
     <Form title="Create an account" path="/auth/register" extra={{ role }} button="Create account" onDone={onDone} after={<>Already have one? <Link to="/login">Log in</Link></>}>
       <fieldset className="choice"><legend>I am a</legend>
-        {["patient", "doctor"].map((r) => <label key={r}><input type="radio" checked={role === r} onChange={() => setRole(r)} />{r === "patient" ? "Patient" : "Doctor"}</label>)}
+        {["patient", "doctor", "staff"].map((r) => <label key={r}><input type="radio" checked={role === r} onChange={() => setRole(r)} />{{ patient: "Patient", doctor: "Doctor", staff: "Hospital reception" }[r]}</label>)}
       </fieldset>
       <Field label="Full name" hint={role === "patient" ? "Write it as it appears on your prescriptions" : undefined}><input name="name" autoComplete="name" required minLength={2} /></Field>
       <Field label="Email"><input name="email" type="email" autoComplete="email" required /></Field>
       <Field label="Password" hint="At least 8 characters"><input name="password" type="password" autoComplete="new-password" minLength={8} required /></Field>
       {role === "patient" ? <>
+        <Field label="Phone number" hint="Hospitals can find you with it. You can also use your health ID."><input name="phone" type="tel" autoComplete="tel" /></Field>
         <Field label="Date of birth"><input name="dob" type="date" /></Field>
         <Field label="Sex"><select name="sex"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></Field>
-      </> : <>
+      </> : role === "staff" ? (
+        <Field label="Hospital" hint="Write it exactly as your doctors do. We check it before you can start."><input name="hospital" required /></Field>
+      ) : <>
         <Field label="Speciality"><input name="speciality" required placeholder="General physician" /></Field>
         <Field label="Hospital or clinic"><input name="hospital" required /></Field>
         <Field label="Medical registration number" hint="We check this before you can see any patient"><input name="reg_no" required /></Field>
