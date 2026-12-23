@@ -1,0 +1,44 @@
+{
+ "paper_id": "P02-02",
+ "uploaded_by": "P02",
+ "true_patient": "P02",
+ "true_patient_name": "Lakshmi Goud",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. Lakshmi Goud",
+ "name_variant": false,
+ "date": "2023-02-07",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Thyroid Stimulating Hormone (TSH)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "3.1",
+   "unit": "uIU/mL"
+  },
+  {
+   "type": "lab",
+   "name": "Haemoglobin (Hb)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "10.6",
+   "unit": "g/dL"
+  }
+ ],
+ "role": "base"
+}
