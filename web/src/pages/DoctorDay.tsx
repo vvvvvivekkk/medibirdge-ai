@@ -1,23 +1,19 @@
-import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
-import { api, indiaDay, niceDay, niceTime, useLoad, type Appointment } from "../api";
-import { Field, Loading, Problem } from "../ui";
+import { useEffect } from "react";
+import { Link } from "react-router";
+import { indiaDay, niceDay, niceTime, useLoad, type Appointment } from "../api";
+import { Loading, Problem } from "../ui";
+import { OpenWithOtp } from "./Hospital";
 
 export function DoctorDay() {
-  const { data, error } = useLoad<Appointment[]>("/appointments");
-  const [code, setCode] = useState("");
-  const [problem, setProblem] = useState("");
-  const go = useNavigate();
-  const useCode = async (e: FormEvent) => {
-    e.preventDefault();
-    try { go(`/patient/${(await api<{ patient_id: number }>("/share-codes/redeem", { code: code.replace(/\D/g, "") })).patient_id}`); }
-    catch (err) { setProblem((err as Error).message); }
-  };
+  const { data, error, reload } = useLoad<Appointment[]>("/appointments");
+  // New patients sent by reception appear without refreshing the page.
+  useEffect(() => { const t = setInterval(() => { if (!document.hidden) reload(); }, 15000); return () => clearInterval(t); }, [reload]);
   const booked = data?.filter((a) => a.status === "booked" && a.starts_at.slice(0, 10) >= indiaDay()) ?? [];
   const days = [...new Set(booked.map((a) => a.starts_at.slice(0, 10)))];
   return (
     <>
-      <h1>Your appointments</h1>
+      <h1>Your patients</h1>
+      <OpenWithOtp />
       <Problem>{error}</Problem>
       {!data && !error && <Loading />}
       {data && !booked.length && <p className="quiet">No appointments coming up.</p>}
@@ -27,13 +23,6 @@ export function DoctorDay() {
           <ul className="queue">{booked.filter((a) => a.starts_at.startsWith(d)).map((a) => <Patient key={a.id} a={a} />)}</ul>
         </section>
       ))}
-      <form className="panel" onSubmit={useCode}>
-        <h2>Patient without an appointment</h2>
-        <p>Ask them to open Sharing in their app and show you the code.</p>
-        <div className="pair"><Field label="6-digit code"><input value={code} inputMode="numeric" autoComplete="off" maxLength={7} onChange={(e) => setCode(e.target.value)} required /></Field>
-          <button className="btn main">Open record</button></div>
-        <Problem>{problem}</Problem>
-      </form>
     </>
   );
 }
@@ -54,7 +43,7 @@ function Patient({ a }: { a: Appointment }) {
           </dl>
           {p.flags.length > 0 && <p className="notice">{p.flags.length === 1 ? "1 thing" : `${p.flags.length} things`} to check in the record</p>}
           <Link className="btn main" to={`/patient/${a.patient.id}?appointment=${a.id}`}>Open record</Link>
-        </> : <p className="notice">This patient has not shared their history. Ask them for a code when they arrive.</p>}
+        </> : <p className="notice">This patient has not shared their history. Open it with their OTP when they arrive.</p>}
       </div>
     </li>
   );
