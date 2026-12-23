@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 export type User = {
-  id: number; role: "patient" | "doctor"; name: string; email: string; ai: boolean;
-  dob?: string; sex?: string; blood_group?: string; emergency_contact?: string;
+  id: number; role: "patient" | "doctor" | "staff"; name: string; email: string; ai: boolean;
+  health_id?: string; phone?: string; food?: string; dob?: string; sex?: string; blood_group?: string; emergency_contact?: string;
   speciality?: string; hospital?: string; approved?: boolean;
 };
 export type Source = { kind: "document" | "visit" | "patient"; id: number | null; label: string };
@@ -21,7 +21,7 @@ export type Brief = {
 };
 export type TimelineItem = {
   kind: "document" | "visit" | "told"; id: number; date: string; title: string; subtitle: string;
-  doc_kind?: string; status?: string; complaint?: string; notes?: string; facts: Fact[];
+  doc_kind?: string; status?: string; complaint?: string; notes?: string; diet?: string; facts: Fact[];
 };
 export type Doc = {
   id: number; patient_id: number; title: string; kind: string; provider: string; date: string; mime: string;
