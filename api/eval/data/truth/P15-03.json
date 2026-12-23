@@ -1,0 +1,48 @@
+{
+ "paper_id": "P15-03",
+ "uploaded_by": "P15",
+ "true_patient": "P15",
+ "true_patient_name": "Kavitha Rao",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Kavitha Rao",
+ "name_variant": false,
+ "date": "2023-07-30",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "dose_change_new"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Hypothyroidism",
+   "also": [
+    "Hypothyroidism"
+   ],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Levothyroxine",
+   "also": [],
+   "dose": "75 mcg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
