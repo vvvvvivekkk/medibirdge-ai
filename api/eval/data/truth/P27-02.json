@@ -1,0 +1,55 @@
+{
+ "paper_id": "P27-02",
+ "uploaded_by": "P27",
+ "true_patient": "P27",
+ "true_patient_name": "Nandini Joshi",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Baby Nandini Joshi",
+ "name_variant": false,
+ "date": "2023-08-30",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "25-OH Vitamin D",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "23",
+   "unit": "ng/mL"
+  },
+  {
+   "type": "lab",
+   "name": "Haemoglobin (Hb)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "15.0",
+   "unit": "g/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Thyroid Stimulating Hormone (TSH)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "4.6",
+   "unit": "uIU/mL"
+  }
+ ],
+ "role": "base"
+}
