@@ -1,0 +1,59 @@
+{
+ "paper_id": "P19-03",
+ "uploaded_by": "P19",
+ "true_patient": "P19",
+ "true_patient_name": "Sneha Kulkarni",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mrs. SNEHA KULKARNI",
+ "name_variant": false,
+ "date": "2024-06-05",
+ "hospital": "H5",
+ "hospital_name": "AAROGYA MULTISPECIALITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Low back pain",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "BRUFEN",
+   "also": [
+    "Ibuprofen"
+   ],
+   "dose": "400 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "PAN",
+   "also": [
+    "Pantoprazole"
+   ],
+   "dose": "40 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
