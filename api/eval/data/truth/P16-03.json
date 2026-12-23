@@ -1,0 +1,72 @@
+{
+ "paper_id": "P16-03",
+ "uploaded_by": "P16",
+ "true_patient": "P16",
+ "true_patient_name": "Prakash Rao",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. PRAKASH RAO",
+ "name_variant": false,
+ "date": "2024-10-25",
+ "hospital": "H5",
+ "hospital_name": "AAROGYA MULTISPECIALITY HOSPITAL",
+ "kind": "prescription",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "dose_change_new"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Type 2 diabetes Mellitus",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "GLYCOMET",
+   "also": [
+    "Metformin"
+   ],
+   "dose": "1000 mg",
+   "frequency": "BD",
+   "frequency_text": "1-0-1",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "TELMA",
+   "also": [
+    "Telmisartan"
+   ],
+   "dose": "80 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 30,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
