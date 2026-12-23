@@ -1,0 +1,55 @@
+{
+ "paper_id": "P21-02",
+ "uploaded_by": "P21",
+ "true_patient": "P21",
+ "true_patient_name": "Rekha Sharma",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Rekha Sharma",
+ "name_variant": false,
+ "date": "2023-05-03",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "lab_report",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "T. Chol",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "233",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "TSH",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "6.9",
+   "unit": "uIU/mL"
+  },
+  {
+   "type": "lab",
+   "name": "S. Creatinine",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "1.3",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
