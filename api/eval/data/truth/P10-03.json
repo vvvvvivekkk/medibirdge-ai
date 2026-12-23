@@ -1,0 +1,66 @@
+{
+ "paper_id": "P10-03",
+ "uploaded_by": "P10",
+ "true_patient": "P10",
+ "true_patient_name": "Karthik Iyer",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Karthik Iyer",
+ "name_variant": false,
+ "date": "2023-06-15",
+ "hospital": "H4",
+ "hospital_name": "Sri Balaji Nursing Home",
+ "kind": "prescription",
+ "difficulty": "medium",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "allergy",
+   "name": "Dust",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Upper respiratory infection",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Azithromycin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "OD",
+   "frequency_text": "1-0-0",
+   "duration_days": 3,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Cetirizine",
+   "also": [],
+   "dose": "10 mg",
+   "frequency": "HS",
+   "frequency_text": "0-0-1",
+   "duration_days": 5,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "base"
+}
