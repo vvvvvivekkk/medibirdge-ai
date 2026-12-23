@@ -1,0 +1,44 @@
+{
+ "paper_id": "P29-02",
+ "uploaded_by": "P29",
+ "true_patient": "P29",
+ "true_patient_name": "Tara Banerjee",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Tara Banerjee",
+ "name_variant": false,
+ "date": "2024-06-05",
+ "hospital": "H7",
+ "hospital_name": "Deccan Diagnostics",
+ "kind": "lab_report",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "Haemoglobin",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "14.0",
+   "unit": "g/dL"
+  },
+  {
+   "type": "lab",
+   "name": "TSH",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "8.3",
+   "unit": "uIU/mL"
+  }
+ ],
+ "role": "base"
+}
