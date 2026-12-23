@@ -1,0 +1,81 @@
+{
+ "paper_id": "P04-05",
+ "uploaded_by": "P04",
+ "true_patient": "P03",
+ "true_patient_name": "Venkat Reddy",
+ "belongs_to_uploader": false,
+ "wrong_patient_kind": "shared_name_word",
+ "name_as_written": "Venkat Reddy",
+ "name_variant": false,
+ "date": "2022-12-29",
+ "hospital": "H1",
+ "hospital_name": "Sanjeevani Clinic",
+ "kind": "prescription",
+ "difficulty": "easy",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [
+  "allergy_only_here",
+  "dose_change_old",
+  "wrong_patient"
+ ],
+ "facts": [
+  {
+   "type": "condition",
+   "name": "Type 2 diabetes",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "condition",
+   "name": "Hypertension",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "allergy",
+   "name": "Sulfa",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Metformin",
+   "also": [],
+   "dose": "500 mg",
+   "frequency": "BD",
+   "frequency_text": "twice a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  },
+  {
+   "type": "medicine",
+   "name": "Amlodipine",
+   "also": [],
+   "dose": "5 mg",
+   "frequency": "OD",
+   "frequency_text": "once a day",
+   "duration_days": 0,
+   "value": "",
+   "unit": ""
+  }
+ ],
+ "role": "wrong_patient"
+}
