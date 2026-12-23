@@ -1,0 +1,55 @@
+{
+ "paper_id": "P01-02",
+ "uploaded_by": "P01",
+ "true_patient": "P01",
+ "true_patient_name": "Ramesh Goud",
+ "belongs_to_uploader": true,
+ "wrong_patient_kind": null,
+ "name_as_written": "Mr. Ramesh Goud",
+ "name_variant": false,
+ "date": "2024-05-09",
+ "hospital": "H8",
+ "hospital_name": "KAKATIYA PATH LABS",
+ "kind": "lab_report",
+ "difficulty": "hard",
+ "noisy": false,
+ "noisy_copy_of": null,
+ "duplicate_of": null,
+ "tags": [],
+ "facts": [
+  {
+   "type": "lab",
+   "name": "LDL Cholesterol (Direct)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "85",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Cholesterol, Total",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "215",
+   "unit": "mg/dL"
+  },
+  {
+   "type": "lab",
+   "name": "Glucose - Fasting (FBS)",
+   "also": [],
+   "dose": "",
+   "frequency": "",
+   "frequency_text": "",
+   "duration_days": 0,
+   "value": "144",
+   "unit": "mg/dL"
+  }
+ ],
+ "role": "base"
+}
