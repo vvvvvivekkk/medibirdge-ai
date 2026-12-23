@@ -74,6 +74,15 @@ def patient_only(user: User = Depends(current_user)) -> User:
     return user
 
 
+def hospital_only(user: User = Depends(current_user)) -> User:
+    """Doctors and reception staff, once approved."""
+    if user.role not in ("doctor", "staff"):
+        raise HTTPException(403, "Only hospital accounts can do this.")
+    if not user.approved:
+        raise HTTPException(403, "Your account is waiting for approval.")
+    return user
+
+
 def doctor_only(user: User = Depends(current_user)) -> User:
     if user.role != "doctor":
         raise HTTPException(403, "Only doctors can do this.")
